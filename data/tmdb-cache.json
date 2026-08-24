@@ -9196,5 +9196,86 @@
     "runtime": null,
     "trailerUrl": null,
     "tmdbId": 1702801
+  },
+  "dreams": {
+    "overview": "A logger leads a life of quiet grace as he experiences love and loss during an era of monumental change in early 20th-century America.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/jnaOmD9PmAkNjgVtCn17o7clOYe.jpg",
+    "rating": 7.311,
+    "year": "2025",
+    "runtime": 102,
+    "trailerUrl": "https://www.youtube.com/watch?v=6voWeM-xQ4Y",
+    "tmdbId": 1241983
+  },
+  "paw patrol - the dino movie": {
+    "overview": "The Paw Patrol lands on a mysterious dinosaur island after a storm, where they meet Rex, a stranded pup. When Humdinger's reckless mining triggers a volcano, the team faces their biggest rescue mission yet to save the island.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/uXT1Uwze8N1TcgqUIsYCqaEPKea.jpg",
+    "rating": 7.113,
+    "year": "2026",
+    "runtime": 88,
+    "trailerUrl": "https://www.youtube.com/watch?v=GN9ynEUmZuk",
+    "tmdbId": 1185806
+  },
+  "sister act (1992)": {
+    "overview": "When lively lounge singer Deloris sees her mobster beau commit murder, she is relocated for her protection. Set up in the guise of a nun in a California convent, she proceeds to upend the quiet lives of the resident sisters.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/xZvVSZ0RTxIjblLV87vs7ADM12m.jpg",
+    "rating": 6.834,
+    "year": "1992",
+    "runtime": 100,
+    "trailerUrl": "https://www.youtube.com/watch?v=lCBjHkCK1Vw",
+    "tmdbId": 2005
+  },
+  "toxic: a fairy tale for grown-ups (hindi, eng sub)": {
+    "overview": "A powerful drug cartel pulls the strings behind a facade of sun-soaked beaches as a gritty, violent underworld power struggle emerges during the crumbling of Portuguese colonial rule.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/oiIPU4lvnI0Ag2K9cyAi44eCaoE.jpg",
+    "rating": null,
+    "year": "2026",
+    "runtime": 195,
+    "trailerUrl": "https://www.youtube.com/watch?v=EfluEyQ5QIA",
+    "tmdbId": 1213243
+  },
+  "your letter (korean, eng sub)": {
+    "overview": "After summer vacation, So-ri transfers to a new school and finds an anonymous letter in her desk drawer with an introduction to the school and a clue to finding the next letter.  \"If you want to keep reading, find my second letter!\" While following the clues in the letters and searching all over the school like on a treasure hunt, So-ri keeps running into a same-aged student named Dong-soon. So-ri and Dong-soon quickly become friends as they search for the letters together. As she finds one letter after another, the special connection continues, and So-ri's curiosity grows for the mysterious sender. \"I want to find the last letter and thank you in person.\"",
+    "posterPath": "https://image.tmdb.org/t/p/w300/lC6PjARz6pq2kDpbnfkefytKf7O.jpg",
+    "rating": 7.526,
+    "year": "2025",
+    "runtime": 96,
+    "trailerUrl": "https://www.youtube.com/watch?v=GTKu2mLpeS4",
+    "tmdbId": 717787
+  },
+  "gohan (thai, eng sub)": {
+    "overview": "The bonds between humans and animals following a stray dog named Gohan as it moves through life with temporary owners over a decade, through good times and bad times, joy and sorrow, hellos and goodbyes.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/AqfICSOx9jBj8mcpIPqUINSNlT5.jpg",
+    "rating": 7.1,
+    "year": "2026",
+    "runtime": 145,
+    "trailerUrl": "https://www.youtube.com/watch?v=dnahfNrKDUs",
+    "tmdbId": 1319522
+  },
+  "harry potter and the philosopher's stone - 25th anniversary": {
+    "overview": "Harry Potter has lived under the stairs at his aunt and uncle's house his whole life. But on his 11th birthday, he learns he's a powerful wizard—with a place waiting for him at the Hogwarts School of Witchcraft and Wizardry. As he learns to harness his newfound powers with the help of the school's kindly headmaster, Harry uncovers the truth about his parents' deaths—and about the villain who's to blame.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg",
+    "rating": 7.9,
+    "year": "2001",
+    "runtime": 152,
+    "trailerUrl": "https://www.youtube.com/watch?v=l91Km49W9qI",
+    "tmdbId": 671
+  },
+  "the party's over!": {
+    "overview": "A group of close friends spend their time drinking and partying. When the American fiancé one of them shows up, the clique protects her by hiding her from him. He slowly becomes deeper involved with the wild bunch while the party rages on. This once controversial British movie was filmed in 1962 but not released until three years later.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/lpAlr22qHyXKcNNFDLasXBlGFuJ.jpg",
+    "rating": 6.648,
+    "year": "1965",
+    "runtime": 94,
+    "trailerUrl": null,
+    "tmdbId": 41830
+  },
+  "true stories": {
+    "overview": "A small but growing Texas town, filled with strange and musical characters, celebrates its sesquicentennial and converge on a local parade and talent show.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/sngF8cskFWz2cig7b63ZaDNaQXr.jpg",
+    "rating": 6.736,
+    "year": "1986",
+    "runtime": 89,
+    "trailerUrl": "https://www.youtube.com/watch?v=5MIHT9d25wY",
+    "tmdbId": 24798
   }
 }
