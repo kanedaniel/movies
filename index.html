@@ -122,18 +122,19 @@
        so they get a cheap version (a hair of shadow), and session times get
        none. */
     .sign-face h1, .cinema-header h2 { filter: url(#bleed-heavy); }
-    .arrow svg { filter: url(#bleed); }
-    .film-head h3 { text-shadow: 0 0 0.8px currentColor, 0.3px 0 0.5px currentColor; }
+    .film-head h3 { text-shadow: 0.3px 0 currentColor, 0 0.3px currentColor; } /* no blur: Safari turns it into a glow */
 
     /* Rough edges for boxes: see the --nibble tokens. The sign's are the
-       strongest, to match its lettering */
+       strongest, to match its lettering. The image covers the 1px border, which
+       mustn't be transparent: Safari then skips the whole edge on any box with
+       something animated in it, like a double feature's posters */
     .sign::before, .sign-face::before, .programme::after, .day-menu::after, .film-card::after,
     .no-sessions::after, .stale-notice::after, .no-premium-sessions::after, .no-matches::after, .error-state::after, .loading::after {
       content: '';
       position: absolute;
       inset: 0;
       --size: 1px;
-      border: 1px solid transparent;
+      border: 1px solid;
       border-image: var(--nibble-ink) 8 / calc(var(--size) * 8) / calc(var(--size) * 1.5) round;
       pointer-events: none;
     }
@@ -147,7 +148,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      border: 1px solid transparent;
+      border: 1px solid;
       border-image: var(--nibble-paper) 8 / 0 0 8px / 0 0 1.5px round;
       pointer-events: none;
     }
@@ -160,7 +161,7 @@
       z-index: 1;
       inset: 2px auto 2px 0;
       width: var(--poster-w);
-      border: 1px solid transparent;
+      border: 1px solid;
       border-image: var(--nibble-ink) 8 / 0 8px 0 0 / 0 1.5px 0 0 round;
       pointer-events: none;
     }
@@ -168,7 +169,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      border: 1px solid transparent;
+      border: 1px solid;
       border-image: var(--nibble-ink) 8 / 0 0 0 8px / 0 0 0 1.5px round;
       pointer-events: none;
     }
@@ -806,7 +807,17 @@
       .poster { position: relative; grid-area: 1 / 1; bottom: auto; border-radius: var(--radius) 0 0 0; }
       .poster img, .film-card:has(.film-times.packed) .poster img { width: 100%; height: calc(100% - 1px); }
       .poster.empty { border-right: 0; border-bottom: 1px solid var(--ink); }
-      .film-card::before { bottom: auto; height: calc(var(--poster-h) - 2px); }
+      /* belongs to the bar here, so it's as tall as the poster even when the title is long */
+      .film-card::before { content: none; }
+      .film-head::before {
+        content: '';
+        position: absolute;
+        inset: 2px 100% 0 auto;
+        width: 12px;
+        border: 1px solid;
+        border-image: var(--nibble-ink) 8 / 0 8px 0 0 / 0 1.5px 0 0 round;
+        pointer-events: none;
+      }
       .film-text::after { content: none; }
       .poster.empty + .film-info .film-text::after { content: ''; width: var(--poster-w); border-image-width: 8px 0 0; border-image-outset: 1.5px 0 0; }
       .poster:not(.empty) + .film-info .film-head::after { left: calc(var(--poster-w) * -1); } /* the rough foot runs under the poster too */
@@ -832,6 +843,11 @@
       .film-time, .film-times.many .film-time { font-size: 0.8rem; letter-spacing: -0.02em; }
     }
 
+    /* Too few pixels for the ink bleed at this size: Safari just blurs it */
+    @media (max-width: 720px) and (max-resolution: 1.4dppx) {
+      .sign-face h1, .cinema-header h2 { filter: none; }
+    }
+
     /* The smallest phones */
     @media (max-width: 350px) {
       :root { --edge: 8px; --strip: 24px; }
@@ -848,15 +864,14 @@
   </style>
 </head>
 <body>
-  <!-- Ink bleed: nudge the edges, blur slightly, then harden again -->
+  <!-- Ink bleed: nudge the edges, blur slightly, then harden again. Only the
+       transparency is hardened: changing colour here turns the paper grey -->
   <svg class="filters" aria-hidden="true" focusable="false">
     <filter id="bleed" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="4" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/>
       <feGaussianBlur stdDeviation="0.5"/>
-      <feComponentTransfer><feFuncR type="linear" slope="2.2" intercept="-0.6"/><feFuncG type="linear" slope="2.2" intercept="-0.6"/><feFuncB type="linear" slope="2.2" intercept="-0.6"/><feFuncA type="linear" slope="2.4" intercept="-0.7"/></feComponentTransfer>
-      <!-- back to the page's own ink and paper, not pure black and white -->
-      <feComponentTransfer><feFuncR type="linear" slope="0.862" intercept="0.075"/><feFuncG type="linear" slope="0.862" intercept="0.075"/><feFuncB type="linear" slope="0.862" intercept="0.075"/></feComponentTransfer>
+      <feComponentTransfer><feFuncA type="linear" slope="3" intercept="-0.85"/></feComponentTransfer>
     </filter>
     <filter id="bleed-heavy" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="9" result="n"/>
@@ -889,8 +904,8 @@
       <nav class="cinema-nav" id="cinema-nav" aria-label="Filter by cinema">
         <!-- Populated by JavaScript -->
       </nav>
-      <button class="arrow arrow-prev" id="nav-prev" aria-label="Earlier cinemas" type="button" disabled><svg viewBox="0 0 34 44" aria-hidden="true"><path d="M2 9h11V2l19 20-19 20v-7H2z"/></svg></button>
-      <button class="arrow arrow-next" id="nav-next" aria-label="More cinemas" type="button"><svg viewBox="0 0 34 44" aria-hidden="true"><path d="M2 9h11V2l19 20-19 20v-7H2z"/></svg></button>
+      <button class="arrow arrow-prev" id="nav-prev" aria-label="Earlier cinemas" type="button" disabled><svg viewBox="0 0 34 44" aria-hidden="true"><path d="M2 9.1L5.7 9.3L9.3 9.3L13.2 9L13.3 5.5L12.9 2.1L16.1 4.5L18.5 7.7L20.8 10.9L23.7 13.5L26.3 16.6L29.6 18.8L32 22L29.5 25L26.5 27.7L23.8 30.5L21.5 33.8L18.7 36.5L15.9 39.3L13.2 42L13.3 38.5L13 35.1L9.3 34.7L5.7 35.4L2.1 35L1.6 30.7L1.5 26.3L2.4 22L1.7 17.7L1.7 13.3z"/></svg></button>
+      <button class="arrow arrow-next" id="nav-next" aria-label="More cinemas" type="button"><svg viewBox="0 0 34 44" aria-hidden="true"><path d="M2 9.1L5.7 9.3L9.3 9.3L13.2 9L13.3 5.5L12.9 2.1L16.1 4.5L18.5 7.7L20.8 10.9L23.7 13.5L26.3 16.6L29.6 18.8L32 22L29.5 25L26.5 27.7L23.8 30.5L21.5 33.8L18.7 36.5L15.9 39.3L13.2 42L13.3 38.5L13 35.1L9.3 34.7L5.7 35.4L2.1 35L1.6 30.7L1.5 26.3L2.4 22L1.7 17.7L1.7 13.3z"/></svg></button>
     </div>
 
     <div class="programme-row programme-films">
