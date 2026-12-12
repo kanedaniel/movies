@@ -935,9 +935,7 @@
     let globalData = null;
     let currentDayIndex = 0;
 
-    // Kane's shortcut for correcting a listing: visit damovies.cool/?fix once on
-    // a device to show "Wrong film?" links there, ?fix=off to hide them again.
-    // The links only open a GitHub form; GitHub ignores anyone but the repo owner.
+    // Owner's tool. GitHub ignores requests from anyone else
     let fixMode = false;
     try {
       const fixParam = new URLSearchParams(location.search).get('fix');
