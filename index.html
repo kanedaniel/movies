@@ -329,13 +329,20 @@
       scroll-behavior: smooth;
       scroll-snap-type: x proximity;
       scrollbar-width: none;
-      /* names fade out at whichever end has more to see, and stop clear of the fade */
+      /* names break into specks at whichever end has more to see, and stop clear of
+         them. speckFades() draws the specks; until then it's a smooth fade */
       --fade: 44px;
       --fade-l: 0px;
       --fade-r: 0px;
       scroll-padding-inline: var(--fade);
-      -webkit-mask: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
-      mask: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+      -webkit-mask:
+        var(--specks-l, linear-gradient(90deg, transparent, #000)) 0 0 / var(--fade-l) 100% no-repeat,
+        var(--specks-r, linear-gradient(270deg, transparent, #000)) 100% 0 / var(--fade-r) 100% no-repeat,
+        linear-gradient(#000, #000) calc(var(--fade-l) - 1px) 0 / calc(100% - var(--fade-l) - var(--fade-r) + 2px) 100% no-repeat; /* 1px overlap hides the joins */
+      mask:
+        var(--specks-l, linear-gradient(90deg, transparent, #000)) 0 0 / var(--fade-l) 100% no-repeat,
+        var(--specks-r, linear-gradient(270deg, transparent, #000)) 100% 0 / var(--fade-r) 100% no-repeat,
+        linear-gradient(#000, #000) calc(var(--fade-l) - 1px) 0 / calc(100% - var(--fade-l) - var(--fade-r) + 2px) 100% no-repeat; /* 1px overlap hides the joins */
     }
     .cinema-nav::-webkit-scrollbar { display: none; }
     .cinema-nav.more-left { --fade-l: var(--fade); }
@@ -1578,8 +1585,13 @@
       const low = 1 / (1 + Math.exp(2.5));
       tone = tone.map((t, i) => (1 / (1 + Math.exp(-5 * (clamp(t + 0.6 * (t - soft[i])) - 0.5))) - low) / (1 - 2 * low));
 
-      // Atkinson dithering: each speck passes some of its error to its neighbours
-      for (let i = 0; i < count; i++) {
+      dither(tone, w, (i, white) => px.set(white ? [245, 243, 236, 255] : [22, 20, 17, 255], i * 4)); // --paper and --ink
+      pen.putImageData(picture, 0, 0);
+    }
+
+    // Atkinson dithering: each speck passes some of its error to its neighbours
+    function dither(tone, w, mark) {
+      for (let i = 0; i < tone.length; i++) {
         const x = i % w, white = tone[i] > 0.5, error = (tone[i] - white) / 8;
         if (x + 1 < w) tone[i + 1] += error;
         if (x + 2 < w) tone[i + 2] += error;
@@ -1587,10 +1599,35 @@
         tone[i + w] += error;
         if (x + 1 < w) tone[i + w + 1] += error;
         tone[i + 2 * w] += error;
-        px.set(white ? [245, 243, 236, 255] : [22, 20, 17, 255], i * 4); // --paper and --ink
+        mark(i, white);
       }
-      pen.putImageData(picture, 0, 0);
     }
+
+    // The ends of the cinema row break up into the same specks as the posters
+    let fadeDrawn;
+    function speckFades() {
+      const sharpness = window.devicePixelRatio || 1;
+      const w = Math.round(parseFloat(getComputedStyle(navRow).getPropertyValue('--fade')) * sharpness);
+      const h = Math.round(navRow.clientHeight * sharpness);
+      if (!w || !h || fadeDrawn === `${w} ${h}`) return;
+      fadeDrawn = `${w} ${h}`;
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const pen = canvas.getContext('2d');
+      for (const side of ['l', 'r']) {
+        const picture = pen.createImageData(w, h);
+        // a little unevenness stops the specks lining up in columns
+        const tone = Float32Array.from({ length: w * h }, (_, i) => (i % w + 0.5) / w + (Math.random() - 0.5) * 0.12);
+        dither(tone, w, (i, solid) => {
+          const x = i % w;
+          picture.data[(i - x + (side === 'l' ? x : w - 1 - x)) * 4 + 3] = solid ? 255 : 0;
+        });
+        pen.putImageData(picture, 0, 0);
+        navRow.style.setProperty(`--specks-${side}`, `url(${canvas.toDataURL()})`);
+      }
+    }
+    new ResizeObserver(speckFades).observe(navRow);
 
     // Three quick box blurs, which add up to a smooth one
     function blurred(tone, w, h, size) {
