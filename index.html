@@ -497,17 +497,20 @@
       left: 0;
       bottom: 0;
       width: var(--poster-w);
-      border-right: 1px solid var(--ink);
       border-radius: var(--radius) 0 0 var(--radius); /* repeated here: the box alone doesn't always clip it */
       overflow: hidden;
       background: var(--ink);
       isolation: isolate;
     }
 
+    /* The image stops 1px short of the black bar, leaving a line of the poster's
+       own black as its edge. Not a border: Safari doesn't paint borders on this
+       box (filter + rounded corner + overflow), so the poster came up a pixel short */
     .poster img {
       position: absolute;
-      inset: 0;
-      width: 100%;
+      top: 0;
+      left: 0;
+      width: calc(100% - 1px);
       height: 100%;
       object-fit: cover;
       filter: grayscale(1) contrast(1.35) brightness(1.12);
@@ -541,7 +544,7 @@
       mix-blend-mode: multiply;
     }
 
-    .poster.empty { display: grid; place-items: center; background: var(--paper); }
+    .poster.empty { display: grid; place-items: center; background: var(--paper); border-right: 1px solid var(--ink); } /* no filter here, so a border is fine */
     .poster.empty::before {
       content: '';
       width: 46px;
@@ -725,8 +728,9 @@
 
       .film-head { min-height: var(--poster-h); grid-row: 1; }
       /* here the poster meets the white panel along its bottom edge, not its side */
-      .poster { position: relative; grid-area: 1 / 1; bottom: auto; border-right: 0; border-bottom: 1px solid var(--ink); border-radius: var(--radius) 0 0 0; }
-      .film-card:has(.film-times.packed) .poster img { height: 100%; }
+      .poster { position: relative; grid-area: 1 / 1; bottom: auto; border-radius: var(--radius) 0 0 0; }
+      .poster img, .film-card:has(.film-times.packed) .poster img { width: 100%; height: calc(100% - 1px); }
+      .poster.empty { border-right: 0; border-bottom: 1px solid var(--ink); }
       .film-text { grid-column: 1 / -1; }
       .film-head { grid-template-columns: minmax(0, 1fr); padding: 0.5rem 0.6rem 0.5rem 0.85rem; }
       .film-head h3 { font-size: 1.2rem; }
