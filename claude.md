@@ -1,0 +1,27 @@
+# damovies.cool
+
+Session times for 14 Melbourne cinemas on one static page. README.md explains how it all fits together. Kane isn't a developer: explain GitHub steps plainly and do them for him once he agrees.
+
+## Design
+- Old newspaper movie ads, referenced rather than imitated: one black column holding the starred title sign, the nav box and the listings. Strictly black and white, posters included, with a subtle ink bleed on the title and cinema names
+- index.html holds all the CSS and JS inline; keep it that way for now
+- Use the tokens at the top of index.html: --paper, --ink and their variants for colour, --radius (4px) for every corner, --edge, --band, --strip and --gap-film for spacing
+- Fonts: Limelight for the page title only, Libre Franklin for headings, Inter for descriptions, JetBrains Mono for small labels and times
+- Nav box: thin lines divide it, nothing inside has its own frame, and whatever is selected is solid black
+- Every film box is the same size, with session times under the black bar
+- applyFilters() decides what shows, from the search, cinemas, repertory mode and premium seats together. Don't hide films anywhere else
+- Don't introduce new colours or fonts without asking
+
+## Scraper
+- Test scraper changes with `npm run scrape:test` (today only, writes to test-output/, TMDB key optional). Use `SCRAPE_DAYS=7 npm run scrape:test` for a full week, and run it more than once: cinema sites can load slowly and give different results
+- Run `npm test` after touching titles or session data
+- Never edit data/sessions.json, tmdb-cache.json, needs-review.json or scraper-health.json by hand; the daily job writes them
+- A scraper must throw when a page didn't load properly, never return an empty or default day. Publishing today's films under another day is the worst failure
+- Don't use Puppeteer's default waitForFunction polling; it pauses in background tabs. Pass `polling: 500`
+
+## Titles
+- "The Holiday", never "Holiday, The". No all caps. Formats, festivals and special screenings become tags, not part of the title
+- Add new real-world examples to tests/title-pipeline.test.js
+
+## Going live
+- main is the live site. Work on a branch and open a pull request; it runs the tests and a trial scrape. Merge only when Kane says so
