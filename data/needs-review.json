@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T08:04:41.860Z",
-  "count": 19,
+  "generatedAt": "2026-12-12T08:07:19.804Z",
+  "count": 13,
   "items": [
     {
       "canonicalTitle": "The Grapes of Wrath",
@@ -37,32 +37,6 @@
       "scrapedTitle": "The Grapes of Wrath"
     },
     {
-      "canonicalTitle": "King of Darkness",
-      "category": "no-match",
-      "score": 0.48,
-      "topCandidates": [
-        {
-          "tmdbId": 1099276,
-          "title": "The King of Kita: Roar of Darkness",
-          "year": "1997",
-          "score": 0.48,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1099276"
-        },
-        {
-          "tmdbId": 857150,
-          "title": "The King of Minami: Agent of Darkness",
-          "year": "2005",
-          "score": 0.44,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/857150"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Eclipse Cinema",
-      "scrapedTitle": "King of Darkness – Filmmaker Q&A"
-    },
-    {
       "canonicalTitle": "The Witches",
       "category": "ambiguous",
       "score": 1,
@@ -97,72 +71,30 @@
       "scrapedTitle": "The Witches"
     },
     {
-      "canonicalTitle": "Look Back",
-      "category": "ambiguous",
-      "score": 1,
+      "canonicalTitle": "King of Darkness",
+      "category": "no-match",
+      "score": 0.48,
       "topCandidates": [
         {
-          "tmdbId": 1591675,
-          "title": "Look Back",
-          "year": "2026",
-          "score": 1,
+          "tmdbId": 1099276,
+          "title": "The King of Kita: Roar of Darkness",
+          "year": "1997",
+          "score": 0.48,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1591675"
+          "url": "https://www.themoviedb.org/movie/1099276"
         },
         {
-          "tmdbId": 1825943,
-          "title": "Look Back",
-          "year": "2026",
-          "score": 1,
+          "tmdbId": 857150,
+          "title": "The King of Minami: Agent of Darkness",
+          "year": "2005",
+          "score": 0.44,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1825943"
-        },
-        {
-          "tmdbId": 1244492,
-          "title": "Look Back",
-          "year": "2024",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1244492"
+          "url": "https://www.themoviedb.org/movie/857150"
         }
       ],
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Look Back"
-    },
-    {
-      "canonicalTitle": "Bad Apples",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 1198654,
-          "title": "Bad Apples",
-          "year": "2026",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1198654"
-        },
-        {
-          "tmdbId": 1642114,
-          "title": "Bad Apples",
-          "year": "2026",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1642114"
-        },
-        {
-          "tmdbId": 497269,
-          "title": "Bad Apples",
-          "year": "2018",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/497269"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Bad Apples"
+      "cinema": "Eclipse Cinema",
+      "scrapedTitle": "King of Darkness – Filmmaker Q&A"
     },
     {
       "canonicalTitle": "Home Alone and Home Alone 2: Lost in New York",
@@ -172,108 +104,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Cinema Nova",
       "scrapedTitle": "Home Alone and Home Alone 2: Lost in New York"
-    },
-    {
-      "canonicalTitle": "Ghost World",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 1548,
-          "title": "Ghost World",
-          "year": "2001",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1548"
-        },
-        {
-          "tmdbId": 769680,
-          "title": "Ghost World",
-          "year": "2014",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/769680"
-        },
-        {
-          "tmdbId": 345252,
-          "title": "Ghost Meets World",
-          "year": "2016",
-          "score": 0.65,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/345252"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Ghost World"
-    },
-    {
-      "canonicalTitle": "Grey Gardens",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 19851,
-          "title": "Grey Gardens",
-          "year": "2009",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/19851"
-        },
-        {
-          "tmdbId": 17346,
-          "title": "Grey Gardens",
-          "year": "1976",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/17346"
-        },
-        {
-          "tmdbId": 1230774,
-          "title": "Ghosts of Grey Gardens",
-          "year": "2005",
-          "score": 0.55,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1230774"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Grey Gardens"
-    },
-    {
-      "canonicalTitle": "A Better Tomorrow",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 11471,
-          "title": "A Better Tomorrow",
-          "year": "1986",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/11471"
-        },
-        {
-          "tmdbId": 497768,
-          "title": "A Better Tomorrow",
-          "year": "2018",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/497768"
-        },
-        {
-          "tmdbId": 58959,
-          "title": "A Better Tomorrow",
-          "year": "2010",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/58959"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Better Tomorrow, A"
     },
     {
       "canonicalTitle": "The Fence",
@@ -317,40 +147,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Lido Cinemas",
       "scrapedTitle": "Jan Tankard’s Bête Noire"
-    },
-    {
-      "canonicalTitle": "Lido Film Trivia - Christmas Edition",
-      "category": "no-match",
-      "score": 0.64,
-      "topCandidates": [
-        {
-          "tmdbId": 1177219,
-          "title": "All Killa No Filla - Christmas Edition",
-          "year": null,
-          "score": 0.64,
-          "viaVariant": "dash-split",
-          "url": "https://www.themoviedb.org/movie/1177219"
-        },
-        {
-          "tmdbId": 919644,
-          "title": "Circus of Altrades: Christmas Edition",
-          "year": "2021",
-          "score": 0.61,
-          "viaVariant": "dash-split",
-          "url": "https://www.themoviedb.org/movie/919644"
-        },
-        {
-          "tmdbId": 744937,
-          "title": "The Christmas Edition",
-          "year": "2020",
-          "score": 0.56,
-          "viaVariant": "dash-split",
-          "url": "https://www.themoviedb.org/movie/744937"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Lido Cinemas",
-      "scrapedTitle": "Lido Film Trivia - Christmas Edition"
     },
     {
       "canonicalTitle": "Spider-Man: (Brand New) Brand New Day",
@@ -439,49 +235,6 @@
       "scrapedTitle": "Black Christmas"
     },
     {
-      "canonicalTitle": "Wild Asia",
-      "category": "no-match",
-      "score": 0.43,
-      "topCandidates": [
-        {
-          "tmdbId": 1033952,
-          "title": "Wild Edens: South Asia",
-          "year": "2019",
-          "score": 0.43,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1033952"
-        },
-        {
-          "tmdbId": 1633329,
-          "title": "Wild Asia: Life at Extremes",
-          "year": "2026",
-          "score": 0.35,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1633329"
-        },
-        {
-          "tmdbId": 790294,
-          "title": "Wild Asia Creatures of The Thaw",
-          "year": "2009",
-          "score": 0.29,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/790294"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "Wild Asia 3D"
-    },
-    {
-      "canonicalTitle": "Dune: Part One & Two",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
-    },
-    {
       "canonicalTitle": "Museum Alive",
       "category": "no-match",
       "score": 0.25,
@@ -540,6 +293,49 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Imax Melbourne",
       "scrapedTitle": "Australia 3D"
+    },
+    {
+      "canonicalTitle": "Dune: Part One & Two",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Imax Melbourne",
+      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
+    },
+    {
+      "canonicalTitle": "Wild Asia",
+      "category": "no-match",
+      "score": 0.43,
+      "topCandidates": [
+        {
+          "tmdbId": 1033952,
+          "title": "Wild Edens: South Asia",
+          "year": "2019",
+          "score": 0.43,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1033952"
+        },
+        {
+          "tmdbId": 1633329,
+          "title": "Wild Asia: Life at Extremes",
+          "year": "2026",
+          "score": 0.35,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1633329"
+        },
+        {
+          "tmdbId": 790294,
+          "title": "Wild Asia Creatures of The Thaw",
+          "year": "2009",
+          "score": 0.29,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/790294"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Imax Melbourne",
+      "scrapedTitle": "Wild Asia 3D"
     }
   ]
 }

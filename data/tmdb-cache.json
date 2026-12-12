@@ -774,46 +774,14 @@
   },
   "grey gardens": {
     "title": "Grey Gardens",
-    "overview": "Based on the life stories of the eccentric aunt and first cousin of Jackie Onassis raised as Park Avenue débutantes but who withdrew from New York society, taking shelter at their Long Island summer home, \"Grey Gardens.\" As their wealth and contact with the outside world dwindled, so did their grasp on reality.",
-    "posterPath": "https://image.tmdb.org/t/p/w300/9iO11PLhIGCzN6n2V92XcANQ8M9.jpg",
-    "rating": 6.795,
-    "year": "2009",
-    "runtime": 104,
-    "trailerUrl": "https://www.youtube.com/watch?v=3LXmQfbp-LM",
-    "tmdbId": 19851,
-    "fetchedAt": "2026-12-12T07:33:23.280Z",
-    "review": {
-      "canonicalTitle": "Grey Gardens",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 19851,
-          "title": "Grey Gardens",
-          "year": "2009",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/19851"
-        },
-        {
-          "tmdbId": 17346,
-          "title": "Grey Gardens",
-          "year": "1976",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/17346"
-        },
-        {
-          "tmdbId": 1230774,
-          "title": "Ghosts of Grey Gardens",
-          "year": "2005",
-          "score": 0.55,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1230774"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json."
-    }
+    "overview": "Edie Bouvier Beale and her mother, Edith, two aging, eccentric relatives of Jackie Kennedy Onassis, are the sole inhabitants of a Long Island estate. The women reveal themselves to be misfits with outsized, engaging personalities. Much of the conversation is centered on their pasts, as mother and daughter now rarely leave home.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/jb6o66HE1duy0L7MJzEZXvrrsux.jpg",
+    "rating": 7.252,
+    "year": "1976",
+    "runtime": 95,
+    "trailerUrl": "https://www.youtube.com/watch?v=mumWYU5aHBU",
+    "tmdbId": 17346,
+    "fetchedAt": "2026-12-12T08:05:45.304Z"
   },
   "ha-chan, shake your booty!": {
     "title": "Ha-Chan, Shake Your Booty!",
