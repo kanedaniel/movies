@@ -154,7 +154,7 @@
     }
 
     /* The right side of each poster: ink eats into the picture, then into the
-       white beside it. Drawn over the poster, whose filter would change the ink */
+       white beside it */
     .film-card::before {
       content: '';
       position: absolute;
@@ -574,12 +574,10 @@
       border-radius: var(--radius) 0 0 var(--radius); /* repeated here: the box alone doesn't always clip it */
       overflow: hidden;
       background: var(--ink);
-      isolation: isolate;
     }
 
     /* The image stops 1px short of the black bar, leaving a line of the poster's
-       own black as its edge. Not a border: Safari doesn't paint borders on this
-       box (filter + rounded corner + overflow), so the poster came up a pixel short */
+       own black as its edge. Not a border: Safari has dropped borders on this box */
     .poster img {
       position: absolute;
       top: 0;
@@ -587,38 +585,15 @@
       width: calc(100% - 1px);
       height: 100%;
       object-fit: cover;
-      filter: grayscale(1) contrast(1.35) brightness(1.12);
+      visibility: hidden; /* until printPoster() has turned it into specks */
     }
+    .poster img.printed { visibility: visible; }
+    .poster img.plain { visibility: visible; filter: grayscale(1) contrast(1.6); } /* if that fails */
 
     /* Very busy days stretch the box: keep the poster's shape, black below it */
     .film-card:has(.film-times.packed) .poster img { height: var(--poster-h); }
 
-    /* Printing-press dots over the poster */
-    .poster::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle, #000 18%, transparent 62%) 0 0 / 4px 4px,
-        radial-gradient(circle, #000 18%, transparent 62%) 2px 2px / 4px 4px,
-        #fff;
-      mix-blend-mode: soft-light;
-      opacity: 0.6;
-    }
-
-    /* Prints the poster in the page's own ink and paper: the filter lifts pure
-       black to match --ink (so start from pure black), the layer tints the whites */
-    .poster:not(.empty) { --ink: #000; filter: contrast(0.855) brightness(1.078); }
-    .poster:not(.empty)::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: var(--paper);
-      mix-blend-mode: multiply;
-    }
-
-    .poster.empty { display: grid; place-items: center; background: var(--paper); border-right: 1px solid var(--ink); } /* no filter here, so a border is fine */
+    .poster.empty { display: grid; place-items: center; background: var(--paper); border-right: 1px solid var(--ink); }
     .poster.empty::before {
       content: '';
       width: 46px;
@@ -627,7 +602,6 @@
       -webkit-mask: var(--star) center / contain no-repeat;
       mask: var(--star) center / contain no-repeat;
     }
-    .poster.empty::after { display: none; }
 
     .poster.double img { animation: poster-fade 5s infinite; }
     .poster.double img:nth-child(2) { animation-delay: -2.5s; }
@@ -1276,11 +1250,11 @@
             let poster;
             if (isDouble && session.films && session.films.length >= 2 && session.films[0]?.posterPath && session.films[1]?.posterPath) {
               poster = `<div class="poster double">
-                <img src="${esc(session.films[0].posterPath)}" alt="" loading="lazy">
-                <img src="${esc(session.films[1].posterPath)}" alt="" loading="lazy">
+                ${posterImg(session.films[0].posterPath)}
+                ${posterImg(session.films[1].posterPath)}
               </div>`;
             } else if (session.posterPath) {
-              poster = `<div class="poster"><img src="${esc(session.posterPath)}" alt="" loading="lazy"></div>`;
+              poster = `<div class="poster">${posterImg(session.posterPath)}</div>`;
             } else {
               poster = '<div class="poster empty"></div>';
             }
@@ -1492,6 +1466,143 @@
 
     new ResizeObserver(spaceStars).observe(sign);
     runStars(2200);
+
+    // Prints each poster as fine black specks on paper, like a photocopied
+    // newspaper ad. Every poster is balanced to its own lights and darks first,
+    // so pale and dark ones come out equally strong
+    // Reading a picture's pixels needs permission from the poster site, asked for
+    // with crossorigin. "?print" avoids copies browsers saved without asking
+    const posterImg = address => `<img src="${esc(address)}?print" alt="" loading="lazy" crossorigin="anonymous">`;
+    const printedPosters = new Map(); // finished pictures, by address and size
+    const posterQueue = [];
+    let printing = false;
+
+    function queuePoster(img) {
+      if (!posterQueue.includes(img)) posterQueue.push(img);
+      if (!printing) { printing = true; setTimeout(printNextPoster); }
+    }
+    // One at a time, with a pause between, so scrolling stays smooth
+    async function printNextPoster() {
+      const img = posterQueue.shift();
+      if (!img) { printing = false; return; }
+      if (img.isConnected) {
+        try { await printPoster(img); }
+        catch (e) { console.warn('Poster shown plain:', e); img.classList.add('plain'); }
+      }
+      setTimeout(printNextPoster);
+    }
+    document.addEventListener('load', e => {
+      if (!e.target.matches?.('.poster img')) return;
+      if (e.target.src.startsWith('blob:')) e.target.classList.add('printed');
+      else if (!e.target.classList.contains('plain')) queuePoster(e.target);
+    }, true);
+    document.addEventListener('error', e => {
+      const img = e.target;
+      if (!img.matches?.('.poster img') || !img.crossOrigin) return;
+      img.classList.add('plain');
+      img.removeAttribute('crossorigin');
+      img.src = img.src.replace('?print', '');
+    }, true);
+    const posterSizes = new ResizeObserver(entries => entries.forEach(e => queuePoster(e.target)));
+
+    async function printPoster(img) {
+      const sharpness = window.devicePixelRatio || 1;
+      const w = Math.round(img.clientWidth * sharpness), h = Math.round(img.clientHeight * sharpness);
+      if (!w || !h) { posterSizes.observe(img); return; } // folded away: printed once it shows
+      const address = img.dataset.poster ||= img.src;
+      const key = `${address} ${w} ${h}`;
+      if (img.dataset.print === key) return;
+      img.dataset.print = key;
+      if (!printedPosters.has(key)) {
+        let original = img;
+        if (img.src !== address) {
+          original = new Image();
+          original.crossOrigin = 'anonymous';
+          original.src = address;
+          await original.decode();
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        speckle(canvas, original, sharpness);
+        const picture = await new Promise(done => canvas.toBlob(done));
+        printedPosters.set(key, URL.createObjectURL(picture));
+      }
+      img.src = printedPosters.get(key);
+      posterSizes.observe(img);
+    }
+
+    function speckle(canvas, original, sharpness) {
+      const w = canvas.width, h = canvas.height, count = w * h;
+      const pen = canvas.getContext('2d', { willReadFrequently: true });
+      const fit = Math.max(w / original.naturalWidth, h / original.naturalHeight);
+      const fw = original.naturalWidth * fit, fh = original.naturalHeight * fit;
+      pen.imageSmoothingQuality = 'high';
+      pen.drawImage(original, (w - fw) / 2, (h - fh) / 2, fw, fh);
+      const picture = pen.getImageData(0, 0, w, h), px = picture.data;
+      let tone = new Float32Array(count);
+      for (let i = 0; i < count; i++) tone[i] = (px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11) / 255;
+
+      // Stretch to full black and white, then move this poster's own divide
+      // between dark and light (Otsu's method) to the middle
+      const shades = new Float64Array(256);
+      for (const t of tone) shades[Math.round(t * 255)]++;
+      const shadeAt = share => { let seen = 0, s = 0; while (s < 255 && (seen += shades[s]) <= count * share) s++; return s; };
+      const dark = shadeAt(0.01), range = Math.max(1, shadeAt(0.985) - dark);
+      const level = s => Math.min(1, Math.max(0, (s - dark) / range));
+      let total = 0, below = 0, belowSum = 0, best = -1, divide = 0.5;
+      shades.forEach((n, s) => total += n * level(s));
+      shades.forEach((n, s) => {
+        below += n;
+        belowSum += n * level(s);
+        if (!below || below === count) return;
+        const gap = below * (count - below) * (belowSum / below - (total - belowSum) / (count - below)) ** 2;
+        if (gap > best) { best = gap; divide = level(s); }
+      });
+      const bend = Math.log(0.5) / Math.log(Math.min(0.8, Math.max(0.2, divide)));
+      const clamp = t => t < 0 ? 0 : t > 1 ? 1 : t;
+      tone = tone.map(t => level(t * 255) ** bend);
+
+      // Bring out local detail, then fine detail, then push towards black or white
+      let soft = blurred(tone, w, h, 16 * sharpness);
+      tone = tone.map((t, i) => clamp(t + 0.4 * (t - soft[i])));
+      soft = blurred(tone, w, h, 0.8 * sharpness);
+      const low = 1 / (1 + Math.exp(2.5));
+      tone = tone.map((t, i) => (1 / (1 + Math.exp(-5 * (clamp(t + 0.6 * (t - soft[i])) - 0.5))) - low) / (1 - 2 * low));
+
+      // Atkinson dithering: each speck passes some of its error to its neighbours
+      for (let i = 0; i < count; i++) {
+        const x = i % w, white = tone[i] > 0.5, error = (tone[i] - white) / 8;
+        if (x + 1 < w) tone[i + 1] += error;
+        if (x + 2 < w) tone[i + 2] += error;
+        if (x > 0) tone[i + w - 1] += error; // past the last row these do nothing
+        tone[i + w] += error;
+        if (x + 1 < w) tone[i + w + 1] += error;
+        tone[i + 2 * w] += error;
+        px.set(white ? [245, 243, 236, 255] : [22, 20, 17, 255], i * 4); // --paper and --ink
+      }
+      pen.putImageData(picture, 0, 0);
+    }
+
+    // Three quick box blurs, which add up to a smooth one
+    function blurred(tone, w, h, size) {
+      const reach = Math.max(1, Math.round((Math.sqrt(4 * size * size + 1) - 1) / 2));
+      let from = tone, to = new Float32Array(tone.length);
+      const pass = (lines, length, step, next) => {
+        for (let l = 0; l < lines; l++) {
+          const start = l * next, at = i => from[start + Math.min(length - 1, Math.max(0, i)) * step];
+          let sum = 0;
+          for (let i = -reach; i <= reach; i++) sum += at(i);
+          for (let i = 0; i < length; i++) {
+            to[start + i * step] = sum / (2 * reach + 1);
+            sum += at(i + reach + 1) - at(i - reach);
+          }
+        }
+        [from, to] = [to, from === tone ? new Float32Array(tone.length) : from];
+      };
+      for (let n = 0; n < 3; n++) { pass(h, w, 1, w); pass(w, h, w, 1); }
+      return from;
+    }
 
     function esc(text) {
       if (!text) return '';
