@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f0efea">
+  <meta name="theme-color" content="#f5f3ec">
   <title>Melbourne Movie Times | Independent Cinemas | damovies.cool</title>
   <meta name="description" content="Today's movie session times across Melbourne's independent cinemas — ACMI, Cinema Nova, The Astor, Lido, Palace, Sun Theatre, Hoyts and more. Updated daily.">
   <link rel="canonical" href="https://damovies.cool/">
@@ -55,7 +55,7 @@
        Tokens: old newspaper movie ads, one ink on newsprint
        ============================================ */
     :root {
-      --paper:      oklch(95% 0.012 95);
+      --paper:      oklch(96.5% 0.01 95); /* #f5f3ec, repeated in --star and theme-color */
       --paper-dim:  oklch(88% 0.008 95);
       --ink:        oklch(19% 0.006 80);
       --ink-dim:    oklch(43% 0.008 80);
@@ -76,7 +76,7 @@
       --container:  940px;
 
       --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath stroke='black' stroke-width='2' d='M1 1l10 10M11 1L1 11'/%3E%3C/svg%3E");
-      --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpath fill='%23f1f0ec' d='M12 3l2.6 6.6 7.1.5-5.5 4.5 1.8 6.9-6-3.9-6 3.9 1.8-6.9L2.3 10.1l7.1-.5z'/%3E%3C/svg%3E");
+      --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpath fill='%23f5f3ec' d='M12 3l2.6 6.6 7.1.5-5.5 4.5 1.8 6.9-6-3.9-6 3.9 1.8-6.9L2.3 10.1l7.1-.5z'/%3E%3C/svg%3E");
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -317,7 +317,7 @@
     .search-input::placeholder { color: var(--ink-dim); opacity: 1; font-size: 0.78rem; }
 
     .repertory { position: relative; display: flex; }
-    .repertory .repertory-label { cursor: help; padding: 0 var(--inset); font-family: var(--heading); font-size: 0.95rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+    .repertory .repertory-label { cursor: pointer; padding: 0 var(--inset); font-family: var(--heading); font-size: 0.95rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
     .repertory-toggle-switch { display: flex; }
     .repertory-toggle-switch button { width: max(var(--arrow-w), 1.65rem); font-size: 0.78rem; border-left: var(--line); }
 
@@ -339,8 +339,15 @@
     }
     .repertory-label:focus-visible ~ .repertory-tip, .repertory-label.open ~ .repertory-tip { visibility: visible; }
     @media (hover: hover) { .repertory-label:hover ~ .repertory-tip { visibility: visible; } }
-    /* No cursor to change on a touchscreen, so show the question mark instead */
-    @media (hover: none) { .repertory-label::after { content: ' ?'; font-weight: 400; } }
+    /* Black circle so it's clearly something to press; the whole label is the button */
+    .help-mark {
+      display: inline-grid; place-items: center;
+      width: 1.2rem; height: 1.2rem; margin-left: 0.5rem;
+      border-radius: 50%;
+      background: var(--ink); color: var(--paper);
+      font-size: 0.78rem; line-height: 1; letter-spacing: 0;
+      vertical-align: 0.05em;
+    }
 
     /* Fine print along the foot of the box */
     .confirm-note { text-align: center; border-top: var(--line); padding: 0.5rem var(--inset) 0.55rem; font-size: 0.8rem; line-height: 1.4; color: var(--ink-dim); }
@@ -522,6 +529,18 @@
       opacity: 0.6;
     }
 
+    /* Prints the poster in the page's own ink and paper: the filter lifts pure
+       black to match --ink (so start from pure black), the layer tints the whites */
+    .poster:not(.empty) { --ink: #000; filter: contrast(0.855) brightness(1.078); }
+    .poster:not(.empty)::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--paper);
+      mix-blend-mode: multiply;
+    }
+
     .poster.empty { display: grid; place-items: center; background: var(--paper); }
     .poster.empty::before {
       content: '';
@@ -684,6 +703,7 @@
       .bill::before { background-size: 15px 20px; }
 
       .programme { --row: 48px; --arrow-w: 44px; --inset: 0.75rem; }
+      .arrow { display: none; } /* swiped instead; the fade shows there's more */
       .day-name { font-size: 1.4rem; }
       .day-caret { margin-left: 0.5rem; }
       .date-banner, .menu-date, .day-menu button { font-size: 0.72rem; }
@@ -796,7 +816,7 @@
         <input type="search" class="search-input" id="film-search" placeholder="Search films" autocomplete="off">
       </div>
       <div class="repertory">
-        <button class="repertory-label" id="repertory-label" type="button" aria-describedby="repertory-tip">Repertory mode</button>
+        <button class="repertory-label" id="repertory-label" type="button" aria-describedby="repertory-tip">Repertory mode<span class="help-mark" aria-hidden="true">?</span></button>
         <span class="repertory-tip" id="repertory-tip" role="tooltip">Only shows movies released before <span id="repertory-year"></span></span>
         <div class="repertory-toggle-switch" role="group" aria-labelledby="repertory-label">
           <button id="repertory-off" type="button" aria-pressed="true">Off</button>
@@ -1456,7 +1476,7 @@
     const repertoryLabel = document.getElementById('repertory-label');
     repertoryLabel.addEventListener('click', () => repertoryLabel.classList.toggle('open'));
     repertoryLabel.addEventListener('mouseleave', () => repertoryLabel.classList.remove('open'));
-    document.addEventListener('click', (e) => { if (e.target !== repertoryLabel) repertoryLabel.classList.remove('open'); });
+    document.addEventListener('click', (e) => { if (!repertoryLabel.contains(e.target)) repertoryLabel.classList.remove('open'); });
 
     repertoryOnBtn.addEventListener('click', () => setRepertoryMode(true));
     repertoryOffBtn.addEventListener('click', () => setRepertoryMode(false));
