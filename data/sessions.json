@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:51:36.967Z",
+  "generatedAt": "2026-12-12T08:04:41.860Z",
   "days": [
     {
       "date": "Saturday 12 December 2026",
@@ -421,12 +421,12 @@
                 "12:10pm"
               ],
               "url": "https://www.cinemanova.com.au/films/godzilla-minus-zero-minus-colour",
-              "overview": null,
-              "posterPath": null,
-              "rating": null,
-              "year": null,
-              "runtime": null,
-              "trailerUrl": null
+              "overview": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg",
+              "rating": 7.629,
+              "year": "2026",
+              "runtime": 135,
+              "trailerUrl": "https://www.youtube.com/watch?v=XbWoyfA44qA"
             },
             {
               "title": "Wicker",
@@ -644,20 +644,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
             },
             {
-              "title": "The Further Mis-Adventures of Cliff Booth",
-              "tags": [],
-              "times": [
-                "6:30pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114359",
-              "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
-              "rating": 7.8,
-              "year": "2026",
-              "runtime": 141,
-              "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
-            },
-            {
               "title": "You Can See Everything",
               "tags": [],
               "times": [
@@ -698,20 +684,6 @@
               "year": "2026",
               "runtime": 107,
               "trailerUrl": "https://www.youtube.com/watch?v=MLA088_Ideo"
-            },
-            {
-              "title": "The Fox",
-              "tags": [],
-              "times": [
-                "6:30pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114360",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
             },
             {
               "title": "Her Private Hell",
@@ -798,20 +770,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=bOFRnkiBDO4"
             },
             {
-              "title": "Wild Horse Nine",
-              "tags": [],
-              "times": [
-                "6:30pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114362",
-              "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
-              "rating": 7.892,
-              "year": "2026",
-              "runtime": 117,
-              "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
-            },
-            {
               "title": "The Debut",
               "tags": [],
               "times": [
@@ -849,7 +807,6 @@
               "title": "I Play Rocky",
               "tags": [],
               "times": [
-                "6:30pm",
                 "9:30pm"
               ],
               "url": "https://www.hoyts.com.au/movies/i-play-rocky",
@@ -917,23 +874,6 @@
               "year": "2026",
               "runtime": 175,
               "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
-            },
-            {
-              "title": "The Happiest Cell",
-              "tags": [
-                "Vietnamese",
-                "Eng subs"
-              ],
-              "times": [
-                "6:30pm"
-              ],
-              "url": "https://www.hoyts.com.au/movies/the-happiest-cell-vietnamese-eng-sub",
-              "overview": "Phuc (Tuan Tran), once a gentle and kind-hearted teacher, became a murderer—and ended up in prison—in a desperate attempt to save his younger sister (Sally Hong Anh). Life behind bars was grueling, yet Phuc endured it with patience, hoping for an early release. Thanks to his innate goodness, he gradually influenced Tu (Ma Ran Do)—a strictly principled prison guard—and his fellow inmates, fostering positive change, harmony, and mutual empathy among them. While this \"most unique lesson\" was unfolding within the prison walls, Phuc’s sister was facing a challenging life on the outside without her brother by her side. Meanwhile, the notorious inmate Long (Luong The Thanh) was constantly lurking, waiting for the right moment to exact revenge on Phuc.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/lQWHcA1Lt2MOizjyCcOZHzsZeOP.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 127,
-              "trailerUrl": "https://www.youtube.com/watch?v=gXfaBKCL9z4"
             },
             {
               "title": "The Odyssey",
@@ -2222,12 +2162,12 @@
                 "12:10pm"
               ],
               "url": "https://www.cinemanova.com.au/films/godzilla-minus-zero-minus-colour",
-              "overview": null,
-              "posterPath": null,
-              "rating": null,
-              "year": null,
-              "runtime": null,
-              "trailerUrl": null
+              "overview": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg",
+              "rating": 7.629,
+              "year": "2026",
+              "runtime": 135,
+              "trailerUrl": "https://www.youtube.com/watch?v=XbWoyfA44qA"
             },
             {
               "title": "Wicker",
@@ -2421,22 +2361,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
             },
             {
-              "title": "The Further Mis-Adventures of Cliff Booth",
-              "tags": [],
-              "times": [
-                "1:05pm",
-                "3:45pm",
-                "6:30pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114412",
-              "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
-              "rating": 7.8,
-              "year": "2026",
-              "runtime": 141,
-              "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
-            },
-            {
               "title": "You Can See Everything",
               "tags": [],
               "times": [
@@ -2483,6 +2407,22 @@
               "year": "2026",
               "runtime": 107,
               "trailerUrl": "https://www.youtube.com/watch?v=MLA088_Ideo"
+            },
+            {
+              "title": "The Further Mis-Adventures of Cliff Booth",
+              "tags": [],
+              "times": [
+                "1:05pm",
+                "3:45pm",
+                "6:30pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114412",
+              "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
+              "rating": 7.8,
+              "year": "2026",
+              "runtime": 141,
+              "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
             },
             {
               "title": "The Fox",
@@ -4781,12 +4721,12 @@
                 "12:10pm"
               ],
               "url": "https://www.cinemanova.com.au/films/godzilla-minus-zero-minus-colour",
-              "overview": null,
-              "posterPath": null,
-              "rating": null,
-              "year": null,
-              "runtime": null,
-              "trailerUrl": null
+              "overview": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg",
+              "rating": 7.629,
+              "year": "2026",
+              "runtime": 135,
+              "trailerUrl": "https://www.youtube.com/watch?v=XbWoyfA44qA"
             },
             {
               "title": "Wicker",
@@ -5036,22 +4976,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
             },
             {
-              "title": "The Further Mis-Adventures of Cliff Booth",
-              "tags": [],
-              "times": [
-                "12:30pm",
-                "3:30pm",
-                "6:30pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114279",
-              "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
-              "rating": 7.8,
-              "year": "2026",
-              "runtime": 141,
-              "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
-            },
-            {
               "title": "You Can See Everything",
               "tags": [],
               "times": [
@@ -5098,6 +5022,22 @@
               "year": "2026",
               "runtime": 107,
               "trailerUrl": "https://www.youtube.com/watch?v=MLA088_Ideo"
+            },
+            {
+              "title": "The Further Mis-Adventures of Cliff Booth",
+              "tags": [],
+              "times": [
+                "12:30pm",
+                "3:30pm",
+                "6:30pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114279",
+              "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
+              "rating": 7.8,
+              "year": "2026",
+              "runtime": 141,
+              "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
             },
             {
               "title": "The Fox",
@@ -7019,12 +6959,12 @@
                 "12:10pm"
               ],
               "url": "https://www.cinemanova.com.au/films/godzilla-minus-zero-minus-colour",
-              "overview": null,
-              "posterPath": null,
-              "rating": null,
-              "year": null,
-              "runtime": null,
-              "trailerUrl": null
+              "overview": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg",
+              "rating": 7.629,
+              "year": "2026",
+              "runtime": 135,
+              "trailerUrl": "https://www.youtube.com/watch?v=XbWoyfA44qA"
             },
             {
               "title": "Wicker",
@@ -7259,22 +7199,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
             },
             {
-              "title": "The Further Mis-Adventures of Cliff Booth",
-              "tags": [],
-              "times": [
-                "12:45pm",
-                "4:00pm",
-                "7:00pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114304",
-              "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
-              "rating": 7.8,
-              "year": "2026",
-              "runtime": 141,
-              "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
-            },
-            {
               "title": "You Can See Everything",
               "tags": [],
               "times": [
@@ -7320,6 +7244,22 @@
               "year": "2026",
               "runtime": 107,
               "trailerUrl": "https://www.youtube.com/watch?v=MLA088_Ideo"
+            },
+            {
+              "title": "The Further Mis-Adventures of Cliff Booth",
+              "tags": [],
+              "times": [
+                "12:45pm",
+                "4:00pm",
+                "7:00pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114304",
+              "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
+              "rating": 7.8,
+              "year": "2026",
+              "runtime": 141,
+              "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
             },
             {
               "title": "The Fox",
@@ -9635,12 +9575,12 @@
                 "8:40pm"
               ],
               "url": "https://www.cinemanova.com.au/films/godzilla-minus-zero-minus-colour",
-              "overview": null,
-              "posterPath": null,
-              "rating": null,
-              "year": null,
-              "runtime": null,
-              "trailerUrl": null
+              "overview": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg",
+              "rating": 7.629,
+              "year": "2026",
+              "runtime": 135,
+              "trailerUrl": "https://www.youtube.com/watch?v=XbWoyfA44qA"
             },
             {
               "title": "Pan's Labyrinth",
@@ -9730,22 +9670,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
             },
             {
-              "title": "The Further Mis-Adventures of Cliff Booth",
-              "tags": [],
-              "times": [
-                "12:45pm",
-                "4:20pm",
-                "7:00pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114347",
-              "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
-              "rating": 7.8,
-              "year": "2026",
-              "runtime": 141,
-              "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
-            },
-            {
               "title": "You Can See Everything",
               "tags": [],
               "times": [
@@ -9791,6 +9715,22 @@
               "year": "2026",
               "runtime": 107,
               "trailerUrl": "https://www.youtube.com/watch?v=MLA088_Ideo"
+            },
+            {
+              "title": "The Further Mis-Adventures of Cliff Booth",
+              "tags": [],
+              "times": [
+                "12:45pm",
+                "4:20pm",
+                "7:00pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114347",
+              "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
+              "rating": 7.8,
+              "year": "2026",
+              "runtime": 141,
+              "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
             },
             {
               "title": "The Fox",

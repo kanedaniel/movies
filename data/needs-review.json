@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T07:51:36.967Z",
-  "count": 20,
+  "generatedAt": "2026-12-12T08:04:41.860Z",
+  "count": 19,
   "items": [
     {
       "canonicalTitle": "The Grapes of Wrath",
@@ -131,15 +131,6 @@
       "scrapedTitle": "Look Back"
     },
     {
-      "canonicalTitle": "Godzilla Minus Zero: Minus Colour",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Godzilla Minus Zero: Minus Colour"
-    },
-    {
       "canonicalTitle": "Bad Apples",
       "category": "ambiguous",
       "score": 1,
@@ -217,40 +208,6 @@
       "scrapedTitle": "Ghost World"
     },
     {
-      "canonicalTitle": "A Better Tomorrow",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 11471,
-          "title": "A Better Tomorrow",
-          "year": "1986",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/11471"
-        },
-        {
-          "tmdbId": 497768,
-          "title": "A Better Tomorrow",
-          "year": "2018",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/497768"
-        },
-        {
-          "tmdbId": 58959,
-          "title": "A Better Tomorrow",
-          "year": "2010",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/58959"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Better Tomorrow, A"
-    },
-    {
       "canonicalTitle": "Grey Gardens",
       "category": "ambiguous",
       "score": 1,
@@ -283,6 +240,40 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Cinema Nova",
       "scrapedTitle": "Grey Gardens"
+    },
+    {
+      "canonicalTitle": "A Better Tomorrow",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 11471,
+          "title": "A Better Tomorrow",
+          "year": "1986",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/11471"
+        },
+        {
+          "tmdbId": 497768,
+          "title": "A Better Tomorrow",
+          "year": "2018",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/497768"
+        },
+        {
+          "tmdbId": 58959,
+          "title": "A Better Tomorrow",
+          "year": "2010",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/58959"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Better Tomorrow, A"
     },
     {
       "canonicalTitle": "The Fence",
@@ -448,6 +439,49 @@
       "scrapedTitle": "Black Christmas"
     },
     {
+      "canonicalTitle": "Wild Asia",
+      "category": "no-match",
+      "score": 0.43,
+      "topCandidates": [
+        {
+          "tmdbId": 1033952,
+          "title": "Wild Edens: South Asia",
+          "year": "2019",
+          "score": 0.43,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1033952"
+        },
+        {
+          "tmdbId": 1633329,
+          "title": "Wild Asia: Life at Extremes",
+          "year": "2026",
+          "score": 0.35,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1633329"
+        },
+        {
+          "tmdbId": 790294,
+          "title": "Wild Asia Creatures of The Thaw",
+          "year": "2009",
+          "score": 0.29,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/790294"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Imax Melbourne",
+      "scrapedTitle": "Wild Asia 3D"
+    },
+    {
+      "canonicalTitle": "Dune: Part One & Two",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Imax Melbourne",
+      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
+    },
+    {
       "canonicalTitle": "Museum Alive",
       "category": "no-match",
       "score": 0.25,
@@ -506,49 +540,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Imax Melbourne",
       "scrapedTitle": "Australia 3D"
-    },
-    {
-      "canonicalTitle": "Dune: Part One & Two",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
-    },
-    {
-      "canonicalTitle": "Wild Asia",
-      "category": "no-match",
-      "score": 0.43,
-      "topCandidates": [
-        {
-          "tmdbId": 1033952,
-          "title": "Wild Edens: South Asia",
-          "year": "2019",
-          "score": 0.43,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1033952"
-        },
-        {
-          "tmdbId": 1633329,
-          "title": "Wild Asia: Life at Extremes",
-          "year": "2026",
-          "score": 0.35,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1633329"
-        },
-        {
-          "tmdbId": 790294,
-          "title": "Wild Asia Creatures of The Thaw",
-          "year": "2009",
-          "score": 0.29,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/790294"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "Wild Asia 3D"
     }
   ]
 }
