@@ -1717,46 +1717,14 @@
   },
   "tusk": {
     "title": "Tusk",
-    "overview": "When his best friend and podcast co-host goes missing in the backwoods of Canada, a young guy joins forces with his friend's girlfriend to search for him.",
-    "posterPath": "https://image.tmdb.org/t/p/w300/pA2SgITmH0lzet9Nn5cxeinRKMv.jpg",
-    "rating": 5.543,
-    "year": "2014",
-    "runtime": 102,
-    "trailerUrl": "https://www.youtube.com/watch?v=BCQJnOn0ru0",
-    "tmdbId": 246403,
-    "fetchedAt": "2026-12-12T07:33:44.721Z",
-    "review": {
-      "canonicalTitle": "Tusk",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 246403,
-          "title": "Tusk",
-          "year": "2014",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/246403"
-        },
-        {
-          "tmdbId": 86942,
-          "title": "Tusk",
-          "year": "1980",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/86942"
-        },
-        {
-          "tmdbId": 717750,
-          "title": "Tusk",
-          "year": "2014",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/717750"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json."
-    }
+    "overview": "An English girl and an Indian elephant, born on the same day, share a common destiny...",
+    "posterPath": "https://image.tmdb.org/t/p/w300/xX5zsPZkygZ8GlbSd3STHVoNOxd.jpg",
+    "rating": 4.841,
+    "year": "1980",
+    "runtime": 119,
+    "trailerUrl": "https://www.youtube.com/watch?v=vum6Ymho5TQ",
+    "tmdbId": 86942,
+    "fetchedAt": "2026-12-12T07:50:21.334Z"
   },
   "violent night 2": {
     "title": "Violent Night 2",

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T07:46:53.205Z",
-  "count": 25,
+  "generatedAt": "2026-12-12T07:51:36.967Z",
+  "count": 20,
   "items": [
     {
       "canonicalTitle": "The Grapes of Wrath",
@@ -37,6 +37,32 @@
       "scrapedTitle": "The Grapes of Wrath"
     },
     {
+      "canonicalTitle": "King of Darkness",
+      "category": "no-match",
+      "score": 0.48,
+      "topCandidates": [
+        {
+          "tmdbId": 1099276,
+          "title": "The King of Kita: Roar of Darkness",
+          "year": "1997",
+          "score": 0.48,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1099276"
+        },
+        {
+          "tmdbId": 857150,
+          "title": "The King of Minami: Agent of Darkness",
+          "year": "2005",
+          "score": 0.44,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/857150"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Eclipse Cinema",
+      "scrapedTitle": "King of Darkness – Filmmaker Q&A"
+    },
+    {
       "canonicalTitle": "The Witches",
       "category": "ambiguous",
       "score": 1,
@@ -69,100 +95,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Eclipse Cinema",
       "scrapedTitle": "The Witches"
-    },
-    {
-      "canonicalTitle": "King of Darkness",
-      "category": "no-match",
-      "score": 0.48,
-      "topCandidates": [
-        {
-          "tmdbId": 1099276,
-          "title": "The King of Kita: Roar of Darkness",
-          "year": "1997",
-          "score": 0.48,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1099276"
-        },
-        {
-          "tmdbId": 857150,
-          "title": "The King of Minami: Agent of Darkness",
-          "year": "2005",
-          "score": 0.44,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/857150"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Eclipse Cinema",
-      "scrapedTitle": "King of Darkness – Filmmaker Q&A"
-    },
-    {
-      "canonicalTitle": "Angel's Egg",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 15916,
-          "title": "Angel's Egg",
-          "year": "1985",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/15916"
-        },
-        {
-          "tmdbId": 149720,
-          "title": "Angel's Egg",
-          "year": "2006",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/149720"
-        },
-        {
-          "tmdbId": 108183,
-          "title": "In the Aftermath",
-          "year": "1988",
-          "score": 0.19,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/108183"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Angel's Egg"
-    },
-    {
-      "canonicalTitle": "Ghost World",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 1548,
-          "title": "Ghost World",
-          "year": "2001",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1548"
-        },
-        {
-          "tmdbId": 769680,
-          "title": "Ghost World",
-          "year": "2014",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/769680"
-        },
-        {
-          "tmdbId": 345252,
-          "title": "Ghost Meets World",
-          "year": "2016",
-          "score": 0.65,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/345252"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Ghost World"
     },
     {
       "canonicalTitle": "Look Back",
@@ -242,6 +174,49 @@
       "scrapedTitle": "Bad Apples"
     },
     {
+      "canonicalTitle": "Home Alone and Home Alone 2: Lost in New York",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Home Alone and Home Alone 2: Lost in New York"
+    },
+    {
+      "canonicalTitle": "Ghost World",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 1548,
+          "title": "Ghost World",
+          "year": "2001",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1548"
+        },
+        {
+          "tmdbId": 769680,
+          "title": "Ghost World",
+          "year": "2014",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/769680"
+        },
+        {
+          "tmdbId": 345252,
+          "title": "Ghost Meets World",
+          "year": "2016",
+          "score": 0.65,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/345252"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Ghost World"
+    },
+    {
       "canonicalTitle": "A Better Tomorrow",
       "category": "ambiguous",
       "score": 1,
@@ -308,15 +283,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Cinema Nova",
       "scrapedTitle": "Grey Gardens"
-    },
-    {
-      "canonicalTitle": "Home Alone and Home Alone 2: Lost in New York",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Home Alone and Home Alone 2: Lost in New York"
     },
     {
       "canonicalTitle": "The Fence",
@@ -396,108 +362,6 @@
       "scrapedTitle": "Lido Film Trivia - Christmas Edition"
     },
     {
-      "canonicalTitle": "Tusk",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 246403,
-          "title": "Tusk",
-          "year": "2014",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/246403"
-        },
-        {
-          "tmdbId": 86942,
-          "title": "Tusk",
-          "year": "1980",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/86942"
-        },
-        {
-          "tmdbId": 717750,
-          "title": "Tusk",
-          "year": "2014",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/717750"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "The Astor Theatre",
-      "scrapedTitle": "Tusk - Director's Cut"
-    },
-    {
-      "canonicalTitle": "El Topo",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 13041,
-          "title": "El Topo",
-          "year": "1970",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/13041"
-        },
-        {
-          "tmdbId": 1313411,
-          "title": "The Mole",
-          "year": "2024",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1313411"
-        },
-        {
-          "tmdbId": 653756,
-          "title": "The Mole Agent",
-          "year": "2020",
-          "score": 0.5,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/653756"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "The Astor Theatre",
-      "scrapedTitle": "Jodofest: El Topo"
-    },
-    {
-      "canonicalTitle": "The Holy Mountain",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 8327,
-          "title": "The Holy Mountain",
-          "year": "1973",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/8327"
-        },
-        {
-          "tmdbId": 94658,
-          "title": "The Holy Mountain",
-          "year": "1926",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/94658"
-        },
-        {
-          "tmdbId": 773225,
-          "title": "The Holy Mountain",
-          "year": "2018",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/773225"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "The Astor Theatre",
-      "scrapedTitle": "Jodofest: The Holy Mountain"
-    },
-    {
       "canonicalTitle": "Spider-Man: (Brand New) Brand New Day",
       "category": "low-confidence",
       "score": 0.71,
@@ -514,40 +378,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Hoyts Melbourne Central",
       "scrapedTitle": "Spider-Man: (Brand New) Brand New Day"
-    },
-    {
-      "canonicalTitle": "Dune",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 438631,
-          "title": "Dune",
-          "year": "2021",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/438631"
-        },
-        {
-          "tmdbId": 841,
-          "title": "Dune",
-          "year": "1984",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/841"
-        },
-        {
-          "tmdbId": 697620,
-          "title": "Dune",
-          "year": "2020",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/697620"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Hoyts Melbourne Central",
-      "scrapedTitle": "Dune - Re-issue"
     },
     {
       "canonicalTitle": "Royal Opera: Carmen",
@@ -618,15 +448,6 @@
       "scrapedTitle": "Black Christmas"
     },
     {
-      "canonicalTitle": "Dune: Part One & Two",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
-    },
-    {
       "canonicalTitle": "Museum Alive",
       "category": "no-match",
       "score": 0.25,
@@ -685,6 +506,15 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Imax Melbourne",
       "scrapedTitle": "Australia 3D"
+    },
+    {
+      "canonicalTitle": "Dune: Part One & Two",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Imax Melbourne",
+      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
     },
     {
       "canonicalTitle": "Wild Asia",
