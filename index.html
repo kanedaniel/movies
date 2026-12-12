@@ -125,14 +125,16 @@
     .film-head h3 { text-shadow: 0.3px 0 currentColor, 0 0.3px currentColor; } /* no blur: Safari turns it into a glow */
 
     /* Rough edges for boxes: see the --nibble tokens. The sign's are the
-       strongest, to match its lettering */
+       strongest, to match its lettering. The image covers the 1px border, which
+       mustn't be transparent: Safari then skips the whole edge on any box with
+       something animated in it, like a double feature's posters */
     .sign::before, .sign-face::before, .programme::after, .day-menu::after, .film-card::after,
     .no-sessions::after, .stale-notice::after, .no-premium-sessions::after, .no-matches::after, .error-state::after, .loading::after {
       content: '';
       position: absolute;
       inset: 0;
       --size: 1px;
-      border: 1px solid transparent;
+      border: 1px solid;
       border-image: var(--nibble-ink) 8 / calc(var(--size) * 8) / calc(var(--size) * 1.5) round;
       pointer-events: none;
     }
@@ -146,7 +148,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      border: 1px solid transparent;
+      border: 1px solid;
       border-image: var(--nibble-paper) 8 / 0 0 8px / 0 0 1.5px round;
       pointer-events: none;
     }
@@ -159,7 +161,7 @@
       z-index: 1;
       inset: 2px auto 2px 0;
       width: var(--poster-w);
-      border: 1px solid transparent;
+      border: 1px solid;
       border-image: var(--nibble-ink) 8 / 0 8px 0 0 / 0 1.5px 0 0 round;
       pointer-events: none;
     }
@@ -167,7 +169,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      border: 1px solid transparent;
+      border: 1px solid;
       border-image: var(--nibble-ink) 8 / 0 0 0 8px / 0 0 0 1.5px round;
       pointer-events: none;
     }
@@ -805,7 +807,17 @@
       .poster { position: relative; grid-area: 1 / 1; bottom: auto; border-radius: var(--radius) 0 0 0; }
       .poster img, .film-card:has(.film-times.packed) .poster img { width: 100%; height: calc(100% - 1px); }
       .poster.empty { border-right: 0; border-bottom: 1px solid var(--ink); }
-      .film-card::before { bottom: auto; height: calc(var(--poster-h) - 2px); }
+      /* belongs to the bar here, so it's as tall as the poster even when the title is long */
+      .film-card::before { content: none; }
+      .film-head::before {
+        content: '';
+        position: absolute;
+        inset: 2px 100% 0 auto;
+        width: 12px;
+        border: 1px solid;
+        border-image: var(--nibble-ink) 8 / 0 8px 0 0 / 0 1.5px 0 0 round;
+        pointer-events: none;
+      }
       .film-text::after { content: none; }
       .poster.empty + .film-info .film-text::after { content: ''; width: var(--poster-w); border-image-width: 8px 0 0; border-image-outset: 1.5px 0 0; }
       .poster:not(.empty) + .film-info .film-head::after { left: calc(var(--poster-w) * -1); } /* the rough foot runs under the poster too */
