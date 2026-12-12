@@ -1,0 +1,53 @@
+# Applies a "Wrong film?" issue, then re-runs the scraper so the site updates.
+# The repo is public and anyone can open an issue, so only the owner's count.
+name: Fix Wrong Film
+
+on:
+  issues:
+    types: [opened, edited]
+
+concurrency:
+  group: fix-match
+
+jobs:
+  fix:
+    if: >-
+      github.event.issue.user.login == github.repository_owner &&
+      github.event.sender.login == github.repository_owner &&
+      startsWith(github.event.issue.title, 'Wrong film')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm ci
+
+      - name: Save the fix
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          if ! MESSAGE=$(node scripts/apply-match-fix.js); then
+            gh issue comment "$ISSUE" --body "Couldn't apply this: $MESSAGE Edit the issue above to try again."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/tmdb-overrides.json
+          git diff --staged --quiet || git commit -m "Fix film match (issue #$ISSUE)"
+          git pull --rebase
+          git push
+
+      - name: Refresh the site
+        run: |
+          gh workflow run scrape.yml --ref main
+          gh issue close "$ISSUE" --comment "Saved. The site will show the right film in about 10 minutes."

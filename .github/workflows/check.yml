@@ -1,0 +1,31 @@
+# Runs on every pull request: the tests, then a full scrape on GitHub's own
+# machines. Saves nothing to the site; results are attached to the run.
+name: Check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - name: Trial scrape
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          SCRAPE_DAYS: 7
+        run: npm run scrape:test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: trial-scrape
+          path: test-output/
+          retention-days: 7
