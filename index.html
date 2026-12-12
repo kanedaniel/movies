@@ -76,7 +76,15 @@
       --container:  940px;
 
       --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath stroke='black' stroke-width='2' d='M1 1l10 10M11 1L1 11'/%3E%3C/svg%3E");
-      --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpath fill='%23f5f3ec' d='M12 3l2.6 6.6 7.1.5-5.5 4.5 1.8 6.9-6-3.9-6 3.9 1.8-6.9L2.3 10.1l7.1-.5z'/%3E%3C/svg%3E");
+      --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpath fill='%23f5f3ec' d='M11.5 3.6L12.6 3.9L12.8 5.7L13.9 7.4L14.1 9.9L16.8 10.1L19.5 10.2L21.3 10.5L20.9 10.4L19.5 11.5L18.1 12.9L16.1 14.6L16.7 17.2L17.7 19.7L18.2 21.4L17.1 21.1L15.6 19.8L13.6 18.7L11.7 17.7L10 18.5L7.8 20.5L6.3 21.1L6.6 20.5L6.4 19.2L6.9 16.9L8 14.8L5.4 13.3L4 11.9L2.6 10.2L3.4 10L4.5 9.9L6.8 10.2L9.3 9.3L10.3 7.2L11.2 4.8z'/%3E%3C/svg%3E");
+
+      /* Rough edges, drawn once as small frames and tiled round a box by .rough
+         below, which is far cheaper than a filter on every box. Each covers the
+         box's straight edge with nibbles of the colour outside it, and has a clear
+         margin so tiles don't show a seam. #161411 is --ink, #f5f3ec is --paper */
+      --nibble-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176' fill-rule='evenodd'%3E%3Cpath fill='%23161411' d='M1 1h174v174H1zM3.1 3.1l2.6-1.1 2.3 0 4-.2 4 .2 4-.5 4 .3 4 .4 4 .2 4-.1 4 0 4-.2 4-.3 4-.2 4 .7 4-.1 4 0 4 .1 4-.2 4 .4 4-.8 4 .2 4-.1 4-.3 4 .8 4 .2 4-.2 4-.1 4-.6 4 0 4 .4 4 .1 4-.4 4 .7 4-.4 4 .2 4 .3 4-.1 4 .2 4 0 4 0 4-.7 4 .1 2.3 0 2.6 1.1 1 2.6 0 2.3 .1 4-.2 4-.3 4-.1 4 0 4 .4 4 .5 4-.5 4 .3 4 .1 4 .2 4 0 4-.4 4 .2 4 .2 4-.1 4-.7 4 0 4 .7 4-.1 4-.5 4 .1 4 .5 4 .1 4-.5 4-.2 4 .4 4 0 4-.2 4 0 4-.1 4 .1 4 .4 4-.6 4 .1 4-.3 4 .3 4-.2 4 .2 4 .1 4 0 2.3-1 2.6-2.6 1-2.3 0-4 .3-4-.5-4 0-4 .4-4 .1-4-.6-4 .4-4-.4-4-.2-4 .6-4-.2-4 .2-4 .2-4-.6-4-.1-4 .8-4-.6-4 .1-4 0-4-.1-4 .2-4 .3-4 .2-4 .1-4-.7-4 .5-4-.3-4 .1-4 .3-4-.3-4-.1-4 0-4 .1-4-.5-4 .3-4 .2-4 .2-4-.2-4 0-4-.2-2.3 0-2.6-1-1.1-2.6 0-2.3 .4-4-.6-4 .5-4-.5-4 0-4 0-4-.3-4 .1-4 .7-4-.3-4 .2-4-.1-4-.5-4 .5-4-.4-4-.1-4 .2-4-.2-4 0-4 .3-4-.1-4-.3-4 .1-4 0-4 .6-4 .3-4-.7-4 .6-4 .2-4-.5-4 .2-4 .2-4-.2-4-.1-4-.2-4 .1-4-.3-4 .1-4 .1-4 0-4 0-2.3z'/%3E%3C/svg%3E");
+      --nibble-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176' fill-rule='evenodd'%3E%3Cpath fill='%23f5f3ec' d='M1 1h174v174H1zM3.1 3.1l2.6-1.1 2.3 0 4-.2 4 .2 4-.5 4 .3 4 .4 4 .2 4-.1 4 0 4-.2 4-.3 4-.2 4 .7 4-.1 4 0 4 .1 4-.2 4 .4 4-.8 4 .2 4-.1 4-.3 4 .8 4 .2 4-.2 4-.1 4-.6 4 0 4 .4 4 .1 4-.4 4 .7 4-.4 4 .2 4 .3 4-.1 4 .2 4 0 4 0 4-.7 4 .1 2.3 0 2.6 1.1 1 2.6 0 2.3 .1 4-.2 4-.3 4-.1 4 0 4 .4 4 .5 4-.5 4 .3 4 .1 4 .2 4 0 4-.4 4 .2 4 .2 4-.1 4-.7 4 0 4 .7 4-.1 4-.5 4 .1 4 .5 4 .1 4-.5 4-.2 4 .4 4 0 4-.2 4 0 4-.1 4 .1 4 .4 4-.6 4 .1 4-.3 4 .3 4-.2 4 .2 4 .1 4 0 2.3-1 2.6-2.6 1-2.3 0-4 .3-4-.5-4 0-4 .4-4 .1-4-.6-4 .4-4-.4-4-.2-4 .6-4-.2-4 .2-4 .2-4-.6-4-.1-4 .8-4-.6-4 .1-4 0-4-.1-4 .2-4 .3-4 .2-4 .1-4-.7-4 .5-4-.3-4 .1-4 .3-4-.3-4-.1-4 0-4 .1-4-.5-4 .3-4 .2-4 .2-4-.2-4 0-4-.2-2.3 0-2.6-1-1.1-2.6 0-2.3 .4-4-.6-4 .5-4-.5-4 0-4 0-4-.3-4 .1-4 .7-4-.3-4 .2-4-.1-4-.5-4 .5-4-.4-4-.1-4 .2-4-.2-4 0-4 .3-4-.1-4-.3-4 .1-4 0-4 .6-4 .3-4-.7-4 .6-4 .2-4-.5-4 .2-4 .2-4-.2-4-.1-4-.2-4 .1-4-.3-4 .1-4 .1-4 0-4 0-2.3z'/%3E%3C/svg%3E");
+      --nibble-film: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176' fill-rule='evenodd'%3E%3Cpath fill='%23f5f3ec' d='M1 1h174v174H1zM3.9 3.9l2.1-.9 2 0 4-.1 4 .3 4 0 4 0 4 0 4-.2 4 .2 4-.3 4-.1 4 0 4 .4 4-.1 4 .2 4-.2 4 0 4-.3 4-.1 4 .3 4-.2 4 0 4 .2 4 .2 4 0 4-.2 4 0 4-.2 4 0 4 .3 4 .2 4-.5 4 .1 4 .1 4-.1 4 .3 4-.1 4-.1 4 0 4-.3 4 0 4 .3 2 0 2.1 .9 .9 2.1 0 2-.2 4 .2 4-.2 4-.1 4 0 4 .1 4 .3 4-.1 4-.2 4-.1 4 0 4 .1 4 .3 4 0 4 .2 4 0 4-.2 4 0 4-.3 4-.1 4 .4 4-.3 4 .4 4 .1 4-.5 4-.1 4 .3 4 .1 4 0 4-.2 4 0 4 .2 4-.2 4 0 4 0 4 .3 4-.1 4 0 4 .1 4-.2 4 0 2-.9 2.1-2.1 .9-2 0-4 .2-4-.4-4-.1-4 0-4 .4-4-.1-4 .1-4-.3-4 .3-4-.3-4 0-4 .3-4-.3-4 .3-4-.1-4-.1-4-.1-4 .1-4 .2-4 .1-4 .1-4-.3-4 0-4-.1-4 .1-4-.2-4-.1-4 .3-4 .1-4 .2-4-.2-4-.1-4-.1-4 .2-4-.1-4-.1-4 .1-4 .2-4 .1-4-.3-2 0-2.1-.9-.9-2.1 0-2-.3-4 .1-4 .2-4-.2-4 0-4 .2-4 0-4 0-4-.1-4 0-4-.2-4 0-4 .3-4-.1-4 .3-4-.2-4 .1-4 .2-4 0-4 0-4 0-4-.1-4 .1-4 0-4-.1-4 0-4 0-4-.3-4 .2-4 .2-4-.4-4 .2-4 0-4 0-4 0-4 .1-4 0-4-.4-4 .2-4 0-4 0-2z'/%3E%3Cpath fill='%23161411' d='M1 1h174v174H1zM2.9 2.9l2.6-1 2.5 0 4-.2 4 0 4 0 4-.2 4 .4 4 .2 4-.4 4 .2 4-.3 4 0 4 .3 4-.2 4 0 4 0 4 .1 4 .1 4-.1 4 0 4 .1 4-.1 4-.2 4 .3 4 .1 4-.4 4 0 4-.1 4 .3 4-.3 4 .2 4 .3 4 .1 4 0 4 .1 4-.5 4 0 4 .3 4-.4 4 0 4 .4 4-.1 2.6 0 2.5 1 1.1 2.6 0 2.5 .2 4 0 4-.4 4-.1 4-.1 4 .1 4 .4 4-.1 4-.1 4 0 4 .1 4 .1 4-.2 4 .1 4 .2 4-.3 4 .3 4 .1 4-.3 4 0 4-.1 4 .2 4-.4 4 .4 4 .1 4 .1 4-.2 4 0 4 0 4-.2 4 0 4 .2 4-.1 4 .2 4-.3 4 .1 4 .2 4 .1 4-.3 4 0 4 0 2.6-1.1 2.5-2.5 1.1-2.6 0-4-.4-4 .5-4 .1-4-.1-4-.3-4 .2-4 .1-4-.4-4 .1-4 0-4-.1-4 .4-4-.2-4 .1-4 .2-4-.1-4-.3-4 .1-4-.3-4 .2-4-.2-4 .4-4-.1-4 .1-4 .2-4-.3-4 .1-4 .2-4-.2-4-.1-4 0-4 0-4-.2-4 .1-4 .1-4 .3-4-.3-4-.1-4-.1-4 .3-2.6 0-2.5-1.1-1-2.5 0-2.6-.3-4 .1-4 0-4-.2-4 0-4 0-4 0-4 .3-4 .3-4-.2-4-.1-4 .3-4-.2-4 .2-4 0-4-.2-4-.3-4 .3-4-.1-4 0-4-.2-4 .1-4 .1-4 0-4 0-4 .1-4 0-4-.2-4 .1-4 0-4 .1-4 .1-4 0-4 .1-4 0-4-.3-4-.2-4 .3-4 0-4 0-4 0-2.6z'/%3E%3C/svg%3E"); /* with the film box's white line inside it */
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -111,6 +119,23 @@
     .sign-face h1, .cinema-header h2 { filter: url(#bleed-heavy); }
     .arrow svg { filter: url(#bleed); }
     .film-head h3 { text-shadow: 0 0 0.8px currentColor, 0.3px 0 0.5px currentColor; }
+
+    /* Rough edges for boxes: see the --nibble tokens. The sign's are the
+       strongest, to match its lettering */
+    .sign::before, .sign-face::before, .programme::after, .film-card::after,
+    .no-sessions::after, .stale-notice::after, .no-premium-sessions::after, .no-matches::after, .error-state::after, .loading::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      --size: 1px;
+      border: 1px solid transparent;
+      border-image: var(--nibble-ink) 8 / calc(var(--size) * 8) / calc(var(--size) * 1.5) round;
+      pointer-events: none;
+    }
+    .sign::before, .sign-face::before { --size: 1.6px; }
+    .programme::after { --size: 0.8px; }
+    .sign-face::before { border-image-source: var(--nibble-paper); }
+    .film-card::after { border-image-source: var(--nibble-film); }
 
     :focus { outline: none; }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -163,6 +188,7 @@
     .sign-stars path { fill: var(--ink); }
 
     .sign-face {
+      position: relative;
       background: var(--ink);
       border-radius: var(--radius);
       padding: clamp(1.1rem, 3.6vw, 2.1rem) 0.75rem clamp(1rem, 3vw, 1.7rem);
@@ -403,6 +429,7 @@
     .cinema-note { color: var(--paper-dim); font-size: 0.72rem; padding: 0 0.5rem 0.55rem; margin-top: -0.35rem; }
 
     .no-sessions, .stale-notice, .no-premium-sessions, .no-matches, .error-state, .loading {
+      position: relative;
       background: var(--paper);
       border-radius: var(--radius);
       padding: 1rem 1.25rem;
@@ -475,16 +502,6 @@
       grid-template-rows: auto 1fr;
       position: relative;
       min-height: var(--poster-h);
-    }
-
-    /* A fine white line just inside the whole shape, so the black bar has a clear top and side */
-    .film-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border: 1px solid var(--paper);
-      border-radius: inherit;
-      pointer-events: none;
     }
 
     .film-list .film-card:last-child { margin-bottom: 0; }
@@ -699,6 +716,7 @@
 
       .column { width: auto; margin: 0.4rem 0.4rem 2rem; }
       .sign-face h1, .cinema-header h2 { filter: url(#bleed); } /* the heavy one swallows thin strokes at this size */
+      .sign::before, .sign-face::before { --size: 1.3px; }
 
       h1 { font-size: clamp(1.4rem, 9.2vw, 4rem); }
       .sign-line { margin-top: 0.6rem; font-size: 0.75rem; letter-spacing: 0.1em; }
@@ -1328,7 +1346,13 @@
     // evenly between, so every side mirrors the one opposite
     const sign = document.querySelector('.sign');
     const signStars = document.querySelector('.sign-stars');
-    const STAR_PATH = 'M12 3l2.6 6.6 7.1.5-5.5 4.5 1.8 6.9-6-3.9-6 3.9 1.8-6.9L2.3 10.1l7.1-.5z';
+    // Four hand-wobbled stars, so the ring looks printed like the title
+    const STAR_PATHS = [
+      'M11.5 3.6L12.6 3.9L12.8 5.7L13.9 7.4L14.1 9.9L16.8 10.1L19.5 10.2L21.3 10.5L20.9 10.4L19.5 11.5L18.1 12.9L16.1 14.6L16.7 17.2L17.7 19.7L18.2 21.4L17.1 21.1L15.6 19.8L13.6 18.7L11.7 17.7L10 18.5L7.8 20.5L6.3 21.1L6.6 20.5L6.4 19.2L6.9 16.9L8 14.8L5.4 13.3L4 11.9L2.6 10.2L3.4 10L4.5 9.9L6.8 10.2L9.3 9.3L10.3 7.2L11.2 4.8z',
+      'M11.5 3.9L12.2 3.4L13.2 5.2L13.9 7.2L14.3 9.7L17.2 9.7L19.1 9.5L21.4 10L21 10.6L19.7 11.9L17.7 12.8L16.5 14.6L16.4 17.4L17.1 19.4L17.6 21L17.3 21.3L16.1 20.3L14.2 18.7L11.7 17.2L9.6 18.6L8.1 20L6.1 20.9L6 20.5L7 18.6L7.1 16.8L7.7 14.9L6.1 13.2L4.1 11.6L3.1 10.1L2.7 10L4.5 9.8L6.8 9.4L9.9 9.6L10.5 7.4L11 5.1z',
+      'M11.5 3.6L12.3 3.9L12.5 5.9L13.6 7.8L14.1 10L16.8 9.7L19.2 9.5L20.8 10.1L21.3 10.2L19.9 11.3L18.1 12.8L16 14.5L17.2 17.5L17.7 18.9L17.8 21.3L17.4 20.7L15.6 20.1L13.5 18.5L11.8 17.9L9.4 18.6L8.1 20.4L6.1 20.7L5.8 20.5L6.3 19L7.3 16.4L7.6 14.1L6.1 13.3L3.6 11.5L2.7 10.2L3.2 10.5L5 9.7L6.8 9.7L9.2 9.6L10.3 6.8L10.8 4.7z',
+      'M11.5 3.6L11.9 3.1L12.5 5.5L13.8 7L14.9 9.9L16.7 9.3L19.4 9.9L21.3 10.5L21.3 10.7L19.8 11.6L17.9 13.4L16.1 14.9L17 17.1L17.4 19.2L17.5 20.7L17.8 20.8L15.4 20.2L13.6 18.9L12.1 18.1L10.1 19.4L8.3 19.8L6.6 21.1L5.7 20.5L6.4 19.5L7.1 17L7.9 14.5L5.8 13.1L3.7 11.1L2.5 10.9L3.3 9.7L4.4 10.1L6.7 9.9L8.9 9.3L10.2 7.4L11.3 4.8z'
+    ];
     let starSpots = []; // clockwise from the top left corner
     let starScale = 1;
     function spaceStars() {
@@ -1341,7 +1365,7 @@
         ...side(across, t => [w * (1 - t), h]), ...side(down, t => [0, h * (1 - t)])
       ].map(([x, y]) => [x + band / 2, y + band / 2]);
       starScale = band * 0.6 / 20;
-      signStars.innerHTML = `<path d="${STAR_PATH}"/>`.repeat(starSpots.length);
+      signStars.innerHTML = starSpots.map((_, i) => `<path d="${STAR_PATHS[(i * 7 + (i >> 2)) % 4]}"/>`).join('');
       placeStars();
     }
 
