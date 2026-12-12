@@ -281,6 +281,14 @@ function isSameTitle(a, b) {
   return x !== '' && x === squash(b);
 }
 
+// Use TMDB's spelling so a film reads the same at every cinema, but only when
+// it is plainly the same title. A fuzzy match never renames a listing.
+function displayTitle(title, tmdbTitle) {
+  if (!tmdbTitle || !titleAliases(title).some(a => isSameTitle(a, tmdbTitle))) return title;
+  if (isAllCaps(tmdbTitle) && !isAllCaps(title)) return title; // TMDB has "LA BOLA NEGRA"
+  return tmdbTitle.replace(/[‘’]/g, "'");
+}
+
 const sequelNumbers = s => (normalizeForCompare(s).match(/\b(?:\d+|ii|iii|iv|vi|vii|viii|ix)\b/g) || []).join();
 
 function scoreCandidate(candidate, title, knownYear = null, now = new Date()) {
@@ -318,7 +326,7 @@ function scoreCandidate(candidate, title, knownYear = null, now = new Date()) {
 module.exports = {
   loadTitleRules,
   parseTitle,
-  titleAliases,
+  displayTitle,
   generateQueryVariants,
   scoreCandidate,
   isSameTitle

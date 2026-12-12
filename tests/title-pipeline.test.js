@@ -4,7 +4,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  loadTitleRules, parseTitle, generateQueryVariants, scoreCandidate, isSameTitle
+  loadTitleRules, parseTitle, generateQueryVariants, scoreCandidate, isSameTitle, displayTitle
 } = require('../src/title-pipeline');
 
 const rules = loadTitleRules();
@@ -123,6 +123,15 @@ test('isSameTitle ignores case, punctuation and accents only', () => {
   assert.ok(isSameTitle('Romería', 'ROMERIA'));
   assert.ok(isSameTitle('Tom & Jerry', 'Tom and Jerry'));
   assert.ok(!isSameTitle('Toy Story 5', 'Toy Story 4'));
+});
+
+test('TMDB spelling is used only for the same title, and never to shout', () => {
+  assert.equal(displayTitle('Focker-in-Law', 'Focker In-Law'), 'Focker In-Law');
+  assert.equal(displayTitle("Disney's Hexed", 'Hexed'), 'Hexed');
+  assert.equal(displayTitle("Jodorowsky's Dune", 'Jodorowsky’s Dune'), "Jodorowsky's Dune");
+  assert.equal(displayTitle('La Bola Negra', 'LA BOLA NEGRA'), 'La Bola Negra');
+  assert.equal(displayTitle('Toy Story 5', 'Toy Story 4'), 'Toy Story 5');
+  assert.equal(displayTitle('The Fox', undefined), 'The Fox');
 });
 
 test('scoring', () => {

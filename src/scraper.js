@@ -9,10 +9,9 @@ const path = require('path');
 const {
   loadTitleRules,
   parseTitle,
-  titleAliases,
+  displayTitle,
   generateQueryVariants,
-  scoreCandidate,
-  isSameTitle
+  scoreCandidate
 } = require('./title-pipeline');
 const { mergeSessions, applyFallback, updateHealth, findOverride } = require('./session-data');
 
@@ -397,34 +396,47 @@ async function scrapeACMI(page, targetDate) {
   return { cinema: 'ACMI', url: websiteUrl, sessions };
 }
 
+// The full programme lists every day on one page, so load it once for the week.
+let brunswickProgramme = null;
+async function loadBrunswickProgramme(page, url) {
+  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  // The site sometimes serves its home page (today only) or fills in late.
+  // Several day headings with films under them means the programme is there.
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('.text-h6')]
+      .filter(h => h.nextElementSibling?.querySelector('.poster-title')).length >= 3,
+  { timeout: 30000, polling: 500 }); // the default polling pauses in background tabs
+  await sleep(2000);
+
+  return page.evaluate(() => [...document.querySelectorAll('.text-h6')]
+    .filter(h => h.nextElementSibling?.classList.contains('poster-list'))
+    .map(h => ({
+      heading: h.textContent.replace(/\s+/g, ' ').trim(),
+      films: [...h.nextElementSibling.querySelectorAll('.poster-title')].map(titleEl => {
+        const card = titleEl.closest('[class*="col-12"]');
+        return {
+          title: titleEl.textContent.trim(),
+          times: [...(card?.querySelectorAll('button.showing div.text-primary') || [])]
+            .map(el => el.textContent.trim())
+            .filter(t => /^\d{1,2}:\d{2}\s*(AM|PM)$/i.test(t)),
+          url: card?.querySelector('a[href*="/movie/"]')?.href || location.href
+        };
+      }).filter(f => f.times.length)
+    })));
+}
+
 async function scrapeBrunswickPictureHouse(page, targetDate) {
   const url = 'https://www.brunswickpicturehouse.com.au/full-programme/';
+  brunswickProgramme = brunswickProgramme ||
+    loadBrunswickProgramme(page, url).catch(e => { brunswickProgramme = null; throw e; });
+  const programme = await brunswickProgramme;
+
   // Day headings read "Today Sat, Dec 12, 2026" or "Mon, Dec 14, 2026"
   const [year, month, day] = targetDate.split('-').map(Number);
   const heading = new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', {
     timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
   });
-
-  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-  await page.waitForSelector('.poster-list .poster-title', { timeout: 20000 });
-
-  const sessions = await page.evaluate((heading) => {
-    const header = [...document.querySelectorAll('.text-h6')].find(h =>
-      h.textContent.replace(/\s+/g, ' ').includes(heading) &&
-      h.nextElementSibling?.classList.contains('poster-list'));
-    if (!header) return [];
-    const items = [];
-    header.nextElementSibling.querySelectorAll('.poster-title').forEach(titleEl => {
-      const card = titleEl.closest('[class*="col-12"]');
-      const times = [...(card?.querySelectorAll('button.showing div.text-primary') || [])]
-        .map(el => el.textContent.trim())
-        .filter(t => /^\d{1,2}:\d{2}\s*(AM|PM)$/i.test(t));
-      const link = card?.querySelector('a[href*="/movie/"]');
-      if (times.length) items.push({ title: titleEl.textContent.trim(), times, url: link?.href || location.href });
-    });
-    return items;
-  }, heading);
-
+  const sessions = programme.filter(d => d.heading.includes(heading)).flatMap(d => d.films);
   return { cinema: 'Brunswick Picture House', url, sessions };
 }
 
@@ -613,24 +625,25 @@ async function scrapeHoyts(page, targetDate) {
   
   console.log(`  Looking for date: ${dateLabel}`);
   
-  // Click the date in the date picker
-  const dateClicked = await page.evaluate((label) => {
-    const dateLinks = document.querySelectorAll('.date-slide__link');
-    for (const link of dateLinks) {
-      if (link.textContent.trim() === label) {
-        link.click();
-        return true;
-      }
-    }
-    return false;
+  // Select the day and confirm it took. A click before the page is ready is
+  // ignored, and reading on regardless would list today's films on another day.
+  await page.waitForSelector('.date-slide__link', { timeout: 20000 });
+  const selectDate = () => page.evaluate((label) => {
+    const link = [...document.querySelectorAll('.date-slide__link')].find(l => l.textContent.trim() === label);
+    if (!link) return 'missing';
+    if (link.classList.contains('is-selected')) return 'selected';
+    link.click();
+    return 'clicked';
   }, dateLabel);
-  
-  if (dateClicked) {
-    console.log(`  Clicked date: ${dateLabel}`);
-    await sleep(2000); // Wait for content to update
-  } else {
-    return { cinema: 'Hoyts Melbourne Central', url, sessions };
+
+  let state = await selectDate();
+  if (state === 'missing') return { cinema: 'Hoyts Melbourne Central', url, sessions };
+  for (let i = 0; i < 5 && state !== 'selected'; i++) {
+    await sleep(2000);
+    state = await selectDate();
   }
+  await sleep(1000);
+  if (await selectDate() !== 'selected') throw new Error(`could not select ${dateLabel}`);
   
   // Wait for the movies list to appear
   try {
@@ -1058,21 +1071,21 @@ async function scrapeCoburgDriveIn(page, targetDate) {
     return 'No matching tab found';
   }, day, month);
   
-  console.log(`  ${clicked}`);
-  
-  // Wait for content to load after clicking
-  await sleep(2000);
-  
+  if (clicked === 'No matching tab found') return { cinema: 'Coburg Drive-In', url, sessions };
+
+  // The films appear before their times do, so wait for the times themselves
+  await page.waitForFunction(date =>
+    document.querySelector(`.timetable__day[data-date="${date}"] .times-calendar-times__el__time`),
+  { timeout: 20000, polling: 500 }, targetDate);
+  await sleep(1000);
+
   // Now extract the films for the target date
   const films = await page.evaluate((targetDate) => {
     const items = [];
     
     // Find the timetable__day div with matching data-date
     const dayDiv = document.querySelector(`.timetable__day[data-date="${targetDate}"]`);
-    if (!dayDiv) {
-      return { items, debug: `No div found for date ${targetDate}` };
-    }
-    
+
     // Get all movie articles in this day
     const articles = dayDiv.querySelectorAll('article.timetable__article');
     
@@ -1101,7 +1114,7 @@ async function scrapeCoburgDriveIn(page, targetDate) {
     return { items, debug: `Found ${articles.length} articles` };
   }, targetDate);
   
-  console.log(`  ${films.debug}`);
+
   
   for (const film of films.items) {
     sessions.push(film);
@@ -1128,7 +1141,7 @@ async function enrichSession(session, cinema) {
       const parsed = parseTitle(raw, titleRules);
       tags.push(...parsed.tags);
       const tmdb = await lookup(parsed, raw, cinema);
-      films.push({ ...tmdb, title: displayTitle(parsed.title, tmdb) });
+      films.push({ ...tmdb, title: displayTitle(parsed.title, tmdb.title) });
     }
     const ratings = films.map(f => f.rating).filter(Boolean);
     const runtime = films.reduce((sum, f) => sum + (f.runtime || 0), 0);
@@ -1151,7 +1164,7 @@ async function enrichSession(session, cinema) {
   const parsed = parseTitle(session.title, titleRules);
   const tmdb = await lookup(parsed, session.title, cinema);
   return {
-    title: displayTitle(parsed.title, tmdb),
+    title: displayTitle(parsed.title, tmdb.title),
     tags: [...new Set([...parsed.tags, ...(session.tags || [])])],
     times,
     url: session.url,
@@ -1176,12 +1189,6 @@ function lookup(parsed, rawTitle, cinema) {
     });
   }
   return fetchTMDB(parsed.title, { cinema, rawTitle, year: parsed.year });
-}
-
-// Use TMDB's spelling so a film reads the same at every cinema, but only when
-// it is plainly the same title. A fuzzy match never renames a listing.
-function displayTitle(title, tmdb) {
-  return tmdb.title && titleAliases(title).some(a => isSameTitle(a, tmdb.title)) ? tmdb.title : title;
 }
 
 // ============================================================================
