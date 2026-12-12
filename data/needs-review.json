@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T08:07:19.804Z",
-  "count": 13,
+  "generatedAt": "2026-12-12T08:10:09.159Z",
+  "count": 12,
   "items": [
     {
       "canonicalTitle": "The Grapes of Wrath",
@@ -149,24 +149,6 @@
       "scrapedTitle": "Jan Tankard’s Bête Noire"
     },
     {
-      "canonicalTitle": "Spider-Man: (Brand New) Brand New Day",
-      "category": "low-confidence",
-      "score": 0.71,
-      "topCandidates": [
-        {
-          "tmdbId": 969681,
-          "title": "Spider-Man: Brand New Day",
-          "year": "2026",
-          "score": 0.71,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/969681"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Hoyts Melbourne Central",
-      "scrapedTitle": "Spider-Man: (Brand New) Brand New Day"
-    },
-    {
       "canonicalTitle": "Royal Opera: Carmen",
       "category": "low-confidence",
       "score": 0.75,
@@ -233,6 +215,40 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Palace Westgarth",
       "scrapedTitle": "Black Christmas"
+    },
+    {
+      "canonicalTitle": "Wild Asia",
+      "category": "no-match",
+      "score": 0.43,
+      "topCandidates": [
+        {
+          "tmdbId": 1033952,
+          "title": "Wild Edens: South Asia",
+          "year": "2019",
+          "score": 0.43,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1033952"
+        },
+        {
+          "tmdbId": 1633329,
+          "title": "Wild Asia: Life at Extremes",
+          "year": "2026",
+          "score": 0.35,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1633329"
+        },
+        {
+          "tmdbId": 790294,
+          "title": "Wild Asia Creatures of The Thaw",
+          "year": "2009",
+          "score": 0.29,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/790294"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Imax Melbourne",
+      "scrapedTitle": "Wild Asia 3D"
     },
     {
       "canonicalTitle": "Museum Alive",
@@ -302,40 +318,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Imax Melbourne",
       "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
-    },
-    {
-      "canonicalTitle": "Wild Asia",
-      "category": "no-match",
-      "score": 0.43,
-      "topCandidates": [
-        {
-          "tmdbId": 1033952,
-          "title": "Wild Edens: South Asia",
-          "year": "2019",
-          "score": 0.43,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1033952"
-        },
-        {
-          "tmdbId": 1633329,
-          "title": "Wild Asia: Life at Extremes",
-          "year": "2026",
-          "score": 0.35,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1633329"
-        },
-        {
-          "tmdbId": 790294,
-          "title": "Wild Asia Creatures of The Thaw",
-          "year": "2009",
-          "score": 0.29,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/790294"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "Wild Asia 3D"
     }
   ]
 }

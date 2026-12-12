@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T08:07:19.804Z",
+  "generatedAt": "2026-12-12T08:10:09.159Z",
   "days": [
     {
       "date": "Saturday 12 December 2026",
@@ -105,20 +105,6 @@
           "cinema": "Eclipse Cinema",
           "url": "https://eclipse-cinema.com.au/session-time/",
           "sessions": [
-            {
-              "title": "Bitter Christmas",
-              "tags": [],
-              "times": [
-                "5:00pm"
-              ],
-              "url": "https://eclipse-cinema.com.au/session-time/",
-              "overview": "During a long December holiday weekend, a woman, whose mother has recently died, throws herself into work as a form of escape. Her relentless pace is interrupted when a panic attack forces her to take a break.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/kiPGcHX0YT49nrab76G0bqw3gHW.jpg",
-              "rating": 6.1,
-              "year": "2026",
-              "runtime": 111,
-              "trailerUrl": "https://www.youtube.com/watch?v=R-9dlnkY448"
-            },
             {
               "title": "Marie Antoinette",
               "tags": [
