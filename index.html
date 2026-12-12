@@ -737,6 +737,12 @@
       line-height: 2;
       color: var(--ink-dim);
     }
+    /* Shorter wording on phones, so each line stays on one line */
+    footer .short { display: none; }
+    @media (max-width: 560px) {
+      footer .long { display: none; }
+      footer .short { display: inline; }
+    }
 
     .filters { position: absolute; width: 0; height: 0; }
 
@@ -914,7 +920,7 @@
   
   <footer>
     <p id="last-updated">Session data updated daily</p>
-    <p>Different movies with the same title may sometimes get mixed up.</p>
+    <p><span class="long">Different movies with the same title may sometimes get mixed up</span><span class="short">Same-title movies may get mixed up</span></p>
     <p>Film information from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a></p>
   </footer>
 
@@ -1006,7 +1012,9 @@
           return;
         }
         
-        document.getElementById('last-updated').textContent = `Session times last updated ${formatUpdated(globalData.generatedAt)}`;
+        const updated = formatUpdated(globalData.generatedAt);
+        const shortDate = updated.replace(/[a-z]{4,}/gi, word => word.slice(0, 3)).replace(' at ', ', ');
+        document.getElementById('last-updated').innerHTML = `<span class="long">Session times last updated ${esc(updated)}</span><span class="short">Times updated ${esc(shortDate)}</span>`;
 
         // Never present a past day as current
         globalData.days = globalData.days.filter(d => d.dateKey >= melbourneDateKey(0));
