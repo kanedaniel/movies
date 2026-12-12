@@ -3,7 +3,7 @@
 Session times for 14 Melbourne cinemas on one static page. README.md explains how it all fits together. Kane isn't a developer: explain GitHub steps plainly and do them for him once he agrees.
 
 ## Design
-- Old newspaper movie ads, referenced rather than imitated: one black column holding the starred title sign, the nav box and the listings. Strictly black and white, posters included, with a subtle ink bleed on the title and cinema names
+- Old newspaper movie ads, referenced rather than imitated: one black column holding the starred title sign, the nav box and the listings. Strictly black and white, posters included, with a subtle ink bleed on the title and cinema names, and rough edges on the sign, posters, film boxes, nav box and the lines inside it (the --nibble and --rough-line tokens: small tiled images, not filters, so they stay fast). The black is flat, with a few irregular white flecks (--flecks)
 - index.html holds all the CSS and JS inline; keep it that way for now
 - Use the tokens at the top of index.html: --paper, --ink and their variants for colour, --radius (4px) for every corner (the repertory question mark is the one circle), --edge, --band, --strip and --gap-film for spacing
 - Fonts: Limelight for the page title only, Libre Franklin for headings, Inter for descriptions, JetBrains Mono for small labels and times

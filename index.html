@@ -76,7 +76,20 @@
       --container:  940px;
 
       --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath stroke='black' stroke-width='2' d='M1 1l10 10M11 1L1 11'/%3E%3C/svg%3E");
-      --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpath fill='%23f5f3ec' d='M12 3l2.6 6.6 7.1.5-5.5 4.5 1.8 6.9-6-3.9-6 3.9 1.8-6.9L2.3 10.1l7.1-.5z'/%3E%3C/svg%3E");
+      --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpath fill='%23f5f3ec' d='M11.5 3.6L12.6 3.9L12.8 5.7L13.9 7.4L14.1 9.9L16.8 10.1L19.5 10.2L21.3 10.5L20.9 10.4L19.5 11.5L18.1 12.9L16.1 14.6L16.7 17.2L17.7 19.7L18.2 21.4L17.1 21.1L15.6 19.8L13.6 18.7L11.7 17.7L10 18.5L7.8 20.5L6.3 21.1L6.6 20.5L6.4 19.2L6.9 16.9L8 14.8L5.4 13.3L4 11.9L2.6 10.2L3.4 10L4.5 9.9L6.8 10.2L9.3 9.3L10.3 7.2L11.2 4.8z'/%3E%3C/svg%3E");
+
+      /* Rough edges, drawn once as small frames and tiled round a box by .rough
+         below, which is far cheaper than a filter on every box. Each covers the
+         box's straight edge with nibbles of the colour outside it, and has a clear
+         margin so tiles don't show a seam. #161411 is --ink, #f5f3ec is --paper */
+      --nibble-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176' fill-rule='evenodd'%3E%3Cpath fill='%23161411' d='M1 1h174v174H1zM3.1 3.1l2.6-1.1 2.3 0 4-.2 4 .2 4-.5 4 .3 4 .4 4 .2 4-.1 4 0 4-.2 4-.3 4-.2 4 .7 4-.1 4 0 4 .1 4-.2 4 .4 4-.8 4 .2 4-.1 4-.3 4 .8 4 .2 4-.2 4-.1 4-.6 4 0 4 .4 4 .1 4-.4 4 .7 4-.4 4 .2 4 .3 4-.1 4 .2 4 0 4 0 4-.7 4 .1 2.3 0 2.6 1.1 1 2.6 0 2.3 .1 4-.2 4-.3 4-.1 4 0 4 .4 4 .5 4-.5 4 .3 4 .1 4 .2 4 0 4-.4 4 .2 4 .2 4-.1 4-.7 4 0 4 .7 4-.1 4-.5 4 .1 4 .5 4 .1 4-.5 4-.2 4 .4 4 0 4-.2 4 0 4-.1 4 .1 4 .4 4-.6 4 .1 4-.3 4 .3 4-.2 4 .2 4 .1 4 0 2.3-1 2.6-2.6 1-2.3 0-4 .3-4-.5-4 0-4 .4-4 .1-4-.6-4 .4-4-.4-4-.2-4 .6-4-.2-4 .2-4 .2-4-.6-4-.1-4 .8-4-.6-4 .1-4 0-4-.1-4 .2-4 .3-4 .2-4 .1-4-.7-4 .5-4-.3-4 .1-4 .3-4-.3-4-.1-4 0-4 .1-4-.5-4 .3-4 .2-4 .2-4-.2-4 0-4-.2-2.3 0-2.6-1-1.1-2.6 0-2.3 .4-4-.6-4 .5-4-.5-4 0-4 0-4-.3-4 .1-4 .7-4-.3-4 .2-4-.1-4-.5-4 .5-4-.4-4-.1-4 .2-4-.2-4 0-4 .3-4-.1-4-.3-4 .1-4 0-4 .6-4 .3-4-.7-4 .6-4 .2-4-.5-4 .2-4 .2-4-.2-4-.1-4-.2-4 .1-4-.3-4 .1-4 .1-4 0-4 0-2.3z'/%3E%3C/svg%3E");
+      --nibble-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176' fill-rule='evenodd'%3E%3Cpath fill='%23f5f3ec' d='M1 1h174v174H1zM3.1 3.1l2.6-1.1 2.3 0 4-.2 4 .2 4-.5 4 .3 4 .4 4 .2 4-.1 4 0 4-.2 4-.3 4-.2 4 .7 4-.1 4 0 4 .1 4-.2 4 .4 4-.8 4 .2 4-.1 4-.3 4 .8 4 .2 4-.2 4-.1 4-.6 4 0 4 .4 4 .1 4-.4 4 .7 4-.4 4 .2 4 .3 4-.1 4 .2 4 0 4 0 4-.7 4 .1 2.3 0 2.6 1.1 1 2.6 0 2.3 .1 4-.2 4-.3 4-.1 4 0 4 .4 4 .5 4-.5 4 .3 4 .1 4 .2 4 0 4-.4 4 .2 4 .2 4-.1 4-.7 4 0 4 .7 4-.1 4-.5 4 .1 4 .5 4 .1 4-.5 4-.2 4 .4 4 0 4-.2 4 0 4-.1 4 .1 4 .4 4-.6 4 .1 4-.3 4 .3 4-.2 4 .2 4 .1 4 0 2.3-1 2.6-2.6 1-2.3 0-4 .3-4-.5-4 0-4 .4-4 .1-4-.6-4 .4-4-.4-4-.2-4 .6-4-.2-4 .2-4 .2-4-.6-4-.1-4 .8-4-.6-4 .1-4 0-4-.1-4 .2-4 .3-4 .2-4 .1-4-.7-4 .5-4-.3-4 .1-4 .3-4-.3-4-.1-4 0-4 .1-4-.5-4 .3-4 .2-4 .2-4-.2-4 0-4-.2-2.3 0-2.6-1-1.1-2.6 0-2.3 .4-4-.6-4 .5-4-.5-4 0-4 0-4-.3-4 .1-4 .7-4-.3-4 .2-4-.1-4-.5-4 .5-4-.4-4-.1-4 .2-4-.2-4 0-4 .3-4-.1-4-.3-4 .1-4 0-4 .6-4 .3-4-.7-4 .6-4 .2-4-.5-4 .2-4 .2-4-.2-4-.1-4-.2-4 .1-4-.3-4 .1-4 .1-4 0-4 0-2.3z'/%3E%3C/svg%3E");
+      --nibble-film: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176' fill-rule='evenodd'%3E%3Cpath fill='%23f5f3ec' d='M1 1h174v174H1zM3.9 3.9l2.1-.9 2 0 4-.1 4 .3 4 0 4 0 4 0 4-.2 4 .2 4-.3 4-.1 4 0 4 .4 4-.1 4 .2 4-.2 4 0 4-.3 4-.1 4 .3 4-.2 4 0 4 .2 4 .2 4 0 4-.2 4 0 4-.2 4 0 4 .3 4 .2 4-.5 4 .1 4 .1 4-.1 4 .3 4-.1 4-.1 4 0 4-.3 4 0 4 .3 2 0 2.1 .9 .9 2.1 0 2-.2 4 .2 4-.2 4-.1 4 0 4 .1 4 .3 4-.1 4-.2 4-.1 4 0 4 .1 4 .3 4 0 4 .2 4 0 4-.2 4 0 4-.3 4-.1 4 .4 4-.3 4 .4 4 .1 4-.5 4-.1 4 .3 4 .1 4 0 4-.2 4 0 4 .2 4-.2 4 0 4 0 4 .3 4-.1 4 0 4 .1 4-.2 4 0 2-.9 2.1-2.1 .9-2 0-4 .2-4-.4-4-.1-4 0-4 .4-4-.1-4 .1-4-.3-4 .3-4-.3-4 0-4 .3-4-.3-4 .3-4-.1-4-.1-4-.1-4 .1-4 .2-4 .1-4 .1-4-.3-4 0-4-.1-4 .1-4-.2-4-.1-4 .3-4 .1-4 .2-4-.2-4-.1-4-.1-4 .2-4-.1-4-.1-4 .1-4 .2-4 .1-4-.3-2 0-2.1-.9-.9-2.1 0-2-.3-4 .1-4 .2-4-.2-4 0-4 .2-4 0-4 0-4-.1-4 0-4-.2-4 0-4 .3-4-.1-4 .3-4-.2-4 .1-4 .2-4 0-4 0-4 0-4-.1-4 .1-4 0-4-.1-4 0-4 0-4-.3-4 .2-4 .2-4-.4-4 .2-4 0-4 0-4 0-4 .1-4 0-4-.4-4 .2-4 0-4 0-2z'/%3E%3Cpath fill='%23161411' d='M1 1h174v174H1zM2.9 2.9l2.6-1 2.5 0 4-.2 4 0 4 0 4-.2 4 .4 4 .2 4-.4 4 .2 4-.3 4 0 4 .3 4-.2 4 0 4 0 4 .1 4 .1 4-.1 4 0 4 .1 4-.1 4-.2 4 .3 4 .1 4-.4 4 0 4-.1 4 .3 4-.3 4 .2 4 .3 4 .1 4 0 4 .1 4-.5 4 0 4 .3 4-.4 4 0 4 .4 4-.1 2.6 0 2.5 1 1.1 2.6 0 2.5 .2 4 0 4-.4 4-.1 4-.1 4 .1 4 .4 4-.1 4-.1 4 0 4 .1 4 .1 4-.2 4 .1 4 .2 4-.3 4 .3 4 .1 4-.3 4 0 4-.1 4 .2 4-.4 4 .4 4 .1 4 .1 4-.2 4 0 4 0 4-.2 4 0 4 .2 4-.1 4 .2 4-.3 4 .1 4 .2 4 .1 4-.3 4 0 4 0 2.6-1.1 2.5-2.5 1.1-2.6 0-4-.4-4 .5-4 .1-4-.1-4-.3-4 .2-4 .1-4-.4-4 .1-4 0-4-.1-4 .4-4-.2-4 .1-4 .2-4-.1-4-.3-4 .1-4-.3-4 .2-4-.2-4 .4-4-.1-4 .1-4 .2-4-.3-4 .1-4 .2-4-.2-4-.1-4 0-4 0-4-.2-4 .1-4 .1-4 .3-4-.3-4-.1-4-.1-4 .3-2.6 0-2.5-1.1-1-2.5 0-2.6-.3-4 .1-4 0-4-.2-4 0-4 0-4 0-4 .3-4 .3-4-.2-4-.1-4 .3-4-.2-4 .2-4 0-4-.2-4-.3-4 .3-4-.1-4 0-4-.2-4 .1-4 .1-4 0-4 0-4 .1-4 0-4-.2-4 .1-4 0-4 .1-4 .1-4 0-4 .1-4 0-4-.3-4-.2-4 .3-4 0-4 0-4 0-2.6z'/%3E%3C/svg%3E"); /* with the film box's white line inside it */
+      --rough-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176' fill-rule='evenodd'%3E%3Cpath fill='%23161411' d='M2.2 2.2l2.1-.9 3.7 0 4-.1 4 .2 4 .1 4 0 4-.2 4 .1 4-.1 4 0 4 0 4-.1 4 0 4 .2 4-.2 4 .2 4-.1 4 .1 4-.1 4-.1 4 0 4 .1 4-.2 4 .3 4 0 4 0 4-.1 4-.1 4 .1 4 .2 4-.1 4-.3 4 .1 4 .2 4-.2 4 .1 4-.2 4 .2 4 0 4 .2 4-.1 4-.1 3.7 0 2.1 .9 .9 2.1 0 3.7-.1 4 .1 4 .1 4-.2 4-.1 4 .3 4 .1 4 0 4 0 4 0 4-.2 4 .1 4 0 4 .1 4-.2 4-.2 4 .1 4 .2 4 .1 4-.1 4 .1 4-.3 4 .2 4 .1 4 0 4-.3 4 0 4 .2 4 0 4-.2 4 .1 4 .1 4 0 4-.1 4 .1 4 .1 4-.2 4 .1 4 .1 4-.2 4 0 3.7-.9 2.1-2.1 .9-3.7 0-4 0-4 .2-4-.3-4 .1-4 .1-4 .1-4-.2-4-.1-4 .2-4 .1-4-.1-4 .1-4-.1-4-.1-4-.2-4 0-4 .1-4 0-4 0-4 .2-4-.2-4-.1-4 .3-4 0-4-.1-4-.1-4 .1-4 .1-4 0-4 0-4 .1-4-.2-4-.2-4 .3-4 0-4 0-4 .1-4-.1-4-.1-4 0-3.7 0-2.1-.9-.9-2.1 0-3.7 0-4-.1-4 .1-4-.1-4 .2-4-.1-4 0-4 .1-4-.1-4 0-4-.1-4 0-4 .1-4 .1-4 0-4-.2-4 .2-4-.1-4-.1-4 .2-4 .1-4 0-4-.2-4 .1-4-.2-4 0-4 .1-4-.1-4 .2-4-.1-4 0-4 0-4-.1-4 .2-4-.1-4 .1-4 .1-4-.2-4 .2-4-.2-4 0-3.7zM3.2 3.2l1.4-.6 3.4 0 4-.1 4 0 4-.1 4 .2 4-.1 4 .3 4 .1 4-.4 4-.1 4-.1 4 0 4 0 4 .4 4-.3 4 .3 4 .1 4 0 4-.1 4 0 4 .1 4-.2 4 0 4 .1 4 .1 4-.3 4 .2 4 .1 4-.2 4 .1 4-.2 4-.1 4-.1 4 .2 4 .2 4 .2 4-.1 4-.2 4-.1 4-.2 4 .3 3.4 0 1.4 .6 .6 1.4 0 3.4-.3 4 .3 4 0 4 .1 4 .1 4 0 4 .1 4 0 4-.1 4-.1 4 .1 4 .1 4-.1 4-.3 4 .1 4-.2 4 0 4 0 4 .1 4-.1 4 0 4 0 4 .2 4 .2 4-.2 4-.1 4 0 4-.2 4 .1 4 .1 4 .1 4 0 4 .3 4-.4 4 .2 4 .1 4 .1 4-.1 4-.4 4 .2 4 0 3.4-.6 1.4-1.4 .6-3.4 0-4 0-4 0-4 .1-4-.2-4 .2-4 0-4 0-4 .2-4-.2-4 .2-4-.2-4 0-4 .2-4-.1-4 .1-4-.3-4 .3-4-.4-4 0-4-.2-4 .1-4 .2-4-.2-4 .3-4-.1-4 .1-4 0-4-.1-4 .2-4 .1-4-.2-4-.2-4 .3-4-.2-4 .1-4-.1-4 .3-4-.2-4 .1-4-.2-3.4 0-1.4-.6-.6-1.4 0-3.4-.1-4 .3-4 .1-4-.2-4-.2-4 .1-4 .2-4-.1-4 0-4 .1-4-.2-4 .1-4-.2-4 0-4-.1-4 .3-4 .2-4-.3-4-.3-4 .3-4 .2-4 0-4-.3-4-.1-4-.1-4 .1-4 .1-4-.1-4 .3-4-.1-4 .1-4 0-4-.3-4 .2-4-.2-4 0-4 .4-4-.2-4 .2-4-.2-4 0-3.4z'/%3E%3C/svg%3E"); /* an uneven hairline */
+
+      /* Flecks where the ink didn't take: the highest peaks of a fractal noise,
+         worked out once and saved as shapes, so nothing is calculated here */
+      --flecks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='960'%3E%3Cpath fill='%23f5f3ec' d='M324 6l.5 0 0 1-.5 0zM352 6l1.5 0 0 .5-1 .5-.5 0zM328 12l.5 0 0 2.5-.5 0zM77.5 16l1.5 0 0 .5-.5 .5-1 0zM323.5 16l1 0 0 .5-1 0zM104 20l.5 0 0 1-.5 0zM160 22l1 0 0 .5-1 0zM124 24l1 0 0 .5-1 0zM140 30l1.5 0 0 .5-1.5 0zM228 32l1 0 0 .5-1 0zM302.5 40l2 0 0 .5-2 0zM48 48l1.5 0 0 .5-1.5 0zM88 52l1 0 0 .5-1 0zM439.5 52l1 0 0 1.5-.5 0-.5-1zM820 52l.5 0 0 1-.5 0zM440 56l.5 0 0 1-.5 0zM82 63l.5 0 0 1.5-.5 0zM300 64l.5 0 0 1-.5 0zM423.5 64l1 0 0 .5-1 0zM254 68l1 0 0 .5-1 0zM843.5 79l.5-.5 .5 0 0 1-1 0zM194 80l.5 0 0 1-.5 0zM288 83.5l.5 0 0 1-.5 0zM86 84l.5 0 0 1-.5 0zM107.5 86l1 0 0 .5-1 0zM436 90l1 0 0 .5-1 0zM191.5 96l.5-1 .5 0 0 1.5-1 0zM224 104l1.5 0 0 .5-1.5 0zM19.5 110l1 0 0 .5-1 0zM99.5 120l1 0 0 .5-1 0zM736 121l.5 0 0 1.5-.5 0zM888 121.5l.5 0 0 1-.5 0zM124 123.5l.5 0 .5 .5 0 .5-.5 .5-.5 0zM235.5 128l.5-.5 .5 0 .5 .5 0 .5-1.5 0zM211.5 128l1 0 0 .5-1 0zM128 129.5l.5 0 0 1-.5 0zM130 131.5l1 0 0 1-.5 .5-.5 0zM794 139l.5 0 0 1-.5 0zM207.5 141l1 0 0 .5-1 0zM715.5 144l.5-1 .5 0 0 1.5-1 0zM769.5 152l1 0 0 1-.5 0-.5-.5zM226 155.5l.5 0 .5 .5 0 .5-1 0zM375 156l1.5 0 0 .5-1.5 0zM781.5 156.5l.5-.5 .5 0 .5 .5 0 1-.5 .5-.5 0-.5-.5zM276 157.5l.5 0 0 1-.5 0zM432 167l.5 0 0 2-.5 0zM656 168l1 0 0 .5-1 0zM35.5 179.5l1 0 0 1-1 0zM304 181.5l.5 0 0 1-.5 0zM940 207.5l.5 0 1 .5 0 .5-1.5 0zM367.5 208l1 0 0 .5-1 0zM403.5 208l1 0 0 .5-1 0zM908 215l.5 0 0 1-.5 0zM904 216l1 0 0 .5-.5 .5-.5 0zM907 216l1 0 0 .5-1 0zM11 219.5l.5 0 0 1-.5 0zM811.5 220l.5-.5 .5 0 .5 .5 0 .5-.5 .5-.5 0-.5-.5zM13 220l1.5 0 0 .5-1 .5-.5 0zM372 220l1 0 0 .5-1 0zM431.5 220l1 0 0 1-.5 0-.5-.5zM931.5 220l1.5 0 0 .5-.5 .5-1 0zM299.5 225l.5-1 .5 0 0 1.5-1 0zM820 225l.5-.5 .5 0 0 1-1 0zM740 226l.5 0 0 1.5-.5 0zM568 227.5l.5 0 0 1-.5 0zM602 232l1 0 0 .5-1 0zM327.5 236l.5-.5 .5 0 .5 .5 0 .5-1.5 0zM63.5 240l1 0 0 .5-1 0zM664 245.5l1.5 0 0 1-1.5 0zM84 246l1.5 0 0 .5-1.5 0zM348 247.5l.5 0 1 .5 0 .5-1.5 0zM932 248l.5 0 0 1-.5 0zM808 251l.5 0 0 1.5-.5 0zM316 264l.5 0 0 1-.5 0zM579.5 264l1 0 0 .5-1 0zM0 275.5l1 0 .5 .5 0 .5-1.5 0zM932 275.5l.5 0 0 1-.5 0zM60 276l1 0 0 .5-1 0zM35.5 280l2 0 0 .5-2 0zM360.5 280l1 0 0 .5-.5 .5-.5 0zM4 287.5l.5 0 0 1-.5 0zM185.5 288l1 0 0 .5-1 0zM27 300l2 0 0 .5-2 0zM389.5 312l.5-.5 .5 0 0 1-1 0zM336 312l1 0 0 .5-1 0zM365 316l1 0 0 .5-1 0zM516 325l1.5 0 0 .5-1.5 0zM736 326l1 0 0 .5-1 0zM11.5 328l1 0 0 .5-1 0zM359.5 328l1.5 0 0 .5-.5 .5-.5 0-.5-.5zM592 328l.5 0 0 1.5-.5 0zM610 328l1 0 0 .5-1 0zM393.5 332l.5-.5 .5 0 .5 .5 0 .5-.5 .5-.5 0-.5-.5zM392 343.5l.5 0 .5 .5 0 .5-1 0zM380 354l1 0 0 .5-1 0zM620 358.5l.5 0 0 1-.5 0zM723.5 376l1 0 0 .5-1 0zM634 383l.5 0 0 1-.5 0zM36 399.5l.5 0 1 .5 0 .5-.5 .5-1 0zM567.5 404l.5-.5 .5 0 .5 .5 0 .5-1.5 0zM552 406l.5 0 0 1-.5 0zM440 436l1 0 0 .5-1 0zM222.5 444l1 0 0 .5-1 0zM68 447.5l.5 0 0 2-.5 0zM160 458.5l.5 0 0 1-.5 0zM183.5 464l1 0 0 .5-1 0zM232 473.5l.5 0 .5 .5 0 .5-1 0zM228 476l.5 0 0 1-.5 0zM467.5 480l1 0 0 .5-1 0zM637 484l.5 0 0 1-.5 0zM582 491l.5 0 0 1-.5 0zM595.5 491.5l.5-.5 .5 0 0 2-.5 0-.5-.5zM572 492l1 0 0 .5-1 0zM581 492l1 0 0 .5-.5 1-.5 0zM280 500l1 0 0 .5-1 0zM471.5 516l1 0 0 .5-1 0zM568 525l1 0 0 .5-.5 .5-.5 0zM248 528l1.5 0 0 .5-1.5 0zM348 544l.5 0 0 1-.5 0zM758 548l.5 0 0 1-.5 0zM848 559.5l.5 0 0 1.5-.5 0zM728 560l1 0 0 .5-1 0zM687.5 564l1 0 0 .5-1 0zM880 568l1 0 0 .5-1 0zM403 572l1.5 0 0 .5-1.5 0zM408 572l.5 0 0 2.5-.5 0zM791 602l1 0 0 .5-1 0zM724 611.5l.5 0 .5 .5 0 .5-1 0zM296 615.5l.5 0 0 1.5-.5 0zM728 628l.5 0 0 1.5-.5 0zM260 629l.5 0 0 1.5-.5 0zM116 631.5l.5 0 0 1-.5 0zM315.5 640l1 0 0 .5-1 0zM687.5 646l1 0 0 .5-1 0zM747.5 657l.5-1 1 0 0 1-.5 .5-1 0zM192 662l.5 0 0 1-.5 0zM528 662l1 0 0 .5-1 0zM76 664l.5 0 0 1-.5 0zM551.5 668l1.5 0 0 .5-1.5 0zM724 668l.5 0 0 1-.5 0zM793.5 676l.5-.5 .5 0 0 1-1 0zM899.5 688l1 0 0 1-.5 0-.5-.5zM871 692l1.5 0 0 .5-1.5 0zM634 696l2 0 0 .5-.5 .5-1.5 0zM134 700l.5 0 0 1-.5 0zM828 700l.5 0 0 1.5-.5 0zM79.5 701l1 0 0 1-.5 0-.5-.5zM80.5 704l.5-1 .5 0 0 1.5-1 0zM624 703l1 0 0 1-.5 .5-.5 0zM642.5 712l.5-.5 1 0 0 1-.5 .5-.5 0-.5-.5zM93.5 712l1 0 0 1-.5 0-.5-.5zM634 715.5l.5 0 1 .5 0 1.5-.5 0-1-1zM637.5 716l1 0 0 .5-1 0zM708 720l1 0 0 .5-1 0zM52 728l1 0 0 .5-1 0zM680 728l.5 0 0 1-.5 0zM852 734l1.5 0 0 .5-1 .5-.5 0zM627.5 744l1 0 0 .5-1 0zM122 748l1 0 0 .5-1 0zM292 751.5l.5 0 0 1-.5 0zM580 752l1 0 0 .5-1 0zM616 755l1 0 0 1.5-1 0zM639 755l.5 0 0 1-.5 0zM957.5 760l.5-.5 .5 0 0 1-1 0zM679 767l.5 0 0 1.5-.5 0zM571 778l1.5 0 0 .5-1.5 0zM427.5 784l1 0 0 .5-1 0zM448 800.5l.5 0 0 1-.5 0zM886.5 836l.5-.5 .5 0 .5 .5 0 .5-1.5 0zM663.5 848l1 0 0 .5-1 0zM612 851l.5 0 0 1-.5 0zM292 860l.5 0 0 1-.5 0zM311.5 860l1 0 0 .5-1 0zM735 864l1.5 0 0 .5-1.5 0zM740 875l.5 0 0 1.5-.5 0zM544 878l.5 0 0 1.5-.5 0zM568 880l1.5 0 0 .5-1.5 0zM547.5 884l1 0 0 .5-1 0zM85 908l1.5 0 0 1-.5 0-1-.5zM84 908.5l.5 0 0 1.5-.5 0zM580 915.5l.5 0 0 1-.5 0zM628 917l.5 0 0 1.5-.5 0zM311.5 920l1 0 0 .5-1 0zM576 923.5l.5 0 0 1-.5 0zM299.5 928l1 0 0 .5-1 0zM175.5 932l1 0 0 .5-1 0zM287.5 946l1 0 0 1-.5 0-.5-.5zM343 947.5l.5 0 .5 .5 0 .5-1 0zM600 948l1 0 0 .5-1 0zM187.5 958l1.5 0 0 .5-1.5 0z'/%3E%3C/svg%3E");
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -112,6 +125,63 @@
     .arrow svg { filter: url(#bleed); }
     .film-head h3 { text-shadow: 0 0 0.8px currentColor, 0.3px 0 0.5px currentColor; }
 
+    /* Rough edges for boxes: see the --nibble tokens. The sign's are the
+       strongest, to match its lettering */
+    .sign::before, .sign-face::before, .programme::after, .day-menu::after, .film-card::after,
+    .no-sessions::after, .stale-notice::after, .no-premium-sessions::after, .no-matches::after, .error-state::after, .loading::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      --size: 1px;
+      border: 1px solid transparent;
+      border-image: var(--nibble-ink) 8 / calc(var(--size) * 8) / calc(var(--size) * 1.5) round;
+      pointer-events: none;
+    }
+    .sign::before, .sign-face::before { --size: 1.6px; }
+    .programme::after, .day-menu::after { --size: 0.8px; }
+    .sign-face::before { border-image-source: var(--nibble-paper); }
+    .film-card::after { border-image-source: var(--nibble-film); }
+
+    /* The foot of each film's black bar, where it meets the white */
+    .film-head::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid transparent;
+      border-image: var(--nibble-paper) 8 / 0 0 8px / 0 0 1.5px round;
+      pointer-events: none;
+    }
+
+    /* The right side of each poster: ink eats into the picture, then into the
+       white beside it. Drawn over the poster, whose filter would change the ink */
+    .film-card::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset: 2px auto 2px 0;
+      width: var(--poster-w);
+      border: 1px solid transparent;
+      border-image: var(--nibble-ink) 8 / 0 8px 0 0 / 0 1.5px 0 0 round;
+      pointer-events: none;
+    }
+    .film-text::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid transparent;
+      border-image: var(--nibble-ink) 8 / 0 0 0 8px / 0 0 0 1.5px round;
+      pointer-events: none;
+    }
+
+    /* A few white flecks in the large areas of black. Film bars start at
+       different places in the pattern so neighbours don't match */
+    .column, .sign-face, .film-head { background-image: var(--flecks); }
+    .sign-face { background-position: 190px 310px; }
+    .film-card:nth-child(3n+1) .film-head { background-position: 83px 47px; }
+    .film-card:nth-child(3n+2) .film-head { background-position: -171px -138px; }
+    .film-card:nth-child(4n+3) .film-head { background-position: 260px 211px; }
+    .film-card:nth-child(5n) .film-head { background-position: -64px 377px; }
+
     :focus { outline: none; }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     main :focus-visible { outline-color: var(--paper); box-shadow: 0 0 0 3px var(--ink); }
@@ -123,7 +193,7 @@
       max-width: var(--container);
       width: calc(100% - 2rem);
       margin: clamp(0.8rem, 3vw, 2rem) auto 3rem;
-      background: var(--ink);
+      background-color: var(--ink);
       color: var(--paper);
       border-radius: var(--radius);
     }
@@ -163,7 +233,8 @@
     .sign-stars path { fill: var(--ink); }
 
     .sign-face {
-      background: var(--ink);
+      position: relative;
+      background-color: var(--ink);
       border-radius: var(--radius);
       padding: clamp(1.1rem, 3.6vw, 2.1rem) 0.75rem clamp(1rem, 3vw, 1.7rem);
     }
@@ -244,8 +315,8 @@
     .day-menu button { font-size: 0.8rem; min-height: var(--touch); }
     .day-menu button + button { border-top: var(--line); }
     .day-menu button:last-child { border-radius: 0 0 var(--radius) var(--radius); }
-    .day-menu button:hover { background: var(--paper-dim); }
-    .programme .day-menu button[aria-current="true"] { background: var(--ink); color: var(--paper); }
+    .day-menu button:hover { background-color: var(--paper-dim); }
+    .programme .day-menu button[aria-current="true"] { background-color: var(--ink); color: var(--paper); }
     .day-menu button[aria-current="true"]:focus-visible { outline-color: var(--paper); }
 
     /* Cinemas: All, then a row of names that slides sideways */
@@ -274,8 +345,8 @@
     .cinema-nav .cinema-toggle + .cinema-toggle { border-left: var(--line); }
 
     /* One look for "selected" and one for hover, throughout the box */
-    .cinema-toggle:hover, .repertory-toggle-switch button:hover { background: var(--paper-dim); }
-    .programme [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .cinema-toggle:hover, .repertory-toggle-switch button:hover { background-color: var(--paper-dim); }
+    .programme [aria-pressed="true"] { background-color: var(--ink); color: var(--paper); }
     .programme [aria-pressed="true"]:focus-visible { outline-color: var(--paper); }
 
     /* Films: search, and older films only */
@@ -349,6 +420,17 @@
       vertical-align: 0.05em;
     }
 
+    /* Every line in the box is slightly uneven. Colour stops short of the line,
+       so the edge of a selected button is uneven too */
+    .programme-row + .programme-row, .day-menu, .day-menu button + button, .confirm-note {
+      border-image: var(--rough-line) 8 / 8px 0 0 / 1.5px 0 0 round;
+    }
+    .programme .arrow-prev, .cinema-nav .cinema-toggle + .cinema-toggle, .repertory-toggle-switch button {
+      border-image: var(--rough-line) 8 / 0 0 0 8px / 0 0 0 1.5px round;
+    }
+    #cinema-all { border-image: var(--rough-line) 8 / 0 8px 0 0 / 0 1.5px 0 0 round; }
+    .programme button { background-clip: padding-box; }
+
     /* Fine print along the foot of the box */
     .confirm-note { text-align: center; border-top: var(--line); padding: 0.5rem var(--inset) 0.55rem; font-size: 0.8rem; line-height: 1.4; color: var(--ink-dim); }
 
@@ -403,6 +485,7 @@
     .cinema-note { color: var(--paper-dim); font-size: 0.72rem; padding: 0 0.5rem 0.55rem; margin-top: -0.35rem; }
 
     .no-sessions, .stale-notice, .no-premium-sessions, .no-matches, .error-state, .loading {
+      position: relative;
       background: var(--paper);
       border-radius: var(--radius);
       padding: 1rem 1.25rem;
@@ -475,16 +558,6 @@
       grid-template-rows: auto 1fr;
       position: relative;
       min-height: var(--poster-h);
-    }
-
-    /* A fine white line just inside the whole shape, so the black bar has a clear top and side */
-    .film-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border: 1px solid var(--paper);
-      border-radius: inherit;
-      pointer-events: none;
     }
 
     .film-list .film-card:last-child { margin-bottom: 0; }
@@ -568,7 +641,8 @@
 
     /* Title and facts, reversed out of a bar above the description and times */
     .film-head {
-      background: var(--ink);
+      position: relative;
+      background-color: var(--ink);
       color: var(--paper);
       grid-column: 2 / -1;
       padding: 0.6rem 0.95rem 0.65rem;
@@ -633,7 +707,7 @@
 
     .film-tags li.keep-case { text-transform: none; } /* 70mm, not 70MM */
 
-    .film-text { grid-column: 2; }
+    .film-text { position: relative; grid-column: 2; }
 
     .film-overview {
       font-size: 0.92rem;
@@ -699,6 +773,7 @@
 
       .column { width: auto; margin: 0.4rem 0.4rem 2rem; }
       .sign-face h1, .cinema-header h2 { filter: url(#bleed); } /* the heavy one swallows thin strokes at this size */
+      .sign::before, .sign-face::before { --size: 1.3px; }
 
       h1 { font-size: clamp(1.4rem, 9.2vw, 4rem); }
       .sign-line { margin-top: 0.6rem; font-size: 0.75rem; letter-spacing: 0.1em; }
@@ -715,7 +790,7 @@
 
       .programme-films { flex-wrap: wrap; }
       .search-container { flex-basis: 100%; min-height: var(--row); }
-      .repertory { flex: 1; border-top: var(--line); min-height: var(--row); }
+      .repertory { flex: 1; border-top: var(--line); border-image: var(--rough-line) 8 / 8px 0 0 / 1.5px 0 0 round; min-height: var(--row); }
       .repertory .repertory-label { flex: 1; text-align: left; white-space: normal; }
 
       .film-card {
@@ -731,6 +806,10 @@
       .poster { position: relative; grid-area: 1 / 1; bottom: auto; border-radius: var(--radius) 0 0 0; }
       .poster img, .film-card:has(.film-times.packed) .poster img { width: 100%; height: calc(100% - 1px); }
       .poster.empty { border-right: 0; border-bottom: 1px solid var(--ink); }
+      .film-card::before { bottom: auto; height: calc(var(--poster-h) - 2px); }
+      .film-text::after { content: none; }
+      .poster.empty + .film-info .film-text::after { content: ''; width: var(--poster-w); border-image-width: 8px 0 0; border-image-outset: 1.5px 0 0; }
+      .poster:not(.empty) + .film-info .film-head::after { left: calc(var(--poster-w) * -1); } /* the rough foot runs under the poster too */
       .film-text { grid-column: 1 / -1; }
       .film-head { grid-template-columns: minmax(0, 1fr); padding: 0.5rem 0.6rem 0.5rem 0.85rem; }
       .film-head h3 { font-size: 1.2rem; }
@@ -1328,7 +1407,13 @@
     // evenly between, so every side mirrors the one opposite
     const sign = document.querySelector('.sign');
     const signStars = document.querySelector('.sign-stars');
-    const STAR_PATH = 'M12 3l2.6 6.6 7.1.5-5.5 4.5 1.8 6.9-6-3.9-6 3.9 1.8-6.9L2.3 10.1l7.1-.5z';
+    // Four hand-wobbled stars, so the ring looks printed like the title
+    const STAR_PATHS = [
+      'M11.5 3.6L12.6 3.9L12.8 5.7L13.9 7.4L14.1 9.9L16.8 10.1L19.5 10.2L21.3 10.5L20.9 10.4L19.5 11.5L18.1 12.9L16.1 14.6L16.7 17.2L17.7 19.7L18.2 21.4L17.1 21.1L15.6 19.8L13.6 18.7L11.7 17.7L10 18.5L7.8 20.5L6.3 21.1L6.6 20.5L6.4 19.2L6.9 16.9L8 14.8L5.4 13.3L4 11.9L2.6 10.2L3.4 10L4.5 9.9L6.8 10.2L9.3 9.3L10.3 7.2L11.2 4.8z',
+      'M11.5 3.9L12.2 3.4L13.2 5.2L13.9 7.2L14.3 9.7L17.2 9.7L19.1 9.5L21.4 10L21 10.6L19.7 11.9L17.7 12.8L16.5 14.6L16.4 17.4L17.1 19.4L17.6 21L17.3 21.3L16.1 20.3L14.2 18.7L11.7 17.2L9.6 18.6L8.1 20L6.1 20.9L6 20.5L7 18.6L7.1 16.8L7.7 14.9L6.1 13.2L4.1 11.6L3.1 10.1L2.7 10L4.5 9.8L6.8 9.4L9.9 9.6L10.5 7.4L11 5.1z',
+      'M11.5 3.6L12.3 3.9L12.5 5.9L13.6 7.8L14.1 10L16.8 9.7L19.2 9.5L20.8 10.1L21.3 10.2L19.9 11.3L18.1 12.8L16 14.5L17.2 17.5L17.7 18.9L17.8 21.3L17.4 20.7L15.6 20.1L13.5 18.5L11.8 17.9L9.4 18.6L8.1 20.4L6.1 20.7L5.8 20.5L6.3 19L7.3 16.4L7.6 14.1L6.1 13.3L3.6 11.5L2.7 10.2L3.2 10.5L5 9.7L6.8 9.7L9.2 9.6L10.3 6.8L10.8 4.7z',
+      'M11.5 3.6L11.9 3.1L12.5 5.5L13.8 7L14.9 9.9L16.7 9.3L19.4 9.9L21.3 10.5L21.3 10.7L19.8 11.6L17.9 13.4L16.1 14.9L17 17.1L17.4 19.2L17.5 20.7L17.8 20.8L15.4 20.2L13.6 18.9L12.1 18.1L10.1 19.4L8.3 19.8L6.6 21.1L5.7 20.5L6.4 19.5L7.1 17L7.9 14.5L5.8 13.1L3.7 11.1L2.5 10.9L3.3 9.7L4.4 10.1L6.7 9.9L8.9 9.3L10.2 7.4L11.3 4.8z'
+    ];
     let starSpots = []; // clockwise from the top left corner
     let starScale = 1;
     function spaceStars() {
@@ -1341,7 +1426,7 @@
         ...side(across, t => [w * (1 - t), h]), ...side(down, t => [0, h * (1 - t)])
       ].map(([x, y]) => [x + band / 2, y + band / 2]);
       starScale = band * 0.6 / 20;
-      signStars.innerHTML = `<path d="${STAR_PATH}"/>`.repeat(starSpots.length);
+      signStars.innerHTML = starSpots.map((_, i) => `<path d="${STAR_PATHS[(i * 7 + (i >> 2)) % 4]}"/>`).join('');
       placeStars();
     }
 
