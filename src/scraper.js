@@ -162,7 +162,7 @@ async function fetchTMDB(title, context = {}) {
     result = await tmdbInFlight.get(key);
     if (result.tmdbId) tmdbCache.set(key, result);
   }
-  if (result.review) pushReview({ ...result.review, cinema: context.cinema, scrapedTitle: context.rawTitle });
+  if (result.review && !override) pushReview({ ...result.review, cinema: context.cinema, scrapedTitle: context.rawTitle });
   return result;
 }
 
