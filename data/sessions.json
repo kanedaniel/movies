@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:34:53.657Z",
+  "generatedAt": "2026-12-12T07:46:53.205Z",
   "days": [
     {
       "date": "Saturday 12 December 2026",
@@ -864,7 +864,6 @@
               "title": "The Hunger Games: Sunrise on the Reaping",
               "tags": [],
               "times": [
-                "6:15pm",
                 "8:30pm",
                 "9:30pm"
               ],
@@ -904,20 +903,6 @@
               "year": "2026",
               "runtime": 115,
               "trailerUrl": "https://www.youtube.com/watch?v=lRF1Etsd4wo"
-            },
-            {
-              "title": "Spider-Man: (Brand New) Brand New Day",
-              "tags": [],
-              "times": [
-                "6:15pm"
-              ],
-              "url": "https://www.hoyts.com.au/movies/spider-man-brand-new-brand-new-day",
-              "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
-              "rating": 8.428,
-              "year": "2026",
-              "runtime": 145,
-              "trailerUrl": "https://www.youtube.com/watch?v=c_n9f1W_-eQ"
             },
             {
               "title": "You Can See Everything",
@@ -1174,20 +1159,6 @@
           "url": "https://www.palacecinemas.com.au/cinemas/the-kino-melbourne",
           "sessions": [
             {
-              "title": "Look Back",
-              "tags": [],
-              "times": [
-                "6:20pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/look-back",
-              "overview": "Popular, outgoing Fujino is celebrated by her classmates for her funny comics in the class newspaper. One day, her teacher asks her to share the space with Kyomoto, a truant recluse whose beautiful artwork sparks a competitive fervor in Fujino. What starts as jealousy transforms when Fujino realizes their shared passion for drawing.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/sxiJhMNTBRvQgMnB9H4VIVdQfW9.jpg",
-              "rating": 8.381,
-              "year": "2026",
-              "runtime": 100,
-              "trailerUrl": "https://www.youtube.com/watch?v=DeIUm7m_4q4"
-            },
-            {
               "title": "Behemoth!",
               "tags": [],
               "times": [
@@ -1205,7 +1176,6 @@
               "title": "The Hunger Games: Sunrise on the Reaping",
               "tags": [],
               "times": [
-                "6:30pm",
                 "8:15pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/the-hunger-games-sunrise-on-the-reaping",
@@ -1370,20 +1340,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=dREtX801K54"
             },
             {
-              "title": "The Fox",
-              "tags": [],
-              "times": [
-                "6:20pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/the-fox",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
-            },
-            {
               "title": "The Hunger Games: Sunrise on the Reaping",
               "tags": [],
               "times": [
@@ -1420,7 +1376,6 @@
               "title": "Focker In-Law",
               "tags": [],
               "times": [
-                "6:30pm",
                 "8:30pm",
                 "9:00pm"
               ],
@@ -1447,24 +1402,9 @@
               "trailerUrl": "https://www.youtube.com/watch?v=c_n9f1W_-eQ"
             },
             {
-              "title": "The Only Living Pickpocket in New York",
-              "tags": [],
-              "times": [
-                "6:20pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/the-only-living-pickpocket-in-new-york",
-              "overview": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
-              "rating": 7.4,
-              "year": "2026",
-              "runtime": 88,
-              "trailerUrl": "https://www.youtube.com/watch?v=rCYjIPQLC8w"
-            },
-            {
               "title": "Wicker",
               "tags": [],
               "times": [
-                "6:20pm",
                 "8:50pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/wicker",
@@ -1474,20 +1414,6 @@
               "year": "2026",
               "runtime": 105,
               "trailerUrl": "https://www.youtube.com/watch?v=3KpDNXxExGE"
-            },
-            {
-              "title": "Hexed",
-              "tags": [],
-              "times": [
-                "6:20pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/disneys-hexed",
-              "overview": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg",
-              "rating": 6.4,
-              "year": "2026",
-              "runtime": 103,
-              "trailerUrl": "https://www.youtube.com/watch?v=8jujjQsV7lw"
             },
             {
               "title": "Primetime",

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T07:34:53.657Z",
-  "count": 26,
+  "generatedAt": "2026-12-12T07:46:53.205Z",
+  "count": 25,
   "items": [
     {
       "canonicalTitle": "The Grapes of Wrath",
@@ -37,66 +37,6 @@
       "scrapedTitle": "The Grapes of Wrath"
     },
     {
-      "canonicalTitle": "King of Darkness",
-      "category": "no-match",
-      "score": 0.48,
-      "topCandidates": [
-        {
-          "tmdbId": 1099276,
-          "title": "The King of Kita: Roar of Darkness",
-          "year": "1997",
-          "score": 0.48,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1099276"
-        },
-        {
-          "tmdbId": 857150,
-          "title": "The King of Minami: Agent of Darkness",
-          "year": "2005",
-          "score": 0.44,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/857150"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Eclipse Cinema",
-      "scrapedTitle": "King of Darkness – Filmmaker Q&A"
-    },
-    {
-      "canonicalTitle": "Marie Antoinette",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 1887,
-          "title": "Marie Antoinette",
-          "year": "2006",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1887"
-        },
-        {
-          "tmdbId": 43847,
-          "title": "Marie Antoinette",
-          "year": "1938",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/43847"
-        },
-        {
-          "tmdbId": 1067616,
-          "title": "Marie Antoinette",
-          "year": "2023",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1067616"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Eclipse Cinema",
-      "scrapedTitle": "Marie Antoinette (20th Anniversary)"
-    },
-    {
       "canonicalTitle": "The Witches",
       "category": "ambiguous",
       "score": 1,
@@ -129,6 +69,32 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Eclipse Cinema",
       "scrapedTitle": "The Witches"
+    },
+    {
+      "canonicalTitle": "King of Darkness",
+      "category": "no-match",
+      "score": 0.48,
+      "topCandidates": [
+        {
+          "tmdbId": 1099276,
+          "title": "The King of Kita: Roar of Darkness",
+          "year": "1997",
+          "score": 0.48,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1099276"
+        },
+        {
+          "tmdbId": 857150,
+          "title": "The King of Minami: Agent of Darkness",
+          "year": "2005",
+          "score": 0.44,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/857150"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Eclipse Cinema",
+      "scrapedTitle": "King of Darkness – Filmmaker Q&A"
     },
     {
       "canonicalTitle": "Angel's Egg",
@@ -165,40 +131,6 @@
       "scrapedTitle": "Angel's Egg"
     },
     {
-      "canonicalTitle": "Look Back",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 1591675,
-          "title": "Look Back",
-          "year": "2026",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1591675"
-        },
-        {
-          "tmdbId": 1825943,
-          "title": "Look Back",
-          "year": "2026",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1825943"
-        },
-        {
-          "tmdbId": 1244492,
-          "title": "Look Back",
-          "year": "2024",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1244492"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Look Back"
-    },
-    {
       "canonicalTitle": "Ghost World",
       "category": "ambiguous",
       "score": 1,
@@ -231,6 +163,40 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Cinema Nova",
       "scrapedTitle": "Ghost World"
+    },
+    {
+      "canonicalTitle": "Look Back",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 1591675,
+          "title": "Look Back",
+          "year": "2026",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1591675"
+        },
+        {
+          "tmdbId": 1825943,
+          "title": "Look Back",
+          "year": "2026",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1825943"
+        },
+        {
+          "tmdbId": 1244492,
+          "title": "Look Back",
+          "year": "2024",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1244492"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Look Back"
     },
     {
       "canonicalTitle": "Godzilla Minus Zero: Minus Colour",
@@ -276,6 +242,40 @@
       "scrapedTitle": "Bad Apples"
     },
     {
+      "canonicalTitle": "A Better Tomorrow",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 11471,
+          "title": "A Better Tomorrow",
+          "year": "1986",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/11471"
+        },
+        {
+          "tmdbId": 497768,
+          "title": "A Better Tomorrow",
+          "year": "2018",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/497768"
+        },
+        {
+          "tmdbId": 58959,
+          "title": "A Better Tomorrow",
+          "year": "2010",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/58959"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Better Tomorrow, A"
+    },
+    {
       "canonicalTitle": "Grey Gardens",
       "category": "ambiguous",
       "score": 1,
@@ -317,40 +317,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Cinema Nova",
       "scrapedTitle": "Home Alone and Home Alone 2: Lost in New York"
-    },
-    {
-      "canonicalTitle": "A Better Tomorrow",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 11471,
-          "title": "A Better Tomorrow",
-          "year": "1986",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/11471"
-        },
-        {
-          "tmdbId": 497768,
-          "title": "A Better Tomorrow",
-          "year": "2018",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/497768"
-        },
-        {
-          "tmdbId": 58959,
-          "title": "A Better Tomorrow",
-          "year": "2010",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/58959"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Better Tomorrow, A"
     },
     {
       "canonicalTitle": "The Fence",
@@ -428,24 +394,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Lido Cinemas",
       "scrapedTitle": "Lido Film Trivia - Christmas Edition"
-    },
-    {
-      "canonicalTitle": "Spider-Man: (Brand New) Brand New Day",
-      "category": "low-confidence",
-      "score": 0.71,
-      "topCandidates": [
-        {
-          "tmdbId": 969681,
-          "title": "Spider-Man: Brand New Day",
-          "year": "2026",
-          "score": 0.71,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/969681"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Hoyts Melbourne Central",
-      "scrapedTitle": "Spider-Man: (Brand New) Brand New Day"
     },
     {
       "canonicalTitle": "Tusk",
@@ -550,6 +498,24 @@
       "scrapedTitle": "Jodofest: The Holy Mountain"
     },
     {
+      "canonicalTitle": "Spider-Man: (Brand New) Brand New Day",
+      "category": "low-confidence",
+      "score": 0.71,
+      "topCandidates": [
+        {
+          "tmdbId": 969681,
+          "title": "Spider-Man: Brand New Day",
+          "year": "2026",
+          "score": 0.71,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/969681"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Hoyts Melbourne Central",
+      "scrapedTitle": "Spider-Man: (Brand New) Brand New Day"
+    },
+    {
       "canonicalTitle": "Dune",
       "category": "ambiguous",
       "score": 1,
@@ -652,6 +618,15 @@
       "scrapedTitle": "Black Christmas"
     },
     {
+      "canonicalTitle": "Dune: Part One & Two",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Imax Melbourne",
+      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
+    },
+    {
       "canonicalTitle": "Museum Alive",
       "category": "no-match",
       "score": 0.25,
@@ -744,15 +719,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Imax Melbourne",
       "scrapedTitle": "Wild Asia 3D"
-    },
-    {
-      "canonicalTitle": "Dune: Part One & Two",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
     }
   ]
 }
