@@ -5,7 +5,7 @@ Session times for 14 Melbourne cinemas on one static page. README.md explains ho
 ## Design
 - Old newspaper movie ads, referenced rather than imitated: one black column holding the starred title sign, the nav box and the listings. Strictly black and white, posters included, with a subtle ink bleed on the title and cinema names
 - index.html holds all the CSS and JS inline; keep it that way for now
-- Use the tokens at the top of index.html: --paper, --ink and their variants for colour, --radius (4px) for every corner, --edge, --band, --strip and --gap-film for spacing
+- Use the tokens at the top of index.html: --paper, --ink and their variants for colour, --radius (4px) for every corner (the repertory question mark is the one circle), --edge, --band, --strip and --gap-film for spacing
 - Fonts: Limelight for the page title only, Libre Franklin for headings, Inter for descriptions, JetBrains Mono for small labels and times
 - Nav box: thin lines divide it, nothing inside has its own frame, and whatever is selected is solid black
 - Every film box is the same size, with session times under the black bar
