@@ -29,6 +29,8 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main # the latest, as this run may have waited behind another
       - uses: actions/setup-node@v7
         with:
           node-version: '24'

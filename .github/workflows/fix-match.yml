@@ -6,9 +6,6 @@ on:
   issues:
     types: [opened, edited]
 
-concurrency:
-  group: fix-match
-
 jobs:
   fix:
     if: >-
@@ -27,6 +24,8 @@ jobs:
       ISSUE: ${{ github.event.issue.number }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
@@ -36,16 +35,26 @@ jobs:
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
-          if ! MESSAGE=$(node scripts/apply-match-fix.js); then
-            gh issue comment "$ISSUE" --body "Couldn't apply this: $MESSAGE Edit the issue above to try again."
-            exit 1
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/tmdb-overrides.json
-          git diff --staged --quiet || git commit -m "Fix film match (issue #$ISSUE)"
-          git pull --rebase
-          git push
+          # Several fixes can be sent at once. If another one lands first, start
+          # again from the latest list. (A concurrency group won't do: GitHub
+          # drops all but the newest waiting run, which would lose a fix.)
+          for attempt in $(seq 1 10); do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            if ! MESSAGE=$(node scripts/apply-match-fix.js); then
+              gh issue comment "$ISSUE" --body "Couldn't apply this: $MESSAGE Edit the issue above to try again."
+              exit 1
+            fi
+            git add data/tmdb-overrides.json
+            git diff --staged --quiet && exit 0
+            git commit -qm "Fix film match (issue #$ISSUE)"
+            git push origin HEAD:main && exit 0
+            sleep $((RANDOM % 5 + 1))
+          done
+          gh issue comment "$ISSUE" --body "Couldn't save this just now. Edit the issue above to try again."
+          exit 1
 
       - name: Refresh the site
         run: |
