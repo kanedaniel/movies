@@ -2,71 +2,54 @@ name: Scrape Cinema Sessions
 
 on:
   schedule:
-    - cron: '0 18 * * *'  # 5am AEDT (UTC+11, summer)
-    - cron: '0 19 * * *'  # 5am AEST (UTC+10, winter)
+    # UTC. Early morning in Melbourne, plus a second run a few hours later to
+    # pick up late changes and cover for a failed or delayed first run. GitHub
+    # often starts these late, so nothing here may depend on the exact time.
+    - cron: '23 17 * * *'
+    - cron: '23 21 * * *'
   workflow_dispatch:
   push:
-    branches:
-      - staging
-      - main
+    branches: [main]
     paths:
-      - 'src/scraper.js'
+      - 'src/**'
+      - 'data/title-rules.json'
+      - 'data/tmdb-overrides.json'
+
+# One at a time, so two runs never race to save.
+concurrency:
+  group: scrape
 
 jobs:
   scrape:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
       issues: write
-
     steps:
-      - name: Check Melbourne time
-        id: time-check
-        run: |
-          MELBOURNE_HOUR=$(TZ=Australia/Melbourne date +%H)
-          echo "Melbourne hour: $MELBOURNE_HOUR"
-          if [ "$MELBOURNE_HOUR" != "05" ] && [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "skip=true" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Checkout repository
-        if: steps.time-check.outputs.skip != 'true'
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        if: steps.time-check.outputs.skip != 'true'
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '20'
-
-      - name: Install dependencies
-        if: steps.time-check.outputs.skip != 'true'
-        run: npm install
-
-      - name: Install Chromium dependencies
-        if: steps.time-check.outputs.skip != 'true'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libgbm-dev
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
 
       - name: Run scraper
-        if: steps.time-check.outputs.skip != 'true'
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: npm run scrape
 
-      - name: Commit and push if changed
-        if: steps.time-check.outputs.skip != 'true'
+      - name: Save to the site
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add data/sessions.json data/tmdb-cache.json data/needs-review.json
-          git diff --staged --quiet || git commit -m "Update session data for $(date +'%Y-%m-%d')"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/sessions.json data/tmdb-cache.json data/needs-review.json data/scraper-health.json
+          git diff --staged --quiet || git commit -m "Update session data for $(TZ=Australia/Melbourne date +'%Y-%m-%d')"
           git pull --rebase
           git push
 
-      - name: Upsert needs-review issue
-        if: steps.time-check.outputs.skip != 'true'
+      - name: Update alert issues
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/upsert-review-issue.js
+        run: node scripts/update-issues.js

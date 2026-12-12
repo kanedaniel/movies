@@ -1,5 +1,6 @@
-const puppeteer = require('puppeteer-extra');
+const { addExtra } = require('puppeteer-extra');
 const StealthPlugin = require('puppeteer-extra-plugin-stealth');
+const puppeteer = addExtra(require('puppeteer-core'));
 puppeteer.use(StealthPlugin());
 
 const fs = require('fs');
@@ -7,90 +8,81 @@ const path = require('path');
 
 const {
   loadTitleRules,
-  canonicalizeTitle,
+  parseTitle,
+  titleAliases,
   generateQueryVariants,
   scoreCandidate,
-  detectUnknownPrefix
+  isSameTitle
 } = require('./title-pipeline');
+const { mergeSessions, applyFallback, updateHealth, findOverride } = require('./session-data');
 
 // ============================================================================
 // CONFIGURATION
 // ============================================================================
-const DAYS_TO_SCRAPE = 7; // 1 = today only, 2 = today + tomorrow, 7 = full week
+// `npm run scrape:test` = today only, written to test-output/, TMDB key optional.
+const TEST_MODE = process.argv.includes('--test');
+const DAYS_TO_SCRAPE = Number(process.env.SCRAPE_DAYS) || (TEST_MODE ? 1 : 7);
+
 const OUTPUT_FILENAME = 'sessions.json';
+const DATA_DIR = path.join(__dirname, '..', 'data');
+const OUTPUT_DIR = TEST_MODE ? path.join(__dirname, '..', 'test-output') : DATA_DIR;
 
 const TMDB_API_KEY = process.env.TMDB_API_KEY;
 const TMDB_BASE = 'https://api.themoviedb.org/3';
-const TMDB_CACHE_PATH = path.join(__dirname, '..', 'data', 'tmdb-cache.json');
-const NEEDS_REVIEW_PATH = path.join(__dirname, '..', 'data', 'needs-review.json');
+const TMDB_CACHE_DAYS = 14; // refresh ratings, posters and trailers this often
 
-// Resolver confidence thresholds
-const SCORE_OK = 0.65;          // ≥ this: confident
-const SCORE_FLOOR = 0.50;       // < this: treat as no-match
-const AMBIGUOUS_GAP = 0.05;     // top two within this: ambiguous
+const SCORE_OK = 0.8;        // at or above: confident match
+const SCORE_FLOOR = 0.65;    // below: better to show no poster than the wrong one
+const AMBIGUOUS_GAP = 0.03;  // top two ranked within this: ask a human
 
-// Per-request deadline. Without an AbortController-backed timeout, Node's
-// fetch() will wait forever on a slow/hung response — and since the
-// scraper runs 7 days in parallel, one stuck upstream stalls every day
-// at once.
+// Node's fetch() otherwise waits forever on a hung server.
 const FETCH_TIMEOUT_MS = 30000;
+// No single cinema may hold up the rest of the day.
+const SCRAPER_TIMEOUT_MS = 120000;
+
+const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 
 const tmdbCache = new Map();
-const tmdbInFlight = new Map();  // canonical-key → in-flight Promise
-const needsReview = []; // populated by fetchTMDB; written at end of main()
+const tmdbInFlight = new Map();  // cache key -> in-flight Promise
+const needsReview = [];          // titles for a human to check
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = FETCH_TIMEOUT_MS) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { ...options, signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
+  return fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
 }
 
-// Load persistent TMDB cache from previous runs
-try {
-  if (fs.existsSync(TMDB_CACHE_PATH)) {
-    const cached = JSON.parse(fs.readFileSync(TMDB_CACHE_PATH, 'utf8'));
-    let skippedNulls = 0;
-    for (const [key, value] of Object.entries(cached)) {
-      // Skip stale null entries — let the new pipeline retry them.
-      // (Successful entries with posters/overview stay cached.)
-      if (value && value.posterPath === null && value.tmdbId === null) {
-        skippedNulls++;
-        continue;
-      }
-      tmdbCache.set(key, value);
+async function fetchWithRetry(url, options = {}, attempts = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      const response = await fetchWithTimeout(url, options);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response;
+    } catch (e) {
+      if (i >= attempts) throw e;
+      await sleep(2000 * i);
     }
-    console.log(
-      `Loaded ${tmdbCache.size} entries from TMDB cache` +
-      (skippedNulls ? ` (skipped ${skippedNulls} stale null entries — will retry)` : '')
-    );
   }
-} catch (e) {
-  console.log('Could not load TMDB cache (will rebuild)');
 }
 
-// Load TMDB overrides for films that get matched incorrectly
-let tmdbOverrides = {};
-try {
-  const overridesPath = path.join(__dirname, '..', 'data', 'tmdb-overrides.json');
-  if (fs.existsSync(overridesPath)) {
-    tmdbOverrides = JSON.parse(fs.readFileSync(overridesPath, 'utf8'));
-    console.log(`Loaded ${Object.keys(tmdbOverrides).length} TMDB overrides`);
-  }
-} catch (e) {
-  console.log('No TMDB overrides file found (this is fine)');
+function readJson(file, fallback) {
+  const full = path.join(DATA_DIR, file);
+  return fs.existsSync(full) ? JSON.parse(fs.readFileSync(full, 'utf8')) : fallback;
 }
 
-// Load title normalization rules (festival prefixes, acronyms, source whitelist)
+function writeJson(file, value) {
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  fs.writeFileSync(path.join(OUTPUT_DIR, file), JSON.stringify(value, null, 2));
+}
+
+// Entries without `fetchedAt` came from the old title matcher, so they are redone.
+for (const [key, value] of Object.entries(readJson('tmdb-cache.json', {}))) {
+  const ageDays = (Date.now() - new Date(value.fetchedAt)) / 86400000;
+  if (value.tmdbId && ageDays < TMDB_CACHE_DAYS) tmdbCache.set(key, value);
+}
+const tmdbOverrides = readJson('tmdb-overrides.json', {});
 const titleRules = loadTitleRules();
-console.log(
-  `Loaded title rules: ${titleRules.festivalPrefixes.length} prefixes, ` +
-  `${titleRules.titleCaseAcronyms.length} acronyms, ` +
-  `${titleRules.titleCaseSourceWhitelist.length} title-case sources`
-);
+console.log(`TMDB cache: ${tmdbCache.size} fresh entries`);
 
 // Standardise time to format "H:MMam" or "H:MMpm" (e.g., "2:30pm", "10:00am")
 function standardiseTime(timeStr) {
@@ -140,221 +132,104 @@ function standardiseTime(timeStr) {
 }
 
 // ----------------------------------------------------------------------------
-// TMDB resolver. Takes a canonical title (already passed through
-// canonicalizeTitle); runs the variant cascade against TMDB; picks the
-// best-scoring candidate; flags low-confidence/ambiguous/no-match cases
-// into the needsReview array for the alerting workflow.
-//
-// `context` provides cinema + raw title + knownYear for alert payloads
-// and year-proximity scoring.
+// TMDB lookup for a clean title. `context` = { cinema, rawTitle, year }.
+// Anything uncertain is added to needsReview.
 // ----------------------------------------------------------------------------
-async function fetchTMDB(canonicalTitle, context = {}) {
-  const cacheKey = canonicalTitle.toLowerCase().trim();
-  if (tmdbCache.has(cacheKey)) {
-    return tmdbCache.get(cacheKey);
-  }
-  // In-flight dedup: 7 parallel day-scrapes share one TMDB resolution
-  // per title instead of each running the full variant cascade.
-  if (tmdbInFlight.has(cacheKey)) {
-    return tmdbInFlight.get(cacheKey);
-  }
+const NO_MATCH = {
+  overview: null, posterPath: null, rating: null,
+  year: null, runtime: null, trailerUrl: null, tmdbId: null
+};
 
-  const promise = doFetchTMDB(canonicalTitle, context).finally(() => {
-    tmdbInFlight.delete(cacheKey);
-  });
-  tmdbInFlight.set(cacheKey, promise);
-  return promise;
+async function fetchTMDB(title, context = {}) {
+  if (!TMDB_API_KEY) return NO_MATCH;
+  const override = findOverride(tmdbOverrides, title, context);
+  if (override === false) return NO_MATCH; // marked "not a film"
+  const overrideId = override && (override.id || override);
+  const key = title.toLowerCase() + (context.year ? ` (${context.year})` : '');
+
+  let result = tmdbCache.get(key);
+  if (!result || (override && result.tmdbId !== overrideId)) {
+    // The days scrape in parallel, so share one lookup per film between them.
+    if (!tmdbInFlight.has(key)) {
+      const lookup = (override ? fetchByOverride(title, override) : searchTMDB(title, context))
+        .catch(e => {
+          console.error(`  TMDB lookup failed for "${title}": ${e.message}`);
+          return NO_MATCH;
+        })
+        .finally(() => tmdbInFlight.delete(key));
+      tmdbInFlight.set(key, lookup);
+    }
+    result = await tmdbInFlight.get(key);
+    if (result.tmdbId) tmdbCache.set(key, result);
+  }
+  if (result.review) pushReview({ ...result.review, cinema: context.cinema, scrapedTitle: context.rawTitle });
+  return result;
 }
 
-async function doFetchTMDB(canonicalTitle, context = {}) {
-  const cacheKey = canonicalTitle.toLowerCase().trim();
-  const fallback = {
-    overview: null, posterPath: null, rating: null,
-    year: null, runtime: null, trailerUrl: null, tmdbId: null
+async function searchTMDB(title, context) {
+  const found = new Map(); // tmdb id -> { candidate, why, score, rank }
+  const variants = generateQueryVariants(title);
+
+  for (const { q, why } of variants) {
+    const response = await fetchWithRetry(
+      `${TMDB_BASE}/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`);
+    const { results = [] } = await response.json();
+    for (const candidate of results.slice(0, 10)) {
+      if (found.has(candidate.id)) continue;
+      found.set(candidate.id, { candidate, why, ...scoreCandidate(candidate, title, context.year) });
+    }
+    if ([...found.values()].some(f => f.score === 1)) break;
+  }
+
+  const ranked = [...found.values()].sort((a, b) => b.rank - a.rank);
+  const [best, second] = ranked;
+
+  let category = null;
+  if (!best) category = 'no-results';
+  else if (best.score < SCORE_FLOOR) category = 'no-match';
+  else if (best.score < SCORE_OK) category = 'low-confidence';
+  else if (second && best.rank - second.rank < AMBIGUOUS_GAP) category = 'ambiguous';
+
+  const review = category && {
+    canonicalTitle: title,
+    category,
+    score: best ? round(best.score) : 0,
+    topCandidates: ranked.slice(0, 3).map(r => ({
+      tmdbId: r.candidate.id,
+      title: r.candidate.title,
+      year: (r.candidate.release_date || '').substring(0, 4) || null,
+      score: round(r.score),
+      viaVariant: r.why,
+      url: `https://www.themoviedb.org/movie/${r.candidate.id}`
+    })),
+    suggestedFix: 'If this is a film, add its TMDB id to data/tmdb-overrides.json.'
   };
 
-  try {
-    // 1. Manual override (highest priority — always wins)
-    const override =
-      tmdbOverrides[canonicalTitle] ||
-      tmdbOverrides[canonicalTitle.toLowerCase()] ||
-      (context.rawTitle ? tmdbOverrides[context.rawTitle] : null);
-    if (override) {
-      const result = await fetchByOverride(canonicalTitle, override);
-      if (result) {
-        tmdbCache.set(cacheKey, result);
-        return result;
-      }
-    }
-
-    // 2. Surface unknown ALL-CAPS prefixes for the alerting flow
-    const unknownPrefix = detectUnknownPrefix(canonicalTitle, titleRules);
-
-    // 3. Generate query variants and score everything we get back
-    const variants = generateQueryVariants(canonicalTitle, titleRules);
-    const allScored = []; // { candidate, variantWhy, scoreInfo }
-
-    for (const variant of variants) {
-      const searchUrl = `${TMDB_BASE}/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(variant.q)}`;
-      try {
-        const response = await fetchWithTimeout(searchUrl);
-        const data = await response.json();
-        const top = (data.results || []).slice(0, 5);
-        for (const cand of top) {
-          const scoreInfo = scoreCandidate(cand, canonicalTitle, context.knownYear);
-          allScored.push({ candidate: cand, variantWhy: variant.why, scoreInfo });
-        }
-        // Early exit: if as-is variant returned a near-perfect match, don't bother with fallbacks
-        if (variant.why === 'as-is' && allScored.some(s => s.scoreInfo.score >= 0.95)) {
-          break;
-        }
-      } catch (e) {
-        console.log(`  TMDB variant query failed ("${variant.q}"): ${e.message}`);
-      }
-    }
-
-    allScored.sort((a, b) => b.scoreInfo.score - a.scoreInfo.score);
-    const best = allScored[0];
-    const second = allScored[1];
-
-    // No candidates at all
-    if (!best) {
-      pushReview({
-        scrapedTitle: context.rawTitle || canonicalTitle,
-        canonicalTitle,
-        cinema: context.cinema,
-        category: 'no-results',
-        score: 0,
-        triedVariants: variants.map(v => v.q),
-        topCandidates: [],
-        suggestedFix: 'Add a manual override in data/tmdb-overrides.json with the right TMDB ID.'
-      });
-      console.log(`  TMDB: No results across all variants for "${canonicalTitle}"`);
-      tmdbCache.set(cacheKey, fallback);
-      return fallback;
-    }
-
-    // Build the alert payload (used for both low-confidence and ambiguous cases)
-    const buildCandidatesPayload = () =>
-      allScored.slice(0, 3).map(s => ({
-        tmdbId: s.candidate.id,
-        title: s.candidate.title || s.candidate.name,
-        year: (s.candidate.release_date || s.candidate.first_air_date || '').substring(0, 4) || null,
-        score: round(s.scoreInfo.score),
-        viaVariant: s.variantWhy,
-        url: `https://www.themoviedb.org/movie/${s.candidate.id}`
-      }));
-
-    if (best.scoreInfo.score < SCORE_FLOOR) {
-      pushReview({
-        scrapedTitle: context.rawTitle || canonicalTitle,
-        canonicalTitle,
-        cinema: context.cinema,
-        category: 'no-match',
-        score: round(best.scoreInfo.score),
-        triedVariants: variants.map(v => v.q),
-        topCandidates: buildCandidatesPayload(),
-        suggestedFix: 'No candidate scored above the floor. Add to data/tmdb-overrides.json or extend data/title-rules.json.'
-      });
-    } else if (best.scoreInfo.score < SCORE_OK) {
-      pushReview({
-        scrapedTitle: context.rawTitle || canonicalTitle,
-        canonicalTitle,
-        cinema: context.cinema,
-        category: 'low-confidence',
-        score: round(best.scoreInfo.score),
-        triedVariants: variants.map(v => v.q),
-        topCandidates: buildCandidatesPayload(),
-        suggestedFix: 'Verify the top candidate is right; if so, add it to data/tmdb-overrides.json to silence this alert.'
-      });
-    } else if (second && (best.scoreInfo.score - second.scoreInfo.score) < AMBIGUOUS_GAP) {
-      pushReview({
-        scrapedTitle: context.rawTitle || canonicalTitle,
-        canonicalTitle,
-        cinema: context.cinema,
-        category: 'ambiguous',
-        score: round(best.scoreInfo.score),
-        triedVariants: variants.map(v => v.q),
-        topCandidates: buildCandidatesPayload(),
-        suggestedFix: 'Two candidates scored within 0.05 of each other. Pick the right one and add it to data/tmdb-overrides.json.'
-      });
-    }
-
-    if (unknownPrefix) {
-      pushReview({
-        scrapedTitle: context.rawTitle || canonicalTitle,
-        canonicalTitle,
-        cinema: context.cinema,
-        category: 'unknown-prefix',
-        prefix: unknownPrefix,
-        score: round(best.scoreInfo.score),
-        suggestedFix: `Looks like a festival prefix. Add "${unknownPrefix.replace(/\d+$/, '')}" to data/title-rules.json → festivalPrefixes.`
-      });
-    }
-
-    // Fetch full details (runtime, trailer) for the winner
-    const result = await enrichWithDetails(best.candidate);
-    console.log(
-      `  TMDB found: "${best.candidate.title || best.candidate.name}" (${result.year}) ` +
-      `score=${round(best.scoreInfo.score)} via=${best.variantWhy}`
-    );
-    tmdbCache.set(cacheKey, result);
-    return result;
-  } catch (error) {
-    console.error(`  TMDB lookup failed for "${canonicalTitle}":`, error.message);
-  }
-
-  tmdbCache.set(cacheKey, fallback);
-  return fallback;
+  if (!best || best.score < SCORE_FLOOR) return { ...NO_MATCH, review };
+  const details = await fetchDetails('movie', best.candidate.id);
+  return { ...details, ...(review && { review }) };
 }
 
-// Helpers for fetchTMDB
+function fetchByOverride(title, override) {
+  console.log(`  TMDB override: "${title}"`);
+  return fetchDetails(override.type === 'tv' ? 'tv' : 'movie', override.id || override);
+}
 
-async function fetchByOverride(canonicalTitle, override) {
-  const overrideId = typeof override === 'number' ? override : override.id;
-  const mediaType = typeof override === 'object' && override.type === 'tv' ? 'tv' : 'movie';
-  console.log(`  TMDB override: "${canonicalTitle}" -> ${mediaType} ID ${overrideId}`);
-
-  const detailsUrl = `${TMDB_BASE}/${mediaType}/${overrideId}?api_key=${TMDB_API_KEY}&append_to_response=videos`;
-  const detailsResponse = await fetchWithTimeout(detailsUrl);
-  const item = await detailsResponse.json();
-  if (!item || !item.id) return null;
-
-  const trailerUrl = findTrailer(item.videos);
-  const releaseDate = item.release_date || item.first_air_date;
-  const runtime = item.runtime || (item.episode_run_time && item.episode_run_time[0]) || null;
+async function fetchDetails(mediaType, id) {
+  const response = await fetchWithRetry(
+    `${TMDB_BASE}/${mediaType}/${id}?api_key=${TMDB_API_KEY}&append_to_response=videos`);
+  const item = await response.json();
+  const released = item.release_date || item.first_air_date;
   return {
+    title: item.title || item.name,
     overview: item.overview || null,
     posterPath: item.poster_path ? `https://image.tmdb.org/t/p/w300${item.poster_path}` : null,
     rating: item.vote_average || null,
-    year: releaseDate ? releaseDate.substring(0, 4) : null,
-    runtime,
-    trailerUrl,
-    tmdbId: item.id
-  };
-}
-
-async function enrichWithDetails(candidate) {
-  let runtime = null;
-  let trailerUrl = null;
-  try {
-    const detailsUrl = `${TMDB_BASE}/movie/${candidate.id}?api_key=${TMDB_API_KEY}&append_to_response=videos`;
-    const detailsResponse = await fetchWithTimeout(detailsUrl);
-    const details = await detailsResponse.json();
-    runtime = details.runtime || null;
-    trailerUrl = findTrailer(details.videos);
-    await new Promise(r => setTimeout(r, 100)); // rate-limit cushion
-  } catch (e) {
-    console.log(`  Could not fetch details for ${candidate.title || candidate.name}`);
-  }
-  return {
-    overview: candidate.overview || null,
-    posterPath: candidate.poster_path ? `https://image.tmdb.org/t/p/w300${candidate.poster_path}` : null,
-    rating: candidate.vote_average || null,
-    year: candidate.release_date ? candidate.release_date.substring(0, 4) : null,
-    runtime,
-    trailerUrl,
-    tmdbId: candidate.id
+    year: released ? released.substring(0, 4) : null,
+    runtime: item.runtime || item.episode_run_time?.[0] || null,
+    trailerUrl: findTrailer(item.videos),
+    tmdbId: item.id,
+    fetchedAt: new Date().toISOString()
   };
 }
 
@@ -367,12 +242,9 @@ function findTrailer(videos) {
 }
 
 function pushReview(entry) {
-  // Dedup by canonicalTitle + cinema + category so a film appearing on
-  // 7 different days only creates one issue entry.
-  const key = `${entry.canonicalTitle}|${entry.cinema}|${entry.category}`;
-  if (!needsReview.some(r => `${r.canonicalTitle}|${r.cinema}|${r.category}` === key)) {
-    needsReview.push(entry);
-  }
+  // One entry per film, not one per cinema per day.
+  const key = e => `${e.canonicalTitle.toLowerCase()}|${e.category}`;
+  if (!needsReview.some(r => key(r) === key(entry))) needsReview.push(entry);
 }
 
 function round(n) {
@@ -414,14 +286,6 @@ function getDisplayDate(dayOffset = 0) {
   });
 }
 
-// Get Melbourne Date object for a given offset
-function getMelbourneDate(dayOffset = 0) {
-  const now = new Date();
-  const melbourneTime = new Date(now.toLocaleString('en-US', { timeZone: 'Australia/Melbourne' }));
-  melbourneTime.setDate(melbourneTime.getDate() + dayOffset);
-  return melbourneTime;
-}
-
 // ============================================================================
 // SCRAPERS - Each accepts a targetDate parameter (YYYY-MM-DD)
 // ============================================================================
@@ -435,224 +299,132 @@ async function scrapeACMI(page, targetDate) {
   
   console.log(`  API URL: ${apiUrl}`);
   
-  try {
-    const response = await fetch(apiUrl, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-      }
-    });
-    
-    if (!response.ok) {
-      throw new Error(`API returned ${response.status}`);
+  const response = await fetchWithRetry(apiUrl, {
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
     }
-    
-    const json = await response.json();
-    
-    // Handle both array and object responses
-    let data = json;
-    if (!Array.isArray(json)) {
-      // Try common wrapper keys
-      data = json.occurrences || json.data || json.results || json.items || json.events || [];
-      console.log(`  Response is object, keys: ${Object.keys(json).join(', ')}`);
-    }
-    
-    if (!Array.isArray(data)) {
-      console.log(`  Could not find array in response`);
-      return { cinema: 'ACMI', url: websiteUrl, sessions };
-    }
-    
-    console.log(`  Found ${data.length} items in API response`);
-    
-    // Debug: show first item structure
-    if (data.length > 0) {
-      const first = data[0];
-      console.log(`  First item keys: ${Object.keys(first).join(', ')}`);
-    }
-    
-    // Flatten nested structure - data may be [{date, occurrences: [...]}]
-    let items = data;
-    if (data.length > 0 && data[0].occurrences && Array.isArray(data[0].occurrences)) {
-      // Only take occurrences from target date
-      const targetData = data.find(d => d.date === targetDate);
-      items = targetData?.occurrences || [];
-      console.log(`  Found ${items.length} occurrences for ${targetDate}`);
-    }
-    
-    // Group sessions by film title
-    const filmMap = new Map();
-    
-    for (const item of items) {
-      // Check for film type in various places
-      const eventType = item.event_type?.name || item.event?.event_type?.name || item.type || '';
-      
-      // Skip non-films (but if type is unknown/empty, include it)
-      if (eventType && eventType !== 'Film') continue;
-      
-      // Double-check the date matches target
-      if (item.start_datetime) {
-        const itemDate = item.start_datetime.split('T')[0];
-        if (itemDate !== targetDate) continue;
-      }
-      
-      const title = item.event?.title || item.title;
-      if (!title) continue;
-      
-      // Extract time from start_datetime (e.g., "2025-12-30T16:00:00+11:00")
-      // Parse directly from the string to avoid timezone conversion
-      let time = 'See website';
-      if (item.start_datetime) {
-        const timeMatch = item.start_datetime.match(/T(\d{2}):(\d{2})/);
-        if (timeMatch) {
-          const hours = parseInt(timeMatch[1], 10);
-          const mins = parseInt(timeMatch[2], 10);
-          const ampm = hours >= 12 ? 'pm' : 'am';
-          const hour12 = hours % 12 || 12;
-          time = mins > 0 ? `${hour12}:${mins.toString().padStart(2, '0')}${ampm}` : `${hour12}${ampm}`;
-        }
-      }
-      
-      // Build URL
-      const filmUrl = item.event?.url 
-        ? `https://www.acmi.net.au${item.event.url}` 
-        : websiteUrl;
-      
-      if (filmMap.has(title)) {
-        filmMap.get(title).times.push(time);
-      } else {
-        filmMap.set(title, {
-          title,
-          times: [time],
-          url: filmUrl
-        });
-      }
-    }
-    
-    filmMap.forEach(film => sessions.push(film));
-    
-    console.log(`  Found ${sessions.length} films`);
-  } catch (error) {
-    console.error('  ACMI scrape error:', error.message);
+  });
+  
+  if (!response.ok) {
+    throw new Error(`API returned ${response.status}`);
   }
+  
+  const json = await response.json();
+  
+  // Handle both array and object responses
+  let data = json;
+  if (!Array.isArray(json)) {
+    // Try common wrapper keys
+    data = json.occurrences || json.data || json.results || json.items || json.events || [];
+    console.log(`  Response is object, keys: ${Object.keys(json).join(', ')}`);
+  }
+  
+  if (!Array.isArray(data)) {
+    console.log(`  Could not find array in response`);
+    return { cinema: 'ACMI', url: websiteUrl, sessions };
+  }
+  
+  console.log(`  Found ${data.length} items in API response`);
+  
+  // Debug: show first item structure
+  if (data.length > 0) {
+    const first = data[0];
+    console.log(`  First item keys: ${Object.keys(first).join(', ')}`);
+  }
+  
+  // Flatten nested structure - data may be [{date, occurrences: [...]}]
+  let items = data;
+  if (data.length > 0 && data[0].occurrences && Array.isArray(data[0].occurrences)) {
+    // Only take occurrences from target date
+    const targetData = data.find(d => d.date === targetDate);
+    items = targetData?.occurrences || [];
+    console.log(`  Found ${items.length} occurrences for ${targetDate}`);
+  }
+  
+  // Group sessions by film title
+  const filmMap = new Map();
+  
+  for (const item of items) {
+    // Check for film type in various places
+    const eventType = item.event_type?.name || item.event?.event_type?.name || item.type || '';
+    
+    // Skip non-films (but if type is unknown/empty, include it)
+    if (eventType && eventType !== 'Film') continue;
+    
+    // Double-check the date matches target
+    if (item.start_datetime) {
+      const itemDate = item.start_datetime.split('T')[0];
+      if (itemDate !== targetDate) continue;
+    }
+    
+    const title = item.event?.title || item.title;
+    if (!title) continue;
+    
+    // Extract time from start_datetime (e.g., "2025-12-30T16:00:00+11:00")
+    // Parse directly from the string to avoid timezone conversion
+    let time = 'See website';
+    if (item.start_datetime) {
+      const timeMatch = item.start_datetime.match(/T(\d{2}):(\d{2})/);
+      if (timeMatch) {
+        const hours = parseInt(timeMatch[1], 10);
+        const mins = parseInt(timeMatch[2], 10);
+        const ampm = hours >= 12 ? 'pm' : 'am';
+        const hour12 = hours % 12 || 12;
+        time = mins > 0 ? `${hour12}:${mins.toString().padStart(2, '0')}${ampm}` : `${hour12}${ampm}`;
+      }
+    }
+    
+    // Build URL
+    const filmUrl = item.event?.url 
+      ? `https://www.acmi.net.au${item.event.url}` 
+      : websiteUrl;
+    
+    if (filmMap.has(title)) {
+      filmMap.get(title).times.push(time);
+    } else {
+      filmMap.set(title, {
+        title,
+        times: [time],
+        url: filmUrl
+      });
+    }
+  }
+  
+  filmMap.forEach(film => sessions.push(film));
+  
+  console.log(`  Found ${sessions.length} films`);
   
   return { cinema: 'ACMI', url: websiteUrl, sessions };
 }
 
-// ============================================================================
-// PLACEHOLDER SCRAPERS - To be migrated one by one
-// ============================================================================
-
 async function scrapeBrunswickPictureHouse(page, targetDate) {
-  console.log(`Scraping Brunswick Picture House for ${targetDate}...`);
-  const sessions = [];
-  const url = 'https://www.brunswickpicturehouse.com.au/now-showing/';
-  
-  try {
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-    // Wait for Vue.js to render the content
-    await page.waitForTimeout(5000);
-    
-    // Wait for movie cards to appear
-    try {
-      await page.waitForSelector('.poster-title, div.poster-title', { timeout: 10000 });
-      console.log('  Movie cards found');
-    } catch (e) {
-      console.log('  Waiting for movie cards timed out, trying anyway...');
-    }
-    
-    // Calculate what day label to look for
-    const [year, month, day] = targetDate.split('-').map(Number);
-    const targetDateObj = new Date(year, month - 1, day);
-    const today = new Date();
-    const melbourneToday = new Date(today.toLocaleString('en-US', { timeZone: 'Australia/Melbourne' }));
-    melbourneToday.setHours(0, 0, 0, 0);
-    
-    const diffDays = Math.round((targetDateObj - melbourneToday) / (1000 * 60 * 60 * 24));
-    
-    // Format the date part: "Wed, Jan 7, 2026"
-    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const dateStr = `${dayNames[targetDateObj.getDay()]}, ${monthNames[month - 1]} ${day}, ${year}`;
-    
-    // For today/tomorrow, the span contains "Today" or "Tomorrow", and the date follows
-    // For other days, we just search for the date string in the header
-    let searchTerm;
-    if (diffDays === 0) {
-      searchTerm = 'today';
-    } else if (diffDays === 1) {
-      searchTerm = 'tomorrow';
-    } else {
-      searchTerm = dateStr.toLowerCase();
-    }
-    
-    console.log(`  Looking for: ${searchTerm}`);
-    
-    const films = await page.evaluate((searchTerm) => {
-      const items = [];
-      const seenTitles = new Set();
-      
-      // Find the day header - it's a div.text-h6 containing our search term
-      const headers = document.querySelectorAll('.text-h6, div.text-h6');
-      let targetContainer = null;
-      
-      for (const header of headers) {
-        const headerText = header.textContent?.toLowerCase() || '';
-        if (headerText.includes(searchTerm)) {
-          // The poster-list is the next sibling
-          const sibling = header.nextElementSibling;
-          if (sibling && sibling.classList.contains('poster-list')) {
-            targetContainer = sibling;
-            break;
-          }
-        }
-      }
-      
-      if (!targetContainer) {
-        return { items, debug: 'No container found for ' + searchTerm };
-      }
-      
-      // Get all movie cards from this container - broaden selector to catch all
-      const movieCards = targetContainer.querySelectorAll('.col-12, [class*="col-12"][class*="col-sm-4"]');
-      
-      movieCards.forEach(card => {
-        const titleEl = card.querySelector('.poster-title');
-        const title = titleEl?.textContent?.trim();
-        
-        if (!title || seenTitles.has(title)) return;
-        
-        const times = [];
-        // Times are in div.text-primary inside button.showing
-        card.querySelectorAll('button.showing div.text-primary').forEach(div => {
-          const timeText = div.textContent?.trim();
-          // Match time format like "1:15 PM" or "8:35 PM"
-          if (timeText && /^\d{1,2}:\d{2}\s*(AM|PM)$/i.test(timeText)) {
-            times.push(timeText);
-          }
-        });
-        
-        if (times.length > 0) {
-          seenTitles.add(title);
-          items.push({
-            title,
-            times,
-            url: 'https://www.brunswickpicturehouse.com.au/now-showing/'
-          });
-        }
-      });
-      
-      return { items, debug: `Found ${movieCards.length} cards` };
-    }, searchTerm);
-    
-    console.log(`  Debug: ${films.debug}`);
-    
-    for (const film of films.items) {
-      sessions.push(film);
-    }
-    
-    console.log(`  Found ${sessions.length} films`);
-  } catch (error) {
-    console.error('  Brunswick Picture House scrape error:', error.message);
-  }
-  
+  const url = 'https://www.brunswickpicturehouse.com.au/full-programme/';
+  // Day headings read "Today Sat, Dec 12, 2026" or "Mon, Dec 14, 2026"
+  const [year, month, day] = targetDate.split('-').map(Number);
+  const heading = new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', {
+    timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
+  });
+
+  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  await page.waitForSelector('.poster-list .poster-title', { timeout: 20000 });
+
+  const sessions = await page.evaluate((heading) => {
+    const header = [...document.querySelectorAll('.text-h6')].find(h =>
+      h.textContent.replace(/\s+/g, ' ').includes(heading) &&
+      h.nextElementSibling?.classList.contains('poster-list'));
+    if (!header) return [];
+    const items = [];
+    header.nextElementSibling.querySelectorAll('.poster-title').forEach(titleEl => {
+      const card = titleEl.closest('[class*="col-12"]');
+      const times = [...(card?.querySelectorAll('button.showing div.text-primary') || [])]
+        .map(el => el.textContent.trim())
+        .filter(t => /^\d{1,2}:\d{2}\s*(AM|PM)$/i.test(t));
+      const link = card?.querySelector('a[href*="/movie/"]');
+      if (times.length) items.push({ title: titleEl.textContent.trim(), times, url: link?.href || location.href });
+    });
+    return items;
+  }, heading);
+
   return { cinema: 'Brunswick Picture House', url, sessions };
 }
 
@@ -670,54 +442,50 @@ async function scrapeEclipse(page, targetDate) {
   const eclipseDateStr = `${dayNames[targetDateObj.getDay()]}-${String(day).padStart(2, '0')}-${monthNames[month - 1]}`;
   console.log(`  Looking for date class: veezi-f-date-${eclipseDateStr}`);
   
-  try {
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 90000 });
-    await page.waitForTimeout(3000);
+  await page.goto(url, { waitUntil: 'networkidle2', timeout: 90000 });
+  await sleep(3000);
+  
+  const films = await page.evaluate((dateStr) => {
+    const items = [];
     
-    const films = await page.evaluate((dateStr) => {
-      const items = [];
+    // Find all film entries that have screenings on the target date
+    const filmEntries = document.querySelectorAll(`.veezi-f-date-${dateStr}`);
+    
+    filmEntries.forEach(entry => {
+      // Get title
+      const titleEl = entry.querySelector('.veezi-filter-film-title');
+      const title = titleEl?.textContent?.trim();
+      if (!title) return;
       
-      // Find all film entries that have screenings on the target date
-      const filmEntries = document.querySelectorAll(`.veezi-f-date-${dateStr}`);
+      // Get times for this specific date
+      const times = [];
+      const timeLinks = entry.querySelectorAll(`a.veezi-time[class*="-${dateStr}"], p.veezi-soldout[class*="-${dateStr}"]`);
       
-      filmEntries.forEach(entry => {
-        // Get title
-        const titleEl = entry.querySelector('.veezi-filter-film-title');
-        const title = titleEl?.textContent?.trim();
-        if (!title) return;
-        
-        // Get times for this specific date
-        const times = [];
-        const timeLinks = entry.querySelectorAll(`a.veezi-time[class*="-${dateStr}"], p.veezi-soldout[class*="-${dateStr}"]`);
-        
-        timeLinks.forEach(link => {
-          const timeEl = link.querySelector('p') || link;
-          const time = timeEl?.textContent?.trim();
-          if (time && /^\d{1,2}:\d{2}$/.test(time)) {
-            times.push(time);
-          }
-        });
-        
-        if (times.length > 0) {
-          items.push({
-            title,
-            times,
-            url: 'https://eclipse-cinema.com.au/session-time/'
-          });
+      timeLinks.forEach(link => {
+        const timeEl = link.querySelector('p') || link;
+        const time = timeEl?.textContent?.trim();
+        if (time && /^\d{1,2}:\d{2}$/.test(time)) {
+          times.push(time);
         }
       });
       
-      return items;
-    }, eclipseDateStr);
+      if (times.length > 0) {
+        items.push({
+          title,
+          times,
+          url: 'https://eclipse-cinema.com.au/session-time/'
+        });
+      }
+    });
     
-    for (const film of films) {
-      sessions.push(film);
-    }
-    
-    console.log(`  Found ${sessions.length} films`);
-  } catch (error) {
-    console.error('  Eclipse Cinema scrape error:', error.message);
+    return items;
+  }, eclipseDateStr);
+  
+  for (const film of films) {
+    sessions.push(film);
   }
+  
+  console.log(`  Found ${sessions.length} films`);
   
   return { cinema: 'Eclipse Cinema', url, sessions };
 }
@@ -746,163 +514,71 @@ async function scrapeCinemaNova(page, targetDate) {
   const url = `https://www.cinemanova.com.au/films-${daySlug}-after-0:00`;
   console.log(`  Using URL: ${url}`);
   
-  try {
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-    await page.waitForTimeout(3000);
+  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  await sleep(3000);
+  
+  // Cinema Nova has a table with time | title format
+  const films = await page.evaluate(() => {
+    const items = [];
+    const filmMap = new Map();
     
-    // Cinema Nova has a table with time | title format
-    const films = await page.evaluate(() => {
-      const items = [];
-      const filmMap = new Map();
-      
-      // Find the session table - it has rows with time and title
-      const rows = document.querySelectorAll('tr, table tr');
-      
-      rows.forEach(row => {
-        const cells = row.querySelectorAll('td');
-        if (cells.length >= 2) {
-          // First cell is time link, second is title
-          const timeCell = cells[0];
-          const titleCell = cells[1];
-          
-          const timeLink = timeCell.querySelector('a');
-          const time = timeLink?.textContent?.trim() || timeCell.textContent?.trim();
-          const title = titleCell.textContent?.trim();
-          
-          // Validate time format
-          if (time && title && /^\d{1,2}:\d{2}$/.test(time)) {
-            if (filmMap.has(title)) {
-              filmMap.get(title).times.push(time);
-            } else {
-              filmMap.set(title, {
-                title,
-                times: [time],
-                url: `https://www.cinemanova.com.au/films/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
-              });
-            }
+    // Find the session table - it has rows with time and title
+    const rows = document.querySelectorAll('tr, table tr');
+    
+    rows.forEach(row => {
+      const cells = row.querySelectorAll('td');
+      if (cells.length >= 2) {
+        // First cell is time link, second is title
+        const timeCell = cells[0];
+        const titleCell = cells[1];
+        
+        const timeLink = timeCell.querySelector('a');
+        const time = timeLink?.textContent?.trim() || timeCell.textContent?.trim();
+        const title = titleCell.textContent?.trim();
+        
+        // Validate time format
+        if (time && title && /^\d{1,2}:\d{2}$/.test(time)) {
+          if (filmMap.has(title)) {
+            filmMap.get(title).times.push(time);
+          } else {
+            filmMap.set(title, {
+              title,
+              times: [time],
+              url: `https://www.cinemanova.com.au/films/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
+            });
           }
         }
-      });
-      
-      // Convert map to array
-      filmMap.forEach(film => items.push(film));
-      return items;
+      }
     });
     
-    for (const film of films) {
-      sessions.push(film);
-    }
-    
-    console.log(`  Found ${sessions.length} films`);
-  } catch (error) {
-    console.error('  Cinema Nova scrape error:', error.message);
+    // Convert map to array
+    filmMap.forEach(film => items.push(film));
+    return items;
+  });
+  
+  for (const film of films) {
+    sessions.push(film);
   }
+  
+  console.log(`  Found ${sessions.length} films`);
   
   return { cinema: 'Cinema Nova', url, sessions };
 }
 
 async function scrapeLido(page, targetDate) {
-  console.log(`Scraping Lido Cinemas for ${targetDate}...`);
-  const sessions = [];
-  
-  // Build URL based on target date
-  const [year, month, day] = targetDate.split('-').map(Number);
-  const targetDateObj = new Date(year, month - 1, day);
-  const today = new Date();
-  const melbourneToday = new Date(today.toLocaleString('en-US', { timeZone: 'Australia/Melbourne' }));
-  melbourneToday.setHours(0, 0, 0, 0);
-  
-  const diffDays = Math.round((targetDateObj - melbourneToday) / (1000 * 60 * 60 * 24));
-  
-  let urlPath;
-  if (diffDays === 0) {
-    urlPath = '/now-showing';
-  } else if (diffDays === 1) {
-    urlPath = '/now-showing/tomorrow';
-  } else {
-    // Use lowercase day name
-    const dayName = targetDateObj.toLocaleDateString('en-AU', { weekday: 'long' }).toLowerCase();
-    urlPath = `/now-showing/${dayName}`;
-  }
-  
-  const url = `https://www.lidocinemas.com.au${urlPath}`;
-  console.log(`  Using URL: ${url}`);
-  
-  try {
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-    await page.waitForTimeout(5000);
-    
-    // Wait for the Sessions elements to appear
-    try {
-      await page.waitForSelector('.Sessions, ul.Sessions, .sessions-link', { timeout: 10000 });
-      console.log('  Session elements found');
-    } catch (e) {
-      console.log('  Waiting for sessions timed out, trying anyway...');
-    }
-    
-    const films = await page.evaluate(() => {
-      const filmMap = new Map();
-      
-      // Target the session links directly - they have data-name attribute with movie title
-      document.querySelectorAll('a.sessions-link, a[class*="sessions-link"]').forEach(link => {
-        const movieName = link.getAttribute('data-name');
-        const timeSpan = link.querySelector('span.Time, .Time');
-        const time = timeSpan?.textContent?.trim();
-        
-        if (movieName && time) {
-          if (filmMap.has(movieName)) {
-            filmMap.get(movieName).times.push(time);
-          } else {
-            filmMap.set(movieName, {
-              title: movieName,
-              times: [time],
-              url: link.href || 'https://www.lidocinemas.com.au/now-showing'
-            });
-          }
-        }
-      });
-      
-      // Also try getting films from the movie cards in case sessions approach fails
-      if (filmMap.size === 0) {
-        document.querySelectorAll('.Markup.Movie, div[class*="Movie"]').forEach(card => {
-          const titleEl = card.querySelector('a[href*="/movies/"]');
-          const title = titleEl?.textContent?.trim() || card.getAttribute('data-name');
-          
-          if (title) {
-            const times = [];
-            card.querySelectorAll('.Time, span[class*="Time"]').forEach(t => {
-              const time = t.textContent?.trim();
-              if (time && /\d{1,2}:\d{2}/.test(time)) {
-                times.push(time);
-              }
-            });
-            
-            if (!filmMap.has(title)) {
-              filmMap.set(title, {
-                title,
-                times: times.length > 0 ? times : ['See website'],
-                url: titleEl?.href || 'https://www.lidocinemas.com.au/now-showing'
-              });
-            }
-          }
-        });
-      }
-      
-      // Convert map to array
-      const result = [];
-      filmMap.forEach(film => result.push(film));
-      return result;
-    });
-    
-    for (const film of films) {
-      sessions.push(film);
-    }
-    
-    console.log(`  Found ${sessions.length} films`);
-  } catch (error) {
-    console.error('  Lido Cinemas scrape error:', error.message);
-  }
-  
+  const base = 'https://www.lidocinemas.com.au/now-showing';
+  const url = targetDate === getMelbourneDateStr(0) ? base : `${base}/${targetDate}`;
+
+  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  await sleep(2000);
+
+  const sessions = await page.evaluate(() =>
+    [...document.querySelectorAll('a.sessions-link[data-name]')].map(link => ({
+      title: link.dataset.name,
+      times: [link.querySelector('.Time')?.textContent.trim()].filter(Boolean),
+      url: link.href
+    })).filter(s => s.times.length));
+
   return { cinema: 'Lido Cinemas', url, sessions };
 }
 
@@ -911,268 +587,162 @@ async function scrapeHoyts(page, targetDate) {
   const sessions = [];
   const url = 'https://www.hoyts.com.au/cinemas/melbourne-central';
   
-  try {
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-    await page.waitForTimeout(5000);
-    
-    // Build the date label to click
-    const [year, month, day] = targetDate.split('-').map(Number);
-    const targetDateObj = new Date(year, month - 1, day);
-    const today = new Date();
-    const melbourneToday = new Date(today.toLocaleString('en-US', { timeZone: 'Australia/Melbourne' }));
-    melbourneToday.setHours(0, 0, 0, 0);
-    
-    const diffDays = Math.round((targetDateObj - melbourneToday) / (1000 * 60 * 60 * 24));
-    
-    let dateLabel;
-    if (diffDays === 0) {
-      dateLabel = 'Today';
-    } else if (diffDays === 1) {
-      dateLabel = 'Tomorrow';
-    } else {
-      // Format: "Wed 7 Jan"
-      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      dateLabel = `${dayNames[targetDateObj.getDay()]} ${day} ${monthNames[month - 1]}`;
-    }
-    
-    console.log(`  Looking for date: ${dateLabel}`);
-    
-    // Click the date in the date picker
-    const dateClicked = await page.evaluate((label) => {
-      const dateLinks = document.querySelectorAll('.date-slide__link');
-      for (const link of dateLinks) {
-        if (link.textContent.trim() === label) {
-          link.click();
-          return true;
-        }
+  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  await sleep(5000);
+  
+  // Build the date label to click
+  const [year, month, day] = targetDate.split('-').map(Number);
+  const targetDateObj = new Date(year, month - 1, day);
+  const today = new Date();
+  const melbourneToday = new Date(today.toLocaleString('en-US', { timeZone: 'Australia/Melbourne' }));
+  melbourneToday.setHours(0, 0, 0, 0);
+  
+  const diffDays = Math.round((targetDateObj - melbourneToday) / (1000 * 60 * 60 * 24));
+  
+  let dateLabel;
+  if (diffDays === 0) {
+    dateLabel = 'Today';
+  } else if (diffDays === 1) {
+    dateLabel = 'Tomorrow';
+  } else {
+    // Format: "Wed 7 Jan"
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    dateLabel = `${dayNames[targetDateObj.getDay()]} ${day} ${monthNames[month - 1]}`;
+  }
+  
+  console.log(`  Looking for date: ${dateLabel}`);
+  
+  // Click the date in the date picker
+  const dateClicked = await page.evaluate((label) => {
+    const dateLinks = document.querySelectorAll('.date-slide__link');
+    for (const link of dateLinks) {
+      if (link.textContent.trim() === label) {
+        link.click();
+        return true;
       }
-      return false;
-    }, dateLabel);
-    
-    if (dateClicked) {
-      console.log(`  Clicked date: ${dateLabel}`);
-      await page.waitForTimeout(2000); // Wait for content to update
-    } else {
-      console.log(`  Could not find date: ${dateLabel}, using default`);
     }
+    return false;
+  }, dateLabel);
+  
+  if (dateClicked) {
+    console.log(`  Clicked date: ${dateLabel}`);
+    await sleep(2000); // Wait for content to update
+  } else {
+    return { cinema: 'Hoyts Melbourne Central', url, sessions };
+  }
+  
+  // Wait for the movies list to appear
+  try {
+    await page.waitForSelector('.movies-list__item, li.movies-list__item', { timeout: 10000 });
+    console.log('  Movies list found');
+  } catch (e) {
+    console.log('  Waiting for movies list timed out, trying anyway...');
+  }
+  
+  const films = await page.evaluate(() => {
+    const items = [];
     
-    // Wait for the movies list to appear
-    try {
-      await page.waitForSelector('.movies-list__item, li.movies-list__item', { timeout: 10000 });
-      console.log('  Movies list found');
-    } catch (e) {
-      console.log('  Waiting for movies list timed out, trying anyway...');
-    }
-    
-    const films = await page.evaluate(() => {
-      const items = [];
+    // Each movie is in li.movies-list__item
+    document.querySelectorAll('li.movies-list__item').forEach(movieItem => {
+      const titleLink = movieItem.querySelector('h2.movies-list__heading a.movies-list__link');
+      const title = titleLink?.textContent?.trim();
+      const movieUrl = titleLink?.href;
       
-      // Each movie is in li.movies-list__item
-      document.querySelectorAll('li.movies-list__item').forEach(movieItem => {
-        const titleLink = movieItem.querySelector('h2.movies-list__heading a.movies-list__link');
-        const title = titleLink?.textContent?.trim();
-        const movieUrl = titleLink?.href;
+      if (!title) return;
+      
+      // Get session times, but skip LUX sessions
+      const times = [];
+      movieItem.querySelectorAll('.sessions__list .sessions__item').forEach(sessionItem => {
+        const luxTag = sessionItem.querySelector('.session__tag--lux');
+        if (luxTag) return; // Skip LUX sessions
         
-        if (!title) return;
-        
-        // Get session times, but skip LUX sessions
-        const times = [];
-        movieItem.querySelectorAll('.sessions__list .sessions__item').forEach(sessionItem => {
-          const luxTag = sessionItem.querySelector('.session__tag--lux');
-          if (luxTag) return; // Skip LUX sessions
-          
-          const timeEl = sessionItem.querySelector('.session__time');
-          const time = timeEl?.textContent?.trim();
-          if (time) {
-            times.push(time);
-          }
-        });
-        
-        if (times.length > 0) {
-          items.push({
-            title,
-            times,
-            url: movieUrl || 'https://www.hoyts.com.au/cinemas/melbourne-central'
-          });
+        const timeEl = sessionItem.querySelector('.session__time');
+        const time = timeEl?.textContent?.trim();
+        if (time) {
+          times.push(time);
         }
       });
       
-      return items;
+      if (times.length > 0) {
+        items.push({
+          title,
+          times,
+          url: movieUrl || 'https://www.hoyts.com.au/cinemas/melbourne-central'
+        });
+      }
     });
     
-    for (const film of films) {
-      sessions.push(film);
-    }
-    
-    console.log(`  Found ${sessions.length} films`);
-  } catch (error) {
-    console.error('  Hoyts scrape error:', error.message);
+    return items;
+  });
+  
+  for (const film of films) {
+    sessions.push(film);
   }
+  
+  console.log(`  Found ${sessions.length} films`);
   
   return { cinema: 'Hoyts Melbourne Central', url, sessions, note: 'Lux sessions not listed' };
 }
 
-async function scrapeAstor(page, targetDate) {
-  console.log(`Scraping Astor Theatre for ${targetDate}...`);
-  const sessions = [];
-  const url = 'https://www.astortheatre.net.au/';
-  
-  try {
-    // Calculate what day label to look for based on targetDate
-    const [year, month, day] = targetDate.split('-').map(Number);
-    const targetDateObj = new Date(year, month - 1, day);
-    const today = new Date();
-    const melbourneToday = new Date(today.toLocaleString('en-US', { timeZone: 'Australia/Melbourne' }));
-    melbourneToday.setHours(0, 0, 0, 0);
-    
-    const diffDays = Math.round((targetDateObj - melbourneToday) / (1000 * 60 * 60 * 24));
-    
-    // Build pattern to match the date format
-    // "today" or "tomorrow" or "Thursday 8th January"
-    let dayPattern;
-    let timeExtractPattern;
-    
-    if (diffDays === 0) {
-      dayPattern = /today/i;
-      timeExtractPattern = /today\s+at\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm))/i;
-    } else if (diffDays === 1) {
-      dayPattern = /tomorrow/i;
-      timeExtractPattern = /tomorrow\s+at\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm))/i;
-    } else {
-      // Format: "Thursday 8th January"
-      const dayName = targetDateObj.toLocaleDateString('en-AU', { weekday: 'long' });
-      const monthName = targetDateObj.toLocaleDateString('en-AU', { month: 'long' });
-      const dayNum = day;
-      const suffix = (dayNum === 1 || dayNum === 21 || dayNum === 31) ? 'st' : 
-                     (dayNum === 2 || dayNum === 22) ? 'nd' : 
-                     (dayNum === 3 || dayNum === 23) ? 'rd' : 'th';
-      
-      // Match "Thursday 8th January" (case insensitive)
-      const dateStr = `${dayName}\\s+${dayNum}${suffix}\\s+${monthName}`;
-      dayPattern = new RegExp(dateStr, 'i');
-      timeExtractPattern = new RegExp(`${dateStr}\\s+at\\s+(\\d{1,2}(?::\\d{2})?\\s*(?:am|pm))`, 'i');
-    }
-    
-    console.log(`  Looking for day pattern: ${dayPattern}`);
-    
-    // First, get the initial page content
-    const response = await fetchWithTimeout(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-      }
+// The Astor loads sessions ten at a time. Fetched once and shared by every day.
+let astorPages = null;
+async function loadAstorPages() {
+  const PAGE_SIZE = 10;
+  let html = '';
+  for (let offset = 0; offset < 60; offset += PAGE_SIZE) {
+    const response = await fetchWithRetry('https://www.astortheatre.net.au/wp-admin/admin-ajax.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': USER_AGENT },
+      body: `action=get_frontpage_sessions&offset=${offset}`
     });
-    const html = await response.text();
-    console.log(`  Homepage HTML length: ${html.length}`);
-    
-    // Also try the AJAX endpoint for more sessions
-    let ajaxHtml = '';
-    try {
-      const ajaxResponse = await fetchWithTimeout('https://www.astortheatre.net.au/wp-admin/admin-ajax.php', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-        },
-        body: 'action=get_frontpage_sessions&offset=0'
-      });
-      ajaxHtml = await ajaxResponse.text();
-      console.log(`  AJAX HTML length: ${ajaxHtml.length}`);
-    } catch (e) {
-      console.log(`  AJAX fetch failed, using homepage only: ${e.message}`);
-    }
-    
-    // Combine both HTML sources
-    const combinedHtml = html + ajaxHtml;
-    
-    // Parse the HTML to extract sessions
-    const blocks = combinedHtml.split(/<div[^>]*class="[^"]*movie_preview[^"]*session/i);
-    console.log(`  Split into ${blocks.length} blocks`);
-    
-    // First pass: extract all films for target day with their times
-    const targetFilms = [];
-    
-    for (let i = 1; i < blocks.length; i++) {
-      const block = blocks[i];
-      
-      // Check if it matches our target day
-      if (!dayPattern.test(block)) continue;
-      
-      // Extract time using the specific pattern for this day type
-      const timeMatch = block.match(timeExtractPattern);
-      const time = timeMatch ? timeMatch[1].toLowerCase().trim() : 'See website';
-      
-      // Check if it's a double feature
-      const isDouble = /double\s*feature/i.test(block);
-      
-      // Extract ALL titles from h2 > a tags
-      const titles = [];
-      const urls = [];
-      const titleRegex = /<a[^>]*href="([^"]*\/films\/[^"]*)"[^>]*>([^<]+)/gi;
-      let match;
-      while ((match = titleRegex.exec(block)) !== null) {
-        let title = match[2].trim();
-        // Remove rating brackets like [PG], [M]
-        title = title.replace(/\s*\[.*?\]\s*$/, '').trim();
-        if (title && !titles.includes(title)) {
-          titles.push(title);
-          urls.push(match[1]);
-        }
-      }
-      
-      if (titles.length === 0) continue;
-      
-      if (isDouble && titles.length >= 2) {
-        targetFilms.push({ 
-          title: titles.join(' + '), 
-          time, 
-          url: urls[0],
-          isDouble: true,
-          film1: titles[0],
-          film2: titles[1]
-        });
-      } else {
-        targetFilms.push({ title: titles[0], time, url: urls[0], isDouble: false });
-      }
-    }
-    
-    console.log(`  Found ${targetFilms.length} films for target day`);
-    
-    // Dedupe by title
-    const seenTitles = new Set();
-    for (const film of targetFilms) {
-      if (seenTitles.has(film.title)) continue;
-      seenTitles.add(film.title);
-      
-      if (film.isDouble) {
-        sessions.push({
-          title: film.title,
-          times: [film.time],
-          url: film.url,
-          isDoubleFeature: true,
-          film1: film.film1,
-          film2: film.film2
-        });
-      } else {
-        sessions.push({
-          title: film.title,
-          times: [film.time],
-          url: film.url,
-          isDoubleFeature: false
-        });
-      }
-    }
-    
-    console.log(`  Found ${sessions.length} films`);
-  } catch (error) {
-    console.error('  Astor Theatre scrape error:', error.message);
+    const chunk = await response.text();
+    if (!/movie_preview/.test(chunk)) break;
+    html += chunk;
   }
-  
-  return { 
-    cinema: 'The Astor Theatre', 
-    url, 
-    sessions
-  };
+  return html;
+}
+
+async function scrapeAstor(page, targetDate) {
+  const url = 'https://www.astortheatre.net.au/';
+  astorPages = astorPages || loadAstorPages().catch(e => { astorPages = null; throw e; });
+  const html = await astorPages;
+
+  // Sessions read "Today at 7pm", "Tomorrow at 2pm" or "Monday 14th December at 7pm"
+  const [year, month, day] = targetDate.split('-').map(Number);
+  const date = new Date(year, month - 1, day);
+  let label;
+  if (targetDate === getMelbourneDateStr(0)) label = 'today';
+  else if (targetDate === getMelbourneDateStr(1)) label = 'tomorrow';
+  else {
+    const weekday = date.toLocaleDateString('en-AU', { weekday: 'long' });
+    const monthName = date.toLocaleDateString('en-AU', { month: 'long' });
+    label = `${weekday}\\s+${day}(?:st|nd|rd|th)\\s+${monthName}`;
+  }
+  const timePattern = new RegExp(`${label}\\s+at\\s+(\\d{1,2}(?::\\d{2})?\\s*(?:am|pm))`, 'i');
+
+  const sessions = [];
+  for (const block of html.split(/<div[^>]*class="[^"]*movie_preview[^"]*session/i).slice(1)) {
+    const time = block.match(timePattern)?.[1].toLowerCase();
+    if (!time) continue;
+
+    const films = new Map(); // title -> url
+    for (const [, href, text] of block.matchAll(/<a[^>]*href="([^"]*\/films\/[^"]*)"[^>]*>([^<]+)/gi)) {
+      const title = text.replace(/\s*\[.*?\]\s*$/, '').trim(); // "[PG]"
+      if (title && !films.has(title)) films.set(title, href);
+    }
+    if (films.size === 0) continue;
+
+    const titles = [...films.keys()];
+    const isDouble = /double\s*feature/i.test(block) && titles.length >= 2;
+    sessions.push({
+      title: isDouble ? titles.join(' + ') : titles[0],
+      times: [time],
+      url: films.get(titles[0]),
+      ...(isDouble && { isDoubleFeature: true, filmTitles: titles })
+    });
+  }
+  return { cinema: 'The Astor Theatre', url, sessions };
 }
 
 async function scrapePalaceComo(page, targetDate) {
@@ -1220,93 +790,89 @@ async function scrapePalaceFromNextData(page, targetDate, cinemaName, url, cinem
   console.log(`Scraping ${cinemaName} for ${targetDate}...`);
   const sessions = [];
   
-  try {
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-    await page.waitForTimeout(3000);
+  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  await sleep(3000);
+  
+  console.log(`  Looking for date: ${targetDate}`);
+  
+  const result = await page.evaluate((targetDateStr, cinemaIdParam) => {
+    const items = [];
+    const debug = { found: false, movieCount: 0, targetSessionCount: 0, cinemaId: null };
     
-    console.log(`  Looking for date: ${targetDate}`);
+    // Find __NEXT_DATA__ script tag
+    const nextDataScript = document.getElementById('__NEXT_DATA__');
+    if (!nextDataScript) {
+      return { items, debug, error: 'No __NEXT_DATA__ found' };
+    }
     
-    const result = await page.evaluate((targetDateStr, cinemaIdParam) => {
-      const items = [];
-      const debug = { found: false, movieCount: 0, targetSessionCount: 0, cinemaId: null };
+    try {
+      const data = JSON.parse(nextDataScript.textContent);
       
-      // Find __NEXT_DATA__ script tag
-      const nextDataScript = document.getElementById('__NEXT_DATA__');
-      if (!nextDataScript) {
-        return { items, debug, error: 'No __NEXT_DATA__ found' };
+      // Auto-detect cinema ID from the page data if not provided
+      const cinemaId = cinemaIdParam || data?.props?.pageProps?.cinema?.cinemaId;
+      debug.cinemaId = cinemaId;
+      
+      if (!cinemaId) {
+        return { items, debug, error: 'Could not determine cinema ID' };
       }
       
-      try {
-        const data = JSON.parse(nextDataScript.textContent);
+      const movies = data?.props?.pageProps?.sessions || [];
+      debug.found = true;
+      debug.movieCount = movies.length;
+      
+      movies.forEach(movie => {
+        const title = movie.title;
+        const slug = movie.slug;
+        if (!title) return;
         
-        // Auto-detect cinema ID from the page data if not provided
-        const cinemaId = cinemaIdParam || data?.props?.pageProps?.cinema?.cinemaId;
-        debug.cinemaId = cinemaId;
+        // Filter sessions for target date and this cinema
+        const targetSessions = (movie.sessions || []).filter(session => {
+          // Date is stored as UTC but represents local time
+          // e.g., "2026-01-01T10:00:00.000Z" means 10:00am Melbourne time
+          const sessionDate = session.date?.substring(0, 10); // Get YYYY-MM-DD
+          const matchesCinema = session.cinemaId === cinemaId;
+          return sessionDate === targetDateStr && matchesCinema;
+        });
         
-        if (!cinemaId) {
-          return { items, debug, error: 'Could not determine cinema ID' };
-        }
-        
-        const movies = data?.props?.pageProps?.sessions || [];
-        debug.found = true;
-        debug.movieCount = movies.length;
-        
-        movies.forEach(movie => {
-          const title = movie.title;
-          const slug = movie.slug;
-          if (!title) return;
+        if (targetSessions.length > 0) {
+          debug.targetSessionCount += targetSessions.length;
           
-          // Filter sessions for target date and this cinema
-          const targetSessions = (movie.sessions || []).filter(session => {
-            // Date is stored as UTC but represents local time
-            // e.g., "2026-01-01T10:00:00.000Z" means 10:00am Melbourne time
-            const sessionDate = session.date?.substring(0, 10); // Get YYYY-MM-DD
-            const matchesCinema = session.cinemaId === cinemaId;
-            return sessionDate === targetDateStr && matchesCinema;
+          // Extract times (the hour:minute from the ISO string)
+          const times = targetSessions.map(session => {
+            // "2026-01-01T10:00:00.000Z" -> "10:00"
+            const timeStr = session.date?.substring(11, 16); // "HH:MM"
+            const [hours, minutes] = timeStr.split(':');
+            const hour = parseInt(hours, 10);
+            const ampm = hour >= 12 ? 'pm' : 'am';
+            const hour12 = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
+            return `${hour12}:${minutes}${ampm}`;
           });
           
-          if (targetSessions.length > 0) {
-            debug.targetSessionCount += targetSessions.length;
-            
-            // Extract times (the hour:minute from the ISO string)
-            const times = targetSessions.map(session => {
-              // "2026-01-01T10:00:00.000Z" -> "10:00"
-              const timeStr = session.date?.substring(11, 16); // "HH:MM"
-              const [hours, minutes] = timeStr.split(':');
-              const hour = parseInt(hours, 10);
-              const ampm = hour >= 12 ? 'pm' : 'am';
-              const hour12 = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
-              return `${hour12}:${minutes}${ampm}`;
-            });
-            
-            items.push({
-              title,
-              times,
-              url: `https://www.palacecinemas.com.au/movies/${slug}`
-            });
-          }
-        });
-      } catch (e) {
-        return { items, debug, error: e.message };
-      }
-      
-      return { items, debug };
-    }, targetDate, cinemaId);
-    
-    if (result.error) {
-      console.log(`  Error: ${result.error}`);
-    } else {
-      console.log(`  Debug - cinemaId: ${result.debug.cinemaId}, movies: ${result.debug.movieCount}, target sessions: ${result.debug.targetSessionCount}`);
+          items.push({
+            title,
+            times,
+            url: `https://www.palacecinemas.com.au/movies/${slug}`
+          });
+        }
+      });
+    } catch (e) {
+      return { items, debug, error: e.message };
     }
     
-    for (const film of result.items) {
-      sessions.push(film);
-    }
-    
-    console.log(`  Found ${sessions.length} films`);
-  } catch (error) {
-    console.error(`  ${cinemaName} scrape error:`, error.message);
+    return { items, debug };
+  }, targetDate, cinemaId);
+  
+  if (result.error) {
+    throw new Error(result.error);
+  } else {
+    console.log(`  Debug - cinemaId: ${result.debug.cinemaId}, movies: ${result.debug.movieCount}, target sessions: ${result.debug.targetSessionCount}`);
   }
+  
+  for (const film of result.items) {
+    sessions.push(film);
+  }
+  
+  console.log(`  Found ${sessions.length} films`);
   
   return { cinema: cinemaName, url, sessions };
 }
@@ -1328,192 +894,131 @@ async function scrapeSunTheatre(page, targetDate) {
   
   console.log(`  Looking for date: ${dateStr}`);
   
-  try {
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-    await page.waitForTimeout(3000);
+  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  await sleep(3000);
+  
+  const result = await page.evaluate((dateStr) => {
+    const items = [];
+    const debug = { moviesFound: 0, dateMatches: 0 };
     
-    const result = await page.evaluate((dateStr) => {
-      const items = [];
-      const debug = { moviesFound: 0, dateMatches: 0 };
+    document.querySelectorAll('.wpcinema_allshowing_movie').forEach(movieDiv => {
+      debug.moviesFound++;
       
-      document.querySelectorAll('.wpcinema_allshowing_movie').forEach(movieDiv => {
-        debug.moviesFound++;
+      // Get title
+      const titleEl = movieDiv.querySelector('.movietitle a');
+      if (!titleEl) return;
+      
+      // Get text content but exclude the rating span
+      let title = '';
+      titleEl.childNodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          title += node.textContent;
+        }
+      });
+      title = title.trim();
+      if (!title) return;
+      
+      // Get movie URL
+      const movieUrl = titleEl.getAttribute('href') || '';
+      
+      // Find target date's session wrap - must be inside .wpc-sessions
+      const sessionsContainer = movieDiv.querySelector('.wpc-sessions');
+      if (!sessionsContainer) return; // Skip items without session times (special events)
+      
+      const sessionWraps = sessionsContainer.querySelectorAll('.wpc-session-wrap');
+      let targetTimes = [];
+      let foundDate = false;
+      
+      sessionWraps.forEach(wrap => {
+        const dateLabel = wrap.querySelector('.wpc-movie-label');
+        if (!dateLabel) return;
         
-        // Get title
-        const titleEl = movieDiv.querySelector('.movietitle a');
-        if (!titleEl) return;
-        
-        // Get text content but exclude the rating span
-        let title = '';
-        titleEl.childNodes.forEach(node => {
-          if (node.nodeType === Node.TEXT_NODE) {
-            title += node.textContent;
+        const dateText = dateLabel.textContent?.trim() || '';
+        // Check if this matches target date (dateText is like "Wed 31st Dec 2025:")
+        if (dateText.startsWith(dateStr)) {
+          foundDate = true;
+          debug.dateMatches++;
+          // Get all times from this wrap ONLY
+          const timesDiv = wrap.querySelector('.wpc-session-times');
+          if (timesDiv) {
+            timesDiv.querySelectorAll('span[class^="wpcinema_session"]').forEach(span => {
+              // Time is either in an <a> or directly in the span (if closed)
+              const link = span.querySelector('a');
+              let timeText = '';
+              if (link) {
+                // Get just the time, not the category icons
+                timeText = link.childNodes[0]?.textContent?.trim() || '';
+              } else {
+                // Session closed - get text from span
+                timeText = span.childNodes[0]?.textContent?.trim() || '';
+              }
+              if (timeText && /^\d{1,2}:\d{2}(am|pm)$/i.test(timeText)) {
+                targetTimes.push(timeText);
+              }
+            });
           }
-        });
-        title = title.trim();
-        if (!title) return;
-        
-        // Get movie URL
-        const movieUrl = titleEl.getAttribute('href') || '';
-        
-        // Find target date's session wrap - must be inside .wpc-sessions
-        const sessionsContainer = movieDiv.querySelector('.wpc-sessions');
-        if (!sessionsContainer) return; // Skip items without session times (special events)
-        
-        const sessionWraps = sessionsContainer.querySelectorAll('.wpc-session-wrap');
-        let targetTimes = [];
-        let foundDate = false;
-        
-        sessionWraps.forEach(wrap => {
-          const dateLabel = wrap.querySelector('.wpc-movie-label');
-          if (!dateLabel) return;
-          
-          const dateText = dateLabel.textContent?.trim() || '';
-          // Check if this matches target date (dateText is like "Wed 31st Dec 2025:")
-          if (dateText.startsWith(dateStr)) {
-            foundDate = true;
-            debug.dateMatches++;
-            // Get all times from this wrap ONLY
-            const timesDiv = wrap.querySelector('.wpc-session-times');
-            if (timesDiv) {
-              timesDiv.querySelectorAll('span[class^="wpcinema_session"]').forEach(span => {
-                // Time is either in an <a> or directly in the span (if closed)
-                const link = span.querySelector('a');
-                let timeText = '';
-                if (link) {
-                  // Get just the time, not the category icons
-                  timeText = link.childNodes[0]?.textContent?.trim() || '';
-                } else {
-                  // Session closed - get text from span
-                  timeText = span.childNodes[0]?.textContent?.trim() || '';
-                }
-                if (timeText && /^\d{1,2}:\d{2}(am|pm)$/i.test(timeText)) {
-                  targetTimes.push(timeText);
-                }
-              });
-            }
-          }
-        });
-        
-        // Only add films that have sessions on target date
-        if (foundDate && targetTimes.length > 0) {
-          items.push({
-            title,
-            times: targetTimes,
-            url: movieUrl
-          });
         }
       });
       
-      return { items, debug };
-    }, dateStr);
+      // Only add films that have sessions on target date
+      if (foundDate && targetTimes.length > 0) {
+        items.push({
+          title,
+          times: targetTimes,
+          url: movieUrl
+        });
+      }
+    });
     
-    console.log(`  Debug: ${result.debug.moviesFound} movies found, ${result.debug.dateMatches} date matches`);
-    
-    for (const film of result.items) {
-      sessions.push(film);
-    }
-    
-    console.log(`  Found ${sessions.length} films`);
-  } catch (error) {
-    console.error('  Sun Theatre scrape error:', error.message);
+    return { items, debug };
+  }, dateStr);
+  
+  console.log(`  Debug: ${result.debug.moviesFound} movies found, ${result.debug.dateMatches} date matches`);
+  
+  for (const film of result.items) {
+    sessions.push(film);
   }
+  
+  console.log(`  Found ${sessions.length} films`);
   
   return { cinema: 'Sun Theatre', url, sessions };
 }
 
+// IMAX's site loads each day's sessions as data when its date tab is clicked.
+// Open the page, click the tab, and read what the page receives.
 async function scrapeImax(page, targetDate) {
-  console.log(`Scraping Imax Melbourne for ${targetDate}...`);
-  const sessions = [];
-  const url = 'https://imaxmelbourne.com.au/session_times_and_tickets';
-  
-  try {
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-    await page.waitForTimeout(3000);
-    
-    // Select the target date from the dropdown
-    // The dropdown values are in YYYY-MM-DD format, which matches our targetDate
-    const dateSelected = await page.evaluate((dateValue) => {
-      const select = document.querySelector('#date_select');
-      if (!select) return false;
-      
-      // Check if the date exists in the options
-      const option = select.querySelector(`option[value="${dateValue}"]`);
-      if (!option) return false;
-      
-      select.value = dateValue;
-      // Trigger change event
-      select.dispatchEvent(new Event('change', { bubbles: true }));
-      return true;
-    }, targetDate);
-    
-    if (dateSelected) {
-      console.log(`  Selected date: ${targetDate}`);
-      await page.waitForTimeout(2000); // Wait for content to update
-    } else {
-      console.log(`  Could not find date: ${targetDate}, using default`);
-    }
-    
-    const films = await page.evaluate(() => {
-      const items = [];
-      const filmMap = new Map();
-      
-      // Find all session list items
-      document.querySelectorAll('li').forEach(li => {
-        const timeEl = li.querySelector('span.time');
-        const movieEl = li.querySelector('a.movie');
-        
-        if (!timeEl || !movieEl) return;
-        
-        const time = timeEl.textContent?.trim();
-        let title = movieEl.textContent?.trim();
-        const movieUrl = movieEl.getAttribute('href');
-        
-        if (!time || !title) return;
-        
-        // Clean up title - remove rating brackets like [M], [PG]
-        title = title.replace(/\s*\[[^\]]*\]\s*$/, '').trim();
-        
-        // Check if premium is available (has a link, not soldout span)
-        const premiumLink = li.querySelector('a.buy-tickets span.label-time');
-        const premiumSoldout = li.querySelector('span.buy-tickets.soldout');
-        
-        let hasPremium = false;
-        if (premiumLink && premiumLink.textContent?.trim() === 'Premium') {
-          hasPremium = true;
-        }
-        
-        // Group by film title
-        if (filmMap.has(title)) {
-          const film = filmMap.get(title);
-          film.times.push(time);
-          film.premiumTimes = film.premiumTimes || [];
-          if (hasPremium) {
-            film.premiumTimes.push(time);
-          }
-        } else {
-          filmMap.set(title, {
-            title,
-            times: [time],
-            premiumTimes: hasPremium ? [time] : [],
-            url: movieUrl ? `https://imaxmelbourne.com.au${movieUrl}` : 'https://imaxmelbourne.com.au/session_times_and_tickets'
-          });
-        }
-      });
-      
-      filmMap.forEach(film => items.push(film));
-      return items;
-    });
-    
-    for (const film of films) {
-      sessions.push(film);
-    }
-    
-    console.log(`  Found ${sessions.length} films`);
-  } catch (error) {
-    console.error('  Imax Melbourne scrape error:', error.message);
+  const url = 'https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX';
+  const isShowtimes = r => r.request().method() === 'GET' && /\/showtimes\/by-business-date\//.test(r.url());
+
+  const firstDay = page.waitForResponse(isShowtimes, { timeout: 45000 });
+  firstDay.catch(() => {}); // if goto fails first, that error is the one to report
+  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  let data = await (await firstDay).json(); // whichever day is next showing
+
+  if (data.businessDate !== targetDate) {
+    const tab = await page.$(`[role="tab"][data-key="${targetDate}"]`);
+    if (!tab) return { cinema: 'Imax Melbourne', url, sessions: [] };
+    const response = page.waitForResponse(r => isShowtimes(r) && r.url().includes(targetDate), { timeout: 20000 });
+    response.catch(() => {});
+    await tab.evaluate(el => el.click());
+    data = await (await response).json();
   }
-  
+
+  const films = new Map(data.relatedData.films.map(f => [f.id, f]));
+  const attributes = new Map(data.relatedData.attributes.map(a => [a.id, a.name.text]));
+  const sessions = data.showtimes.map(show => {
+    const film = films.get(show.filmId);
+    const names = show.attributeIds.map(id => attributes.get(id));
+    const tags = [];
+    if (names.includes('IMAX70MM')) tags.push('IMAX', '70mm');
+    if (names.includes('3D')) tags.push('3D');
+    return {
+      title: film.title.text,
+      tags,
+      times: [show.schedule.startsAt.slice(11, 16)],
+      url: `https://web.imaxmelbourne.com.au/films/${encodeURIComponent(film.title.text.replace(/\W+/g, '-'))}/${film.id}`
+    };
+  });
   return { cinema: 'Imax Melbourne', url, sessions };
 }
 
@@ -1522,294 +1027,269 @@ async function scrapeCoburgDriveIn(page, targetDate) {
   const sessions = [];
   const url = 'https://www.flicks.com.au/cinema/village-cinemas-coburg-drive-in/';
   
-  try {
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-    await page.waitForTimeout(2000);
+  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  await sleep(2000);
+  
+  // Parse target date to find the right tab to click
+  const [year, month, day] = targetDate.split('-').map(Number);
+  
+  // Click on the date tab to load that day's sessions
+  // The tab buttons contain spans with day, date, month
+  const clicked = await page.evaluate((targetDay, targetMonth) => {
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const targetMonthName = monthNames[targetMonth - 1];
     
-    // Parse target date to find the right tab to click
-    const [year, month, day] = targetDate.split('-').map(Number);
-    
-    // Click on the date tab to load that day's sessions
-    // The tab buttons contain spans with day, date, month
-    const clicked = await page.evaluate((targetDay, targetMonth) => {
-      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      const targetMonthName = monthNames[targetMonth - 1];
+    const tabs = document.querySelectorAll('.times-calendar__el');
+    for (const tab of tabs) {
+      const dateEl = tab.querySelector('.times-calendar__el__date');
+      const monthEl = tab.querySelector('.times-calendar__el__month');
       
-      const tabs = document.querySelectorAll('.times-calendar__el');
-      for (const tab of tabs) {
-        const dateEl = tab.querySelector('.times-calendar__el__date');
-        const monthEl = tab.querySelector('.times-calendar__el__month');
-        
-        const tabDate = dateEl?.textContent?.trim();
-        const tabMonth = monthEl?.textContent?.trim();
-        
-        if (tabDate === String(targetDay) && tabMonth === targetMonthName) {
-          const btn = tab.querySelector('button');
-          if (btn) {
-            btn.click();
-            return `Clicked tab for ${tabDate} ${tabMonth}`;
-          }
+      const tabDate = dateEl?.textContent?.trim();
+      const tabMonth = monthEl?.textContent?.trim();
+      
+      if (tabDate === String(targetDay) && tabMonth === targetMonthName) {
+        const btn = tab.querySelector('button');
+        if (btn) {
+          btn.click();
+          return `Clicked tab for ${tabDate} ${tabMonth}`;
         }
       }
-      return 'No matching tab found';
-    }, day, month);
+    }
+    return 'No matching tab found';
+  }, day, month);
+  
+  console.log(`  ${clicked}`);
+  
+  // Wait for content to load after clicking
+  await sleep(2000);
+  
+  // Now extract the films for the target date
+  const films = await page.evaluate((targetDate) => {
+    const items = [];
     
-    console.log(`  ${clicked}`);
-    
-    // Wait for content to load after clicking
-    await page.waitForTimeout(2000);
-    
-    // Now extract the films for the target date
-    const films = await page.evaluate((targetDate) => {
-      const items = [];
-      
-      // Find the timetable__day div with matching data-date
-      const dayDiv = document.querySelector(`.timetable__day[data-date="${targetDate}"]`);
-      if (!dayDiv) {
-        return { items, debug: `No div found for date ${targetDate}` };
-      }
-      
-      // Get all movie articles in this day
-      const articles = dayDiv.querySelectorAll('article.timetable__article');
-      
-      articles.forEach(article => {
-        // Get title from h3.cinema-times__movie-title
-        const titleEl = article.querySelector('h3.cinema-times__movie-title');
-        const title = titleEl?.textContent?.trim();
-        if (!title) return;
-        
-        // Get times from span.times-calendar-times__el__time
-        const times = [];
-        article.querySelectorAll('.times-calendar-times__el__time').forEach(timeEl => {
-          const time = timeEl.textContent?.trim();
-          if (time) times.push(time);
-        });
-        
-        if (times.length > 0) {
-          items.push({
-            title,
-            times,
-            url: 'https://villagecinemas.com.au/cinemas/coburg-drive-in'
-          });
-        }
-      });
-      
-      return { items, debug: `Found ${articles.length} articles` };
-    }, targetDate);
-    
-    console.log(`  ${films.debug}`);
-    
-    for (const film of films.items) {
-      sessions.push(film);
+    // Find the timetable__day div with matching data-date
+    const dayDiv = document.querySelector(`.timetable__day[data-date="${targetDate}"]`);
+    if (!dayDiv) {
+      return { items, debug: `No div found for date ${targetDate}` };
     }
     
-    console.log(`  Found ${sessions.length} films`);
+    // Get all movie articles in this day
+    const articles = dayDiv.querySelectorAll('article.timetable__article');
     
-  } catch (error) {
-    console.error('  Coburg Drive-In scrape error:', error.message);
+    articles.forEach(article => {
+      // Get title from h3.cinema-times__movie-title
+      const titleEl = article.querySelector('h3.cinema-times__movie-title');
+      const title = titleEl?.textContent?.trim();
+      if (!title) return;
+      
+      // Get times from span.times-calendar-times__el__time
+      const times = [];
+      article.querySelectorAll('.times-calendar-times__el__time').forEach(timeEl => {
+        const time = timeEl.textContent?.trim();
+        if (time) times.push(time);
+      });
+      
+      if (times.length > 0) {
+        items.push({
+          title,
+          times,
+          url: 'https://villagecinemas.com.au/cinemas/coburg-drive-in'
+        });
+      }
+    });
+    
+    return { items, debug: `Found ${articles.length} articles` };
+  }, targetDate);
+  
+  console.log(`  ${films.debug}`);
+  
+  for (const film of films.items) {
+    sessions.push(film);
   }
+  
+  console.log(`  Found ${sessions.length} films`);
+  
   
   return { cinema: 'Coburg Drive-In', url: 'https://villagecinemas.com.au/cinemas/coburg-drive-in', sessions };
 }
 
 // ============================================================================
-// TMDB ENRICHMENT
+// ENRICHMENT: clean titles, tags, TMDB details
 // ============================================================================
 
-async function enrichWithTMDB(cinemaData) {
-  console.log(`Enriching ${cinemaData.cinema} with TMDB data...`);
+async function enrichSession(session, cinema) {
+  const times = session.times.map(standardiseTime);
 
-  for (const session of cinemaData.sessions) {
-    // Standardise all time formats to "H:MMam/pm"
-    if (session.times && Array.isArray(session.times)) {
-      session.times = session.times.map(t => standardiseTime(t));
+  // Double feature: look each film up separately
+  if (session.filmTitles) {
+    const films = [];
+    const tags = [];
+    for (const raw of session.filmTitles) {
+      const parsed = parseTitle(raw, titleRules);
+      tags.push(...parsed.tags);
+      const tmdb = await lookup(parsed, raw, cinema);
+      films.push({ ...tmdb, title: displayTitle(parsed.title, tmdb) });
     }
-    if (session.premiumTimes && Array.isArray(session.premiumTimes)) {
-      session.premiumTimes = session.premiumTimes.map(t => standardiseTime(t));
-    }
-
-    // Canonicalize the scraped title once — result becomes display, query
-    // and cache key. Keep the raw form for needs-review payloads.
-    const rawTitle = session.title;
-    session.title = canonicalizeTitle(rawTitle, cinemaData.cinema, titleRules);
-    const context = { cinema: cinemaData.cinema, rawTitle };
-
-    if (session.isDoubleFeature && (session.title.includes(' + ') || session.title.includes(' & '))) {
-      const separator = session.title.includes(' + ') ? ' + ' : ' & ';
-      const titles = session.title.split(separator);
-      session.films = [];
-
-      let totalRuntime = 0;
-      for (const title of titles) {
-        const partTitle = title.trim();
-        const tmdb = await fetchTMDB(partTitle, { ...context, rawTitle: partTitle });
-        session.films.push({ title: partTitle, ...tmdb });
-        if (tmdb.runtime) totalRuntime += tmdb.runtime;
-        await new Promise(r => setTimeout(r, 250));
-      }
-
-      if (session.films[0]?.posterPath) session.posterPath = session.films[0].posterPath;
-      if (session.films[0]?.overview) session.overview = session.films[0].overview;
-      session.runtime = totalRuntime > 0 ? totalRuntime : null;
-      session.year = session.films[0]?.year || null;
-      if (session.films[0]?.rating && session.films[1]?.rating) {
-        session.rating = (session.films[0].rating + session.films[1].rating) / 2;
-      } else {
-        session.rating = session.films[0]?.rating || session.films[1]?.rating || null;
-      }
-      session.trailerUrl = session.films[0]?.trailerUrl || session.films[1]?.trailerUrl || null;
-    } else {
-      const tmdb = await fetchTMDB(session.title, context);
-      session.overview = tmdb.overview;
-      session.posterPath = tmdb.posterPath;
-      session.rating = tmdb.rating;
-      session.year = tmdb.year;
-      session.runtime = tmdb.runtime;
-      session.trailerUrl = tmdb.trailerUrl;
-      await new Promise(r => setTimeout(r, 250));
-    }
+    const ratings = films.map(f => f.rating).filter(Boolean);
+    const runtime = films.reduce((sum, f) => sum + (f.runtime || 0), 0);
+    return {
+      title: films.map(f => f.title).join(' + '),
+      tags: [...new Set(tags)],
+      times,
+      url: session.url,
+      isDoubleFeature: true,
+      films: films.map(({ review, fetchedAt, ...film }) => film),
+      posterPath: films[0].posterPath,
+      overview: films[0].overview,
+      year: films[0].year,
+      runtime: runtime || null,
+      rating: ratings.length ? ratings.reduce((a, b) => a + b) / ratings.length : null,
+      trailerUrl: films.find(f => f.trailerUrl)?.trailerUrl || null
+    };
   }
 
-  return cinemaData;
+  const parsed = parseTitle(session.title, titleRules);
+  const tmdb = await lookup(parsed, session.title, cinema);
+  return {
+    title: displayTitle(parsed.title, tmdb),
+    tags: [...new Set([...parsed.tags, ...(session.tags || [])])],
+    times,
+    url: session.url,
+    overview: tmdb.overview,
+    posterPath: tmdb.posterPath,
+    rating: tmdb.rating,
+    year: tmdb.year || parsed.year,
+    runtime: tmdb.runtime,
+    trailerUrl: tmdb.trailerUrl
+  };
+}
+
+function lookup(parsed, rawTitle, cinema) {
+  if (parsed.unknownPrefix) {
+    pushReview({
+      scrapedTitle: rawTitle,
+      canonicalTitle: parsed.title,
+      cinema,
+      category: 'unknown-prefix',
+      prefix: parsed.unknownPrefix,
+      suggestedFix: `Add "${parsed.unknownPrefix.replace(/\d+$/, '')}" and the festival's name to data/title-rules.json.`
+    });
+  }
+  return fetchTMDB(parsed.title, { cinema, rawTitle, year: parsed.year });
+}
+
+// Use TMDB's spelling so a film reads the same at every cinema, but only when
+// it is plainly the same title. A fuzzy match never renames a listing.
+function displayTitle(title, tmdb) {
+  return tmdb.title && titleAliases(title).some(a => isSameTitle(a, tmdb.title)) ? tmdb.title : title;
 }
 
 // ============================================================================
 // MAIN
 // ============================================================================
 
-async function main() {
-  console.log('='.repeat(60));
-  console.log('Melbourne Cinema Scraper v2 (Multi-day)');
-  console.log('='.repeat(60));
-  console.log('Today:', getDisplayDate(0));
-  console.log('Tomorrow:', getDisplayDate(1));
-  console.log('='.repeat(60));
-  
-  if (!TMDB_API_KEY) {
-    console.error('ERROR: TMDB_API_KEY environment variable not set!');
-    process.exit(1);
+const SCRAPERS = [
+  ['ACMI', scrapeACMI, 'https://www.acmi.net.au/whats-on/'],
+  ['Brunswick Picture House', scrapeBrunswickPictureHouse, 'https://www.brunswickpicturehouse.com.au/'],
+  ['Eclipse Cinema', scrapeEclipse, 'https://eclipse-cinema.com.au/session-time/'],
+  ['Cinema Nova', scrapeCinemaNova, 'https://www.cinemanova.com.au/'],
+  ['Lido Cinemas', scrapeLido, 'https://www.lidocinemas.com.au/now-showing'],
+  ['Hoyts Melbourne Central', scrapeHoyts, 'https://www.hoyts.com.au/cinemas/melbourne-central'],
+  ['The Astor Theatre', scrapeAstor, 'https://www.astortheatre.net.au/'],
+  ['Palace Como', scrapePalaceComo, 'https://www.palacecinemas.com.au/cinemas/palace-cinema-como'],
+  ['Palace Kino', scrapePalaceKino, 'https://www.palacecinemas.com.au/cinemas/the-kino-melbourne'],
+  ['Palace Westgarth', scrapePalaceWestgarth, 'https://www.palacecinemas.com.au/cinemas/palace-westgarth'],
+  ['Pentridge Cinema', scrapePentridge, 'https://www.palacecinemas.com.au/cinemas/pentridge-cinema'],
+  ['Imax Melbourne', scrapeImax, 'https://web.imaxmelbourne.com.au/'],
+  ['Sun Theatre', scrapeSunTheatre, 'https://suntheatre.com.au/now-playing/'],
+  ['Coburg Drive-In', scrapeCoburgDriveIn, 'https://villagecinemas.com.au/cinemas/coburg-drive-in']
+];
+
+// Runs one cinema for one day on its own tab, with one retry.
+async function runScraper(browser, [cinema, scrape, url], targetDate) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const page = await browser.newPage();
+    let timer;
+    try {
+      await page.setUserAgent(USER_AGENT);
+      await page.setViewport({ width: 1920, height: 1080 });
+      const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('timed out')), SCRAPER_TIMEOUT_MS);
+      });
+      const data = await Promise.race([scrape(page, targetDate), timeout]);
+      const sessions = [];
+      for (const session of data.sessions) sessions.push(await enrichSession(session, cinema));
+      return { ...data, cinema, sessions: mergeSessions(sessions) };
+    } catch (e) {
+      console.error(`  ${cinema} ${targetDate}: attempt ${attempt} failed: ${e.message}`);
+    } finally {
+      clearTimeout(timer);
+      await page.close().catch(() => {});
+    }
   }
-  console.log('TMDB API Key: Set ✓\n');
-  
+  return { cinema, url, sessions: [], failed: true };
+}
+
+// Uses an installed browser instead of downloading one. GitHub's machines come
+// with Chrome; that download is what used to hang the daily job.
+function findBrowser() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    '/usr/bin/google-chrome',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'
+  ];
+  const found = candidates.find(c => c && fs.existsSync(c));
+  if (!found) throw new Error('No browser found. Install Chrome or set CHROME_PATH.');
+  return found;
+}
+
+async function main() {
+  if (!TMDB_API_KEY && !TEST_MODE) throw new Error('TMDB_API_KEY is not set');
+  console.log(`Scraping ${DAYS_TO_SCRAPE} day(s) from ${getDisplayDate(0)}${TMDB_API_KEY ? '' : ' (no TMDB key: posters skipped)'}`);
+
   const browser = await puppeteer.launch({
-    headless: 'new',
+    executablePath: findBrowser(),
+    headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
   });
-  
-  const scrapers = [
-    scrapeACMI,
-    scrapeBrunswickPictureHouse,
-    scrapeEclipse,
-    scrapeCinemaNova,
-    scrapeLido,
-    scrapeHoyts,
-    scrapeAstor,
-    scrapePalaceComo,
-    scrapePalaceKino,
-    scrapePalaceWestgarth,
-    scrapePentridge,
-    scrapeImax,
-    scrapeSunTheatre,
-    scrapeCoburgDriveIn
-  ];
-  
-  // Function to scrape all cinemas for a single day
-  async function scrapeDay(dayOffset) {
-    const targetDate = getMelbourneDateStr(dayOffset);
-    const displayDate = getDisplayDate(dayOffset);
-    const dayName = dayOffset === 0 ? 'Today' : dayOffset === 1 ? 'Tomorrow' : displayDate.split(' ')[0];
-    
-    console.log(`[${dayName}] Starting: ${displayDate} (${targetDate})`);
-    
-    // Create a new page for this day
-    const page = await browser.newPage();
-    await page.setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36');
-    await page.setViewport({ width: 1920, height: 1080 });
-    
-    const results = [];
-    for (const scraper of scrapers) {
-      try {
-        const data = await scraper(page, targetDate);
-        const enriched = await enrichWithTMDB(data);
-        results.push(enriched);
-      } catch (error) {
-        console.log(`[${dayName}] Scraper failed: ${error.message}`);
-      }
-    }
-    
-    await page.close();
-    
-    const totalFilms = results.reduce((sum, c) => sum + c.sessions.length, 0);
-    console.log(`[${dayName}] Complete: ${totalFilms} total films from ${results.length} cinemas`);
-    
-    return {
-      date: displayDate,
-      dateKey: targetDate,
-      cinemas: results,
-      dayOffset
-    };
-  }
-  
-  // Scrape all days in parallel
-  console.log(`Starting parallel scrape for ${DAYS_TO_SCRAPE} days...\n`);
-  const dayPromises = [];
-  for (let dayOffset = 0; dayOffset < DAYS_TO_SCRAPE; dayOffset++) {
-    dayPromises.push(scrapeDay(dayOffset));
-  }
-  
-  const dayResults = await Promise.all(dayPromises);
-  
-  // Sort by dayOffset to ensure correct order
-  const days = dayResults
-    .sort((a, b) => a.dayOffset - b.dayOffset)
-    .map(({ date, dateKey, cinemas }) => ({ date, dateKey, cinemas }));
-  
-  await browser.close();
-  
-  const output = {
-    generatedAt: new Date().toISOString(),
-    days: days
-  };
-  
-  const dataDir = path.join(__dirname, '..', 'data');
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true });
-  }
-  
-  fs.writeFileSync(
-    path.join(dataDir, OUTPUT_FILENAME),
-    JSON.stringify(output, null, 2)
-  );
 
-  // Persist TMDB cache for next run
-  const cacheObj = Object.fromEntries(tmdbCache);
-  fs.writeFileSync(TMDB_CACHE_PATH, JSON.stringify(cacheObj, null, 2));
-  console.log(`TMDB cache saved: ${tmdbCache.size} entries`);
-
-  // Write needs-review.json — consumed by the GH Actions workflow to upsert
-  // a pinned issue. Always write, even if empty (so the workflow can close
-  // the issue when there's nothing left to review).
-  const reviewOutput = {
-    generatedAt: new Date().toISOString(),
-    count: needsReview.length,
-    items: needsReview
-  };
-  fs.writeFileSync(NEEDS_REVIEW_PATH, JSON.stringify(reviewOutput, null, 2));
-  console.log(
-    needsReview.length === 0
-      ? 'No titles need review ✓'
-      : `${needsReview.length} title(s) need review — see ${path.relative(process.cwd(), NEEDS_REVIEW_PATH)}`
-  );
-  
-  console.log('\n' + '='.repeat(60));
-  console.log('COMPLETE');
-  console.log('='.repeat(60));
-  for (const day of days) {
-    console.log(`\n${day.date}:`);
-    console.log(`  Total cinemas: ${day.cinemas.length}`);
-    console.log(`  Total films: ${day.cinemas.reduce((sum, c) => sum + c.sessions.length, 0)}`);
-    day.cinemas.forEach(c => console.log(`    ${c.cinema}: ${c.sessions.length} films`));
+  let days;
+  try {
+    days = await Promise.all(Array.from({ length: DAYS_TO_SCRAPE }, async (_, offset) => {
+      const dateKey = getMelbourneDateStr(offset);
+      const cinemas = [];
+      for (const scraper of SCRAPERS) cinemas.push(await runScraper(browser, scraper, dateKey));
+      return { date: getDisplayDate(offset), dateKey, cinemas };
+    }));
+  } finally {
+    await browser.close();
   }
+
+  const generatedAt = new Date().toISOString();
+  const names = SCRAPERS.map(([name]) => name);
+  const broken = applyFallback(days, readJson(OUTPUT_FILENAME, null));
+
+  console.log('\nFilms per day:');
+  for (const name of names) {
+    const counts = days.map(d => d.cinemas.find(c => c.cinema === name).sessions.length);
+    console.log(`  ${name.padEnd(26)}${counts.map(n => String(n).padStart(4)).join('')}${broken.has(name) ? '   <- nothing found' : ''}`);
+  }
+
+  // Most cinemas failing at once means we are broken, not them. Keep the old
+  // files and fail the job so GitHub emails about it.
+  if (broken.size > names.length / 2) {
+    throw new Error(`${broken.size} of ${names.length} cinemas returned nothing; keeping existing data`);
+  }
+
+  writeJson(OUTPUT_FILENAME, { generatedAt, days });
+  writeJson('needs-review.json', { generatedAt, count: needsReview.length, items: needsReview });
+  if (!TEST_MODE) {
+    writeJson('tmdb-cache.json', Object.fromEntries([...tmdbCache].sort(([a], [b]) => a.localeCompare(b))));
+    writeJson('scraper-health.json', updateHealth(readJson('scraper-health.json', null), names, broken, generatedAt));
+  }
+  console.log(`\nSaved to ${path.relative(process.cwd(), OUTPUT_DIR)}/. ${needsReview.length} title(s) need review.`);
 }
 
 main().catch(error => {

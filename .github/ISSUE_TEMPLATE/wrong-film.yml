@@ -1,0 +1,20 @@
+name: Wrong film?
+description: Fix a listing that shows the wrong poster or details
+title: "Wrong film: "
+labels: ["wrong-film"]
+body:
+  - type: input
+    id: listing
+    attributes:
+      label: Listing
+      description: The title exactly as it appears on damovies.cool
+    validations:
+      required: true
+  - type: input
+    id: film
+    attributes:
+      label: Correct film
+      description: "Find it on https://www.themoviedb.org and paste the page's link. If it isn't a film at all (a concert, trivia night), type: Not a film"
+      placeholder: https://www.themoviedb.org/movie/12345
+    validations:
+      required: true

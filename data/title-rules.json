@@ -1,60 +1,32 @@
 {
-  "_comment": "Rules for the scraper's title normalization pipeline. See README. The scraper alerts you (via a pinned GitHub issue) when it sees titles that don't fit these rules, so this file grows over time.",
+  "_comment": "Rules for tidying scraped titles. See README. festivals: code used by cinemas -> label shown on the site. seriesPrefixes: recurring strands that appear as 'Name: Film'. acronyms: words that keep this exact casing when an ALL CAPS title is converted.",
 
-  "festivalPrefixes": [
-    "GER",
-    "MIFF",
-    "JFF",
-    "MQFF",
-    "BIFF",
-    "ACMI",
-    "AIDS",
-    "AWFF",
-    "BUFF",
-    "FFA",
-    "Umbrella Presents:"
+  "festivals": {
+    "GER": "German Film Festival",
+    "SPA": "Spanish Film Festival",
+    "NOR": "Nordic Film Festival",
+    "MIFF": "MIFF",
+    "CHIFF": "CHIFF",
+    "FFFA": "Fantastic Film Festival",
+    "JFF": "Japanese Film Festival",
+    "MQFF": "MQFF",
+    "BIFF": "BIFF",
+    "ACMI": "ACMI",
+    "AIDS": "AIDS",
+    "AWFF": "AWFF",
+    "BUFF": "BUFF",
+    "FFA": "FFA"
+  },
+
+  "seriesPrefixes": [
+    "Cult Classix",
+    "Jodofest",
+    "Monroe 100"
   ],
 
-  "titleCaseAcronyms": [
-    "3D",
-    "4K",
-    "2K",
-    "2D",
-    "IMAX",
-    "HFR",
-    "HDR",
-    "DCP",
-    "70MM",
-    "35MM",
-    "Dolby",
-    "Atmos",
-    "II",
-    "III",
-    "IV",
-    "VI",
-    "VII",
-    "VIII",
-    "IX",
-    "XI",
-    "XII",
-    "XIII",
-    "M3GAN",
-    "WALL-E",
-    "RBG",
-    "JFK",
-    "FAQ",
-    "NT",
-    "UK",
-    "USA",
-    "DC",
-    "MASH",
-    "TRON",
-    "RoboCop",
-    "BlacKkKlansman",
-    "35mm"
-  ],
-
-  "titleCaseSourceWhitelist": [
-    "Sun Theatre"
+  "acronyms": [
+    "IMAX", "HFR", "HDR", "DCP", "3D", "4K", "2K", "2D",
+    "M3GAN", "WALL-E", "RBG", "JFK", "FAQ", "NT", "UK", "USA", "DC",
+    "TRON", "RoboCop", "BlacKkKlansman", "KPop", "A.D.", "UFO", "TV", "DJ", "NYC", "LA"
   ]
 }

@@ -1,207 +1,141 @@
-// Smoke tests for the title pipeline. Pure functions only — no TMDB API
-// calls, no Puppeteer. Run with: npm run test:title-pipeline
-//
-// Exit 0 on success, non-zero on first failure.
+// Tests for title clean-up, using real listings from Melbourne cinemas.
+// Pure functions only: no TMDB, no browser. Run with: npm test
 
-const path = require('path');
+const test = require('node:test');
+const assert = require('node:assert/strict');
 const {
-  canonicalizeTitle,
-  generateQueryVariants,
-  scoreCandidate,
-  detectUnknownPrefix,
-  loadTitleRules
+  loadTitleRules, parseTitle, generateQueryVariants, scoreCandidate, isSameTitle
 } = require('../src/title-pipeline');
 
-const rules = loadTitleRules(path.join(__dirname, '..', 'data', 'title-rules.json'));
+const rules = loadTitleRules();
+const now = new Date('2026-12-12');
 
-let passed = 0;
-let failed = 0;
-const fails = [];
+// [scraped title, clean title, tags, year]
+const CASES = [
+  // Articles go at the front
+  ['Holiday, The', 'The Holiday'],
+  ['Big Heat, the', 'The Big Heat'],
+  ['Better Tomorrow, A', 'A Better Tomorrow'],
+  ['Story, An', 'An Story'],
+  ['DRAMA, THE', 'The Drama'],
+  ['Further Mis-Adventures of Cliff Booth, The', 'The Further Mis-Adventures of Cliff Booth'],
+  ['Holiday, The (2006)', 'The Holiday', [], '2006'],
+  ['Odyssey, The - 70mm', 'The Odyssey', ['70mm']],
+  ["They Shoot Horses, Don't They?", "They Shoot Horses, Don't They?"],
 
-function eq(actual, expected, name) {
-  const a = JSON.stringify(actual);
-  const e = JSON.stringify(expected);
-  if (a === e) {
-    passed++;
-  } else {
-    failed++;
-    fails.push(`  ✗ ${name}\n      expected: ${e}\n      actual:   ${a}`);
-  }
+  // ALL CAPS
+  ['ANATOMY OF A FALL', 'Anatomy of a Fall'],
+  ["DISNEY'S HEXED", "Disney's Hexed"],
+  ['KIRI AND LOU GO RAAA!', 'Kiri and Lou Go Raaa!'],
+  ['TINA ARENA: UNRAVEL ME', 'Tina Arena: Unravel Me'],
+  ['THE HUNGER GAMES: SUNRISE ON THE REAPING', 'The Hunger Games: Sunrise on the Reaping'],
+  ['STOP! THAT! TRAIN!', 'Stop! That! Train!'],
+  ['SPIDER-MAN: BRAND NEW DAY', 'Spider-Man: Brand New Day'],
+  ['ROCKY II', 'Rocky II'],
+  ['M3GAN', 'M3GAN'],
+  ['ZERO A.D.: The Birth of Christ', 'ZERO A.D.: The Birth of Christ'],
+
+  // Formats
+  ['DUNE: PART THREE - IMAX 70MM', 'Dune: Part Three', ['IMAX', '70mm']],
+  ['DUNE: PART THREE - 4K LASER PRESENTATION', 'Dune: Part Three', ['4K Laser']],
+  ['THE ODYSSEY - IMAX 70MM PRESENTATION', 'The Odyssey', ['IMAX', '70mm']],
+  ['THE ODYSSEY IN 70MM', 'The Odyssey', ['70mm']],
+  ['The Odyssey - 70mm Print', 'The Odyssey', ['70mm']],
+  ['ONCE UPON A TIME... IN HOLLYWOOD IN 35MM', 'Once Upon a Time... in Hollywood', ['35mm']],
+  ['Malcolm X -35mm', 'Malcolm X', ['35mm']],
+  ['THE POLAR EXPRESS 3D', 'The Polar Express', ['3D']],
+  ["Singin' in the Rain 4K", "Singin' in the Rain", ['4K']],
+  ['Godzilla - 70th Anniversary 4K Remaster', 'Godzilla', ['4K', '70th Anniversary', 'Restored']],
+
+  // Special screenings
+  ['Dune: Part Two - Re-issue', 'Dune: Part Two', ['Re-release']],
+  ['Disney’s Hexed', "Disney's Hexed"],
+  ['Marie Antoinette (20th Anniversary)', 'Marie Antoinette', ['20th Anniversary']],
+  ['Shrek 25th Anniversary', 'Shrek', ['25th Anniversary']],
+  ['Harry Potter and the Philosopher\'s Stone - 25th Anniversary with bonus footage',
+    "Harry Potter and the Philosopher's Stone", ['25th Anniversary']],
+  ['Top Gun: Maverick (Top Gun Day Re-release)', 'Top Gun: Maverick', ['Re-release']],
+  ['The Fox BUBS', 'The Fox', ['Bubs session']],
+  ['The Christophers – BUBS', 'The Christophers', ['Bubs session']],
+  ['The Invite - Cry Baby', 'The Invite', ['Bubs session']],
+  ['Tastes of Africa + Q&A', 'Tastes of Africa', ['Q&A']],
+  ['Pelverata – Filmmaker Q&A', 'Pelverata', ['Q&A']],
+  ['Moulin Rouge! (Rainbow Popcorn presents)', 'Moulin Rouge!', ['Rainbow Popcorn presents']],
+  ['Apocalypse Now: Final Cut (1979)', 'Apocalypse Now', ['Final Cut'], '1979'],
+  ["Tusk - Director's Cut", 'Tusk', ["Director's Cut"]],
+  ['The Happiest Cell (Vietnamese, Eng Sub)', 'The Happiest Cell', ['Eng subs', 'Vietnamese']],
+  ['Detective Conan: Fallen Angel of the Highway (Subbed)', 'Detective Conan: Fallen Angel of the Highway', ['Subtitled']],
+
+  // Festivals and strands
+  ['GER26 Sound of Falling', 'Sound of Falling', ['German Film Festival']],
+  ['GER26 - Goodbye Berlin', 'Goodbye Berlin', ['German Film Festival']],
+  ['GER26 22 Laps', '22 Laps', ['German Film Festival']],
+  ["GER26 - Das Boot - Director's Cut - 35mm", 'Das Boot', ['German Film Festival', "Director's Cut", '35mm']],
+  ['NOR26 The Love That Remains', 'The Love That Remains', ['Nordic Film Festival']],
+  ['Nordic Film Festival Closing Night: Persona', 'Persona', ['Nordic Film Festival']],
+  ['MIFF 2026: Vertigo - 70mm Print', 'Vertigo', ['MIFF', '70mm']],
+  ['FFFA: Demons', 'Demons', ['Fantastic Film Festival']],
+  ['BUFF - Ishtar (1987)', 'Ishtar', ['BUFF'], '1987'],
+  ['Umbrella Presents: The Love Witch', 'The Love Witch', ['Umbrella presents']],
+  ['ACC Presents… Magellan', 'Magellan', ['ACC presents']],
+  ['Cult Classix: Crash (1996)', 'Crash', ['Cult Classix'], '1996'],
+  ['Cult Classix: The Fall (4K)', 'The Fall', ['Cult Classix', '4K']],
+  ['Jodofest: El Topo', 'El Topo', ['Jodofest']],
+  ['XYZ27 Some Film', 'Some Film', ['XYZ27']],
+
+  // Real titles that must come through untouched
+  ...[
+    'Spider-Man: (Brand New) Brand New Day', 'Paw Patrol - The Dino Movie', '2001: A Space Odyssey',
+    'Calle Málaga (Malaga Street)', 'Final Cut', 'The Final Cut', 'The French Dispatch', 'Speed Racer',
+    'One Sings, the Other Doesn\'t', 'Royal Opera: Carmen', 'Toy Story 5', 'The Anniversary',
+    'AK47 Story', 'The Preview', 'WALL-E'
+  ].map(t => [t, t]),
+
+  // Odds and ends
+  ['Truth or Consequence (Amyl &amp; The Sniffers)', 'Truth or Consequence (Amyl & The Sniffers)'],
+  ['Laputa: Castle in the Sky (1986)', 'Laputa: Castle in the Sky', [], '1986']
+];
+
+for (const [raw, title, tags = [], year = null] of CASES) {
+  test(`parse: ${raw}`, () => {
+    const got = parseTitle(raw, rules, now);
+    assert.deepEqual(
+      { title: got.title, tags: [...got.tags].sort(), year: got.year },
+      { title, tags: [...tags].sort(), year }
+    );
+  });
 }
 
-function approxEq(actual, expected, tolerance, name) {
-  if (Math.abs(actual - expected) <= tolerance) {
-    passed++;
-  } else {
-    failed++;
-    fails.push(`  ✗ ${name}\n      expected: ~${expected} (±${tolerance})\n      actual:   ${actual}`);
-  }
-}
+test('unknown festival codes are flagged, known ones are not', () => {
+  assert.equal(parseTitle('XYZ27 Some Film', rules, now).unknownPrefix, 'XYZ27');
+  assert.equal(parseTitle('GER26 Karla', rules, now).unknownPrefix, null);
+});
 
-function includes(arr, predicate, name) {
-  if (arr.some(predicate)) {
-    passed++;
-  } else {
-    failed++;
-    fails.push(`  ✗ ${name}\n      no element matched the predicate in: ${JSON.stringify(arr)}`);
-  }
-}
+test('searches include translated and unaccented forms', () => {
+  const queries = generateQueryVariants('Calle Málaga (Malaga Street)').map(v => v.q);
+  assert.ok(queries.includes('Calle Málaga'));
+  assert.ok(queries.includes('Calle Malaga'));
+  assert.deepEqual(generateQueryVariants('Spider-Man: Brand New Day').map(v => v.q), ['Spider-Man: Brand New Day']);
+});
 
-// ----------------------------------------------------------------------------
-// canonicalizeTitle
-// ----------------------------------------------------------------------------
+test('isSameTitle ignores case, punctuation and accents only', () => {
+  assert.ok(isSameTitle('Focker In-Law', 'Focker-in-Law'));
+  assert.ok(isSameTitle('Romería', 'ROMERIA'));
+  assert.ok(isSameTitle('Tom & Jerry', 'Tom and Jerry'));
+  assert.ok(!isSameTitle('Toy Story 5', 'Toy Story 4'));
+});
 
-eq(
-  canonicalizeTitle('THE DRAMA', 'Sun Theatre', rules),
-  'The Drama',
-  'Sun Theatre: ALL CAPS → Title Case'
-);
-
-eq(
-  canonicalizeTitle('ANATOMY OF A FALL', 'Sun Theatre', rules),
-  'Anatomy of a Fall',
-  'Sun Theatre: minor words stay lowercase'
-);
-
-eq(
-  canonicalizeTitle('IMAX TENET', 'Sun Theatre', rules),
-  'IMAX Tenet',
-  'Sun Theatre: acronyms preserved'
-);
-
-eq(
-  canonicalizeTitle('THE DRAMA', 'Cinema Nova', rules),
-  'THE DRAMA',
-  'Non-whitelisted cinema: ALL CAPS left alone'
-);
-
-eq(
-  canonicalizeTitle('Anatomy of a Fall', 'Cinema Nova', rules),
-  'Anatomy of a Fall',
-  'Mixed case from other cinemas passes through'
-);
-
-eq(
-  canonicalizeTitle('Drama, The', 'Cinema Nova', rules),
-  'The Drama',
-  'Article move: "Drama, The" → "The Drama"'
-);
-
-eq(
-  canonicalizeTitle('Big Heat, the', 'Cinema Nova', rules),
-  'The Big Heat',
-  'Article move: lowercase the gets capitalized'
-);
-
-eq(
-  canonicalizeTitle('Story, An', 'Cinema Nova', rules),
-  'An Story',
-  'Article move: "An" suffix'
-);
-
-eq(
-  canonicalizeTitle('DRAMA, THE', 'Sun Theatre', rules),
-  'The Drama',
-  'Combined: Sun Theatre case-fix + article move'
-);
-
-// ----------------------------------------------------------------------------
-// generateQueryVariants
-// ----------------------------------------------------------------------------
-
-const v1 = generateQueryVariants('Top Gun: Maverick (Top Gun Day Re-release)', rules);
-includes(v1, x => x.q === 'Top Gun: Maverick' && x.why === 'stripped-trailing-paren',
-  'Variants: strip trailing paren from Top Gun re-release');
-includes(v1, x => x.q === 'Top Gun: Maverick (Top Gun Day Re-release)' && x.why === 'as-is',
-  'Variants: as-is always included');
-
-const v2 = generateQueryVariants('GER26 Berlin Hero', rules);
-includes(v2, x => x.q === 'Berlin Hero' && x.why === 'stripped-festival-prefix',
-  'Variants: strip GER26 prefix');
-
-const v3 = generateQueryVariants('The Devil Wears Prada 2 - Cry Baby', rules);
-includes(v3, x => x.q === 'Cry Baby' && x.why === 'dash-split',
-  'Variants: dash-split right half');
-includes(v3, x => x.q === 'The Devil Wears Prada 2' && x.why === 'dash-split',
-  'Variants: dash-split left half');
-
-const v4 = generateQueryVariants('Calle Málaga (Malaga Street)', rules);
-includes(v4, x => x.q === 'Calle Málaga' && x.why === 'stripped-trailing-paren',
-  'Variants: strip parenthetical translation');
-includes(v4, x => x.q === 'Calle Malaga' && x.why === 'unaccented',
-  'Variants: unaccented form');
-
-const v5 = generateQueryVariants('Spider-Man: Into the Spider-Verse', rules);
-eq(v5.filter(x => x.why === 'dash-split').length, 0,
-  'Variants: plain hyphen (no spaces) does NOT trigger dash-split');
-
-// ----------------------------------------------------------------------------
-// scoreCandidate
-// ----------------------------------------------------------------------------
-
-const perfectMatch = scoreCandidate(
-  { title: 'Top Gun: Maverick', popularity: 50, release_date: '2022-05-24' },
-  'Top Gun: Maverick'
-);
-approxEq(perfectMatch.score, 1.0, 0.1, 'Score: exact title match scores high');
-
-const closeMatch = scoreCandidate(
-  { title: 'Top Gun', popularity: 30, release_date: '1986-05-16' },
-  'Top Gun: Maverick'
-);
-approxEq(closeMatch.score, 0.55, 0.2, 'Score: close but not exact');
-
-const badMatch = scoreCandidate(
-  { title: 'Drive', popularity: 20 },
-  'Top Gun: Maverick'
-);
-if (badMatch.score < 0.5) passed++;
-else { failed++; fails.push(`  ✗ Score: unrelated title should score low (got ${badMatch.score})`); }
-
-const yearMatch = scoreCandidate(
-  { title: 'Heat', popularity: 30, release_date: '1995-12-15' },
-  'Heat',
-  '1995'
-);
-const wrongYear = scoreCandidate(
-  { title: 'Heat', popularity: 30, release_date: '2024-04-04' },
-  'Heat',
-  '1995'
-);
-if (yearMatch.score > wrongYear.score) passed++;
-else { failed++; fails.push(`  ✗ Score: matching year should beat wrong year`); }
-
-// TV show field handling
-const tvMatch = scoreCandidate(
-  { name: 'Twin Peaks', popularity: 40, first_air_date: '1990-04-08' },
-  'Twin Peaks'
-);
-approxEq(tvMatch.score, 1.0, 0.1, 'Score: TV show uses .name and .first_air_date');
-
-// ----------------------------------------------------------------------------
-// detectUnknownPrefix
-// ----------------------------------------------------------------------------
-
-eq(detectUnknownPrefix('BIFF26 A Fading Man', rules), null,
-  'Unknown prefix: known prefix returns null');
-
-eq(detectUnknownPrefix('XYZ24 Some Film', rules), 'XYZ24',
-  'Unknown prefix: unknown ALL-CAPS+digits prefix is detected');
-
-eq(detectUnknownPrefix('TENET', rules), null,
-  'Unknown prefix: single all-caps word (no trailing word) is not flagged');
-
-eq(detectUnknownPrefix('Top Gun: Maverick', rules), null,
-  'Unknown prefix: normal title not flagged');
-
-// ----------------------------------------------------------------------------
-// Report
-// ----------------------------------------------------------------------------
-
-console.log(`\n${passed} passed, ${failed} failed`);
-if (failed > 0) {
-  console.log('\nFailures:');
-  fails.forEach(f => console.log(f));
-  process.exit(1);
-}
-console.log('All title-pipeline tests passed.');
+test('scoring', () => {
+  const s = (c, t, y) => scoreCandidate(c, t, y, now);
+  assert.equal(s({ title: 'Top Gun: Maverick' }, 'Top Gun: Maverick').score, 1);
+  assert.equal(s({ title: 'Hexed' }, "Disney's Hexed").score, 1);
+  assert.equal(s({ name: 'Twin Peaks', first_air_date: '1990-04-08' }, 'Twin Peaks').score, 1);
+  assert.ok(s({ title: 'Drive' }, 'Top Gun: Maverick').score < 0.5);
+  assert.ok(s({ title: 'Toy Story 4' }, 'Toy Story 5').score < 0.65, 'wrong sequel must not be trusted');
+  assert.ok(
+    s({ title: 'Crash', release_date: '1996-07-17' }, 'Crash', '1996').rank >
+    s({ title: 'Crash', release_date: '2005-05-06', popularity: 90 }, 'Crash', '1996').rank, 'year decides');
+  assert.ok(
+    s({ title: 'The Fox', release_date: '2026-11-01' }, 'The Fox').rank >
+    s({ title: 'The Fox', release_date: '1967-12-13', popularity: 5 }, 'The Fox').rank, 'current release wins');
+});
