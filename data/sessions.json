@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T23:25:16.574Z",
+  "generatedAt": "2026-12-13T23:28:39.247Z",
   "days": [
     {
       "date": "Monday 14 December 2026",
@@ -1281,7 +1281,6 @@
               "title": "You Can See Everything",
               "tags": [],
               "times": [
-                "10:10am",
                 "11:50am",
                 "2:20pm",
                 "6:10pm",
@@ -1482,7 +1481,6 @@
               "title": "You Can See Everything",
               "tags": [],
               "times": [
-                "10:10am",
                 "12:15pm",
                 "3:30pm",
                 "6:15pm",
@@ -2067,6 +2065,22 @@
           "cinema": "Imax Melbourne",
           "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
           "sessions": [
+            {
+              "title": "Museum Alive",
+              "tags": [
+                "3D"
+              ],
+              "times": [
+                "10:20am"
+              ],
+              "url": "https://web.imaxmelbourne.com.au/films/Museum-Alive-3D/HO00000013",
+              "overview": null,
+              "posterPath": null,
+              "rating": null,
+              "year": null,
+              "runtime": null,
+              "trailerUrl": null
+            },
             {
               "title": "Australia",
               "tags": [
@@ -8940,12 +8954,12 @@
                 "1:00pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/royal-ballet-the-nutcracker",
-              "overview": "Join Clara at a delightful Christmas Eve party that becomes a magical adventure once everyone else is tucked up in bed. Marvel at the brilliance of Tchaikovsky’s score, as Clara and her enchanted Nutcracker fight the Mouse King and visit the Sugar Plum Fairy in the glittering Kingdom of Sweets. Peter Wright’s much-loved production for The Royal Ballet, with gorgeous period designs by Julia Trevelyan Oman, keeps true to the spirit of this festive ballet classic, combining the thrill of the fairy tale with spectacular dancing.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/5JQKG6tPDGFLY3XBaTcR51RCTee.jpg",
+              "overview": null,
+              "posterPath": null,
               "rating": null,
-              "year": "2024",
-              "runtime": 140,
-              "trailerUrl": "https://www.youtube.com/watch?v=n8-k5XqwvVk"
+              "year": null,
+              "runtime": null,
+              "trailerUrl": null
             }
           ]
         },
@@ -9699,12 +9713,12 @@
                 "1:00pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/royal-ballet-the-nutcracker",
-              "overview": "Join Clara at a delightful Christmas Eve party that becomes a magical adventure once everyone else is tucked up in bed. Marvel at the brilliance of Tchaikovsky’s score, as Clara and her enchanted Nutcracker fight the Mouse King and visit the Sugar Plum Fairy in the glittering Kingdom of Sweets. Peter Wright’s much-loved production for The Royal Ballet, with gorgeous period designs by Julia Trevelyan Oman, keeps true to the spirit of this festive ballet classic, combining the thrill of the fairy tale with spectacular dancing.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/5JQKG6tPDGFLY3XBaTcR51RCTee.jpg",
+              "overview": null,
+              "posterPath": null,
               "rating": null,
-              "year": "2024",
-              "runtime": 140,
-              "trailerUrl": "https://www.youtube.com/watch?v=n8-k5XqwvVk"
+              "year": null,
+              "runtime": null,
+              "trailerUrl": null
             }
           ]
         },

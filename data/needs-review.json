@@ -1,41 +1,7 @@
 {
-  "generatedAt": "2026-12-13T23:25:16.574Z",
-  "count": 8,
+  "generatedAt": "2026-12-13T23:28:39.247Z",
+  "count": 7,
   "items": [
-    {
-      "canonicalTitle": "The Grapes of Wrath",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 596,
-          "title": "The Grapes of Wrath",
-          "year": "1940",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/596"
-        },
-        {
-          "tmdbId": 808339,
-          "title": "The Grapes of Wrath",
-          "year": "1991",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/808339"
-        },
-        {
-          "tmdbId": 1463481,
-          "title": "Batman x The Grapes of Wrath",
-          "year": null,
-          "score": 0.68,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1463481"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "ACMI",
-      "scrapedTitle": "The Grapes of Wrath"
-    },
     {
       "canonicalTitle": "King of Darkness",
       "category": "no-match",
@@ -140,38 +106,30 @@
       "scrapedTitle": "Royal Opera: Carmen"
     },
     {
-      "canonicalTitle": "Royal Ballet: The Nutcracker",
-      "category": "ambiguous",
-      "score": 0.87,
+      "canonicalTitle": "Museum Alive",
+      "category": "no-match",
+      "score": 0.25,
       "topCandidates": [
         {
-          "tmdbId": 1300037,
-          "title": "The Royal Ballet: The Nutcracker",
-          "year": "2024",
-          "score": 0.87,
+          "tmdbId": 246818,
+          "title": "David Attenborough's Natural History Museum Alive",
+          "year": "2014",
+          "score": 0.25,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1300037"
+          "url": "https://www.themoviedb.org/movie/246818"
         },
         {
-          "tmdbId": 1213631,
-          "title": "The Royal Ballet: The Nutcracker",
-          "year": "2021",
-          "score": 0.87,
+          "tmdbId": 1341734,
+          "title": "The Making of David Attenborough's Natural History Museum Alive",
+          "year": "2014",
+          "score": 0.19,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1213631"
-        },
-        {
-          "tmdbId": 1011386,
-          "title": "The Royal Ballet: The Nutcracker",
-          "year": "2022",
-          "score": 0.87,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1011386"
+          "url": "https://www.themoviedb.org/movie/1341734"
         }
       ],
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Palace Como",
-      "scrapedTitle": "Royal Ballet: The Nutcracker"
+      "cinema": "Imax Melbourne",
+      "scrapedTitle": "Museum Alive 3D"
     },
     {
       "canonicalTitle": "Australia",
