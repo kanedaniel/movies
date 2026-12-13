@@ -289,6 +289,17 @@ function getDisplayDate(dayOffset = 0) {
 // SCRAPERS - Each accepts a targetDate parameter (YYYY-MM-DD)
 // ============================================================================
 
+// Opens a page and checks it really loaded. An error page, or one without its
+// listings, must fail (and be retried) rather than pass for a day with no films.
+async function openPage(page, url, { listings, timeout = 60000 } = {}) {
+  const response = await page.goto(url, { waitUntil: 'networkidle2', timeout });
+  await sleep(3000);
+  const status = response?.status();
+  if (status >= 400 || (listings && !await page.$(listings))) {
+    throw new Error(`page didn't load properly (status ${status}, "${await page.title()}")`);
+  }
+}
+
 async function scrapeACMI(page, targetDate) {
   console.log(`Scraping ACMI for ${targetDate}...`);
   const sessions = [];
@@ -454,8 +465,7 @@ async function scrapeEclipse(page, targetDate) {
   const eclipseDateStr = `${dayNames[targetDateObj.getDay()]}-${String(day).padStart(2, '0')}-${monthNames[month - 1]}`;
   console.log(`  Looking for date class: veezi-f-date-${eclipseDateStr}`);
   
-  await page.goto(url, { waitUntil: 'networkidle2', timeout: 90000 });
-  await sleep(3000);
+  await openPage(page, url, { listings: '[class*="veezi-f-date-"]', timeout: 90000 });
   
   const films = await page.evaluate((dateStr) => {
     const items = [];
@@ -526,8 +536,7 @@ async function scrapeCinemaNova(page, targetDate) {
   const url = `https://www.cinemanova.com.au/films-${daySlug}-after-0:00`;
   console.log(`  Using URL: ${url}`);
   
-  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-  await sleep(3000);
+  await openPage(page, url);
   
   // Cinema Nova has a table with time | title format
   const films = await page.evaluate(() => {
@@ -581,8 +590,7 @@ async function scrapeLido(page, targetDate) {
   const base = 'https://www.lidocinemas.com.au/now-showing';
   const url = targetDate === getMelbourneDateStr(0) ? base : `${base}/${targetDate}`;
 
-  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-  await sleep(2000);
+  await openPage(page, url);
 
   const sessions = await page.evaluate(() =>
     [...document.querySelectorAll('a.sessions-link[data-name]')].map(link => ({
@@ -646,12 +654,7 @@ async function scrapeHoyts(page, targetDate) {
   if (await selectDate() !== 'selected') throw new Error(`could not select ${dateLabel}`);
   
   // Wait for the movies list to appear
-  try {
-    await page.waitForSelector('.movies-list__item, li.movies-list__item', { timeout: 10000 });
-    console.log('  Movies list found');
-  } catch (e) {
-    console.log('  Waiting for movies list timed out, trying anyway...');
-  }
+  await page.waitForSelector('li.movies-list__item', { timeout: 20000 });
   
   const films = await page.evaluate(() => {
     const items = [];
@@ -713,6 +716,7 @@ async function loadAstorPages() {
     if (!/movie_preview/.test(chunk)) break;
     html += chunk;
   }
+  if (!html) throw new Error('no sessions returned');
   return html;
 }
 
@@ -803,8 +807,7 @@ async function scrapePalaceFromNextData(page, targetDate, cinemaName, url, cinem
   console.log(`Scraping ${cinemaName} for ${targetDate}...`);
   const sessions = [];
   
-  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-  await sleep(3000);
+  await openPage(page, url);
   
   console.log(`  Looking for date: ${targetDate}`);
   
@@ -875,6 +878,7 @@ async function scrapePalaceFromNextData(page, targetDate, cinemaName, url, cinem
     return { items, debug };
   }, targetDate, cinemaId);
   
+  if (!result.error && !result.debug.movieCount) result.error = 'no films on the page for any day';
   if (result.error) {
     throw new Error(result.error);
   } else {
@@ -907,8 +911,7 @@ async function scrapeSunTheatre(page, targetDate) {
   
   console.log(`  Looking for date: ${dateStr}`);
   
-  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-  await sleep(3000);
+  await openPage(page, url, { listings: '.wpcinema_allshowing_movie' });
   
   const result = await page.evaluate((dateStr) => {
     const items = [];
@@ -1040,9 +1043,8 @@ async function scrapeCoburgDriveIn(page, targetDate) {
   const sessions = [];
   const url = 'https://www.flicks.com.au/cinema/village-cinemas-coburg-drive-in/';
   
-  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-  await sleep(2000);
-  
+  await openPage(page, url, { listings: '.times-calendar__el' });
+
   // Parse target date to find the right tab to click
   const [year, month, day] = targetDate.split('-').map(Number);
   
@@ -1219,6 +1221,9 @@ async function runScraper(browser, [cinema, scrape, url], targetDate) {
     let timer;
     try {
       await page.setUserAgent(USER_AGENT);
+      // GitHub's machines run on UTC, still yesterday until mid-morning here. On
+      // that clock a cinema's "Tomorrow" button is our today.
+      await page.emulateTimezone('Australia/Melbourne');
       await page.setViewport({ width: 1920, height: 1080 });
       const timeout = new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error('timed out')), SCRAPER_TIMEOUT_MS);
@@ -1229,6 +1234,7 @@ async function runScraper(browser, [cinema, scrape, url], targetDate) {
       return { ...data, cinema, sessions: mergeSessions(sessions) };
     } catch (e) {
       console.error(`  ${cinema} ${targetDate}: attempt ${attempt} failed: ${e.message}`);
+      if (attempt === 1) await sleep(10000); // let a busy site recover
     } finally {
       clearTimeout(timer);
       await page.close().catch(() => {});
