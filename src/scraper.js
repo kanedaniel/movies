@@ -161,7 +161,7 @@ async function fetchTMDB(title, context = {}) {
     result = await tmdbInFlight.get(key);
     if (result.tmdbId) tmdbCache.set(key, result);
   }
-  if (result.review && !override) pushReview({ ...result.review, cinema: context.cinema, scrapedTitle: context.rawTitle });
+  if (result.review && !override) pushReview({ ...result.review, cinema: context.cinema, scrapedTitle: context.rawTitle, listingUrl: context.listingUrl });
   return result;
 }
 
@@ -579,7 +579,7 @@ async function scrapeCinemaNova(page, targetDate) {
             filmMap.set(title, {
               title,
               times: [time],
-              url: `https://www.cinemanova.com.au/films/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
+              url: `https://www.cinemanova.com.au/films/${title.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
             });
           }
         }
@@ -610,7 +610,8 @@ async function scrapeLido(page, targetDate) {
     [...document.querySelectorAll('a.sessions-link[data-name]')].map(link => ({
       title: link.dataset.name,
       times: [link.querySelector('.Time')?.textContent.trim()].filter(Boolean),
-      url: link.href
+      url: link.href, // tickets
+      filmPage: link.closest('.Stack')?.querySelector('a[href^="/movies/"]')?.href
     })).filter(s => s.times.length));
 
   return { cinema: 'Lido Cinemas', url, sessions };
@@ -1156,7 +1157,7 @@ async function enrichSession(session, cinema) {
     for (const raw of session.filmTitles) {
       const parsed = parseTitle(raw, titleRules);
       tags.push(...parsed.tags);
-      const tmdb = await lookup(parsed, raw, cinema);
+      const tmdb = await lookup(parsed, raw, cinema, session);
       films.push({ ...tmdb, title: displayTitle(parsed.title, tmdb.title) });
     }
     const ratings = films.map(f => f.rating).filter(Boolean);
@@ -1178,7 +1179,7 @@ async function enrichSession(session, cinema) {
   }
 
   const parsed = parseTitle(session.title, titleRules);
-  const tmdb = await lookup(parsed, session.title, cinema);
+  const tmdb = await lookup(parsed, session.title, cinema, session);
   return {
     title: displayTitle(parsed.title, tmdb.title),
     tags: [...new Set([...parsed.tags, ...(session.tags || [])])],
@@ -1193,18 +1194,20 @@ async function enrichSession(session, cinema) {
   };
 }
 
-function lookup(parsed, rawTitle, cinema) {
+function lookup(parsed, rawTitle, cinema, session) {
+  const listingUrl = session.filmPage || session.url; // the cinema's own page, for the "Films to check" list
   if (parsed.unknownPrefix) {
     pushReview({
       scrapedTitle: rawTitle,
       canonicalTitle: parsed.title,
       cinema,
+      listingUrl,
       category: 'unknown-prefix',
       prefix: parsed.unknownPrefix,
       suggestedFix: `Add "${parsed.unknownPrefix.replace(/\d+$/, '')}" and the festival's name to data/title-rules.json.`
     });
   }
-  return fetchTMDB(parsed.title, { cinema, rawTitle, year: parsed.year });
+  return fetchTMDB(parsed.title, { cinema, rawTitle, listingUrl, year: parsed.year });
 }
 
 // ============================================================================

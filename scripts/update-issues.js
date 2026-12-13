@@ -22,6 +22,12 @@ function fixLink(listing, film = '') {
   return `https://github.com/${process.env.GITHUB_REPOSITORY}/issues/new?${params}`;
 }
 
+// The cinema's own page for a listing, when there is one
+function listingLink(url) {
+  if (!/^https?:\/\/\S+$/.test(url || '')) return '';
+  return ` · [See the listing](${url.replace(/\(/g, '%28').replace(/\)/g, '%29')})`;
+}
+
 function reviewBody({ items }) {
   if (!items.length) return null;
   const lines = [
@@ -32,7 +38,7 @@ function reviewBody({ items }) {
   ];
   for (const item of items.slice(0, 40)) {
     const title = item.canonicalTitle;
-    lines.push(`- **${escapeMd(title)}** (${escapeMd(item.cinema)}${item.scrapedTitle !== title ? `, listed as "${escapeMd(item.scrapedTitle)}"` : ''})`);
+    lines.push(`- **${escapeMd(title)}** (${escapeMd(item.cinema)}${item.scrapedTitle !== title ? `, listed as "${escapeMd(item.scrapedTitle)}"` : ''})${listingLink(item.listingUrl)}`);
     if (item.category === 'unknown-prefix') {
       lines.push(`  - New festival code: ${escapeMd(item.prefix)}. ${escapeMd(item.suggestedFix)}`);
       continue;
