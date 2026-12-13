@@ -1224,6 +1224,9 @@ async function runScraper(browser, [cinema, scrape, url], targetDate) {
     let timer;
     try {
       await page.setUserAgent(USER_AGENT);
+      // GitHub's machines run on UTC, still yesterday until mid-morning here. On
+      // that clock a cinema's "Tomorrow" button is our today.
+      await page.emulateTimezone('Australia/Melbourne');
       await page.setViewport({ width: 1920, height: 1080 });
       const timeout = new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error('timed out')), SCRAPER_TIMEOUT_MS);
