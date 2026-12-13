@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T07:00:30.826Z",
+  "generatedAt": "2026-12-13T07:03:13.636Z",
   "days": [
     {
       "date": "Sunday 13 December 2026",
@@ -1305,20 +1305,6 @@
           "url": "https://www.palacecinemas.com.au/cinemas/palace-westgarth",
           "sessions": [
             {
-              "title": "Look Back",
-              "tags": [],
-              "times": [
-                "5:45pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/look-back",
-              "overview": "Popular, outgoing Fujino is celebrated by her classmates for her funny comics in the class newspaper. One day, her teacher asks her to share the space with Kyomoto, a truant recluse whose beautiful artwork sparks a competitive fervor in Fujino. What starts as jealousy transforms when Fujino realizes their shared passion for drawing.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/sxiJhMNTBRvQgMnB9H4VIVdQfW9.jpg",
-              "rating": 8.381,
-              "year": "2026",
-              "runtime": 100,
-              "trailerUrl": "https://www.youtube.com/watch?v=DeIUm7m_4q4"
-            },
-            {
               "title": "Behemoth!",
               "tags": [],
               "times": [
@@ -1574,7 +1560,6 @@
               "title": "Primetime",
               "tags": [],
               "times": [
-                "5:45pm",
                 "8:50pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/primetime",
@@ -3040,20 +3025,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=lft4KUoTz7E"
             },
             {
-              "title": "Wildwood",
-              "tags": [],
-              "times": [
-                "12:50pm"
-              ],
-              "url": "https://www.hoyts.com.au/movies/wildwood",
-              "overview": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
-              "rating": 8.3,
-              "year": "2026",
-              "runtime": 132,
-              "trailerUrl": "https://www.youtube.com/watch?v=WUt70UreN0o"
-            },
-            {
               "title": "Ebenezer",
               "tags": [],
               "times": [
@@ -3066,6 +3037,20 @@
               "year": "2026",
               "runtime": 115,
               "trailerUrl": "https://www.youtube.com/watch?v=5Sl2dj2apn8"
+            },
+            {
+              "title": "Wildwood",
+              "tags": [],
+              "times": [
+                "12:50pm"
+              ],
+              "url": "https://www.hoyts.com.au/movies/wildwood",
+              "overview": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
+              "rating": 8.3,
+              "year": "2026",
+              "runtime": 132,
+              "trailerUrl": "https://www.youtube.com/watch?v=WUt70UreN0o"
             },
             {
               "title": "The Fox",
@@ -5242,20 +5227,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=lft4KUoTz7E"
             },
             {
-              "title": "Wildwood",
-              "tags": [],
-              "times": [
-                "12:40pm"
-              ],
-              "url": "https://www.hoyts.com.au/movies/wildwood",
-              "overview": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
-              "rating": 8.3,
-              "year": "2026",
-              "runtime": 132,
-              "trailerUrl": "https://www.youtube.com/watch?v=WUt70UreN0o"
-            },
-            {
               "title": "Ebenezer",
               "tags": [],
               "times": [
@@ -5268,6 +5239,20 @@
               "year": "2026",
               "runtime": 115,
               "trailerUrl": "https://www.youtube.com/watch?v=5Sl2dj2apn8"
+            },
+            {
+              "title": "Wildwood",
+              "tags": [],
+              "times": [
+                "12:40pm"
+              ],
+              "url": "https://www.hoyts.com.au/movies/wildwood",
+              "overview": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
+              "rating": 8.3,
+              "year": "2026",
+              "runtime": 132,
+              "trailerUrl": "https://www.youtube.com/watch?v=WUt70UreN0o"
             },
             {
               "title": "The Fox",

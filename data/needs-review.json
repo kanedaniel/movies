@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T07:00:30.826Z",
+  "generatedAt": "2026-12-13T07:03:13.636Z",
   "count": 13,
   "items": [
     {
@@ -158,40 +158,6 @@
       "scrapedTitle": "The Fence"
     },
     {
-      "canonicalTitle": "Royal Ballet: The Nutcracker",
-      "category": "ambiguous",
-      "score": 0.87,
-      "topCandidates": [
-        {
-          "tmdbId": 1300037,
-          "title": "The Royal Ballet: The Nutcracker",
-          "year": "2024",
-          "score": 0.87,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1300037"
-        },
-        {
-          "tmdbId": 1213631,
-          "title": "The Royal Ballet: The Nutcracker",
-          "year": "2021",
-          "score": 0.87,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1213631"
-        },
-        {
-          "tmdbId": 1011386,
-          "title": "The Royal Ballet: The Nutcracker",
-          "year": "2022",
-          "score": 0.87,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1011386"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Palace Como",
-      "scrapedTitle": "Royal Ballet: The Nutcracker"
-    },
-    {
       "canonicalTitle": "Royal Opera: Carmen",
       "category": "low-confidence",
       "score": 0.75,
@@ -226,6 +192,40 @@
       "scrapedTitle": "Royal Opera: Carmen"
     },
     {
+      "canonicalTitle": "Royal Ballet: The Nutcracker",
+      "category": "ambiguous",
+      "score": 0.87,
+      "topCandidates": [
+        {
+          "tmdbId": 1300037,
+          "title": "The Royal Ballet: The Nutcracker",
+          "year": "2024",
+          "score": 0.87,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1300037"
+        },
+        {
+          "tmdbId": 1213631,
+          "title": "The Royal Ballet: The Nutcracker",
+          "year": "2021",
+          "score": 0.87,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1213631"
+        },
+        {
+          "tmdbId": 1011386,
+          "title": "The Royal Ballet: The Nutcracker",
+          "year": "2022",
+          "score": 0.87,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1011386"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Palace Como",
+      "scrapedTitle": "Royal Ballet: The Nutcracker"
+    },
+    {
       "canonicalTitle": "Black Christmas",
       "category": "ambiguous",
       "score": 1,
@@ -258,15 +258,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Palace Westgarth",
       "scrapedTitle": "Black Christmas"
-    },
-    {
-      "canonicalTitle": "Dune: Part One & Two",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
     },
     {
       "canonicalTitle": "Museum Alive",
@@ -327,6 +318,15 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Imax Melbourne",
       "scrapedTitle": "Australia 3D"
+    },
+    {
+      "canonicalTitle": "Dune: Part One & Two",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Imax Melbourne",
+      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
     }
   ]
 }
