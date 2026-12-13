@@ -86,6 +86,17 @@
     "tmdbId": 149,
     "fetchedAt": "2026-12-12T07:33:23.625Z"
   },
+  "alphabet lane": {
+    "title": "Alphabet Lane",
+    "overview": "An isolated couple lose control of a joke about imaginary friends.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/1HZUVrAnVx0m9Etv3hI8Jy9MoQI.jpg",
+    "rating": 8.7,
+    "year": "2026",
+    "runtime": 80,
+    "trailerUrl": "https://www.youtube.com/watch?v=qVnIri2xkIk",
+    "tmdbId": 1511400,
+    "fetchedAt": "2026-12-13T06:58:46.890Z"
+  },
   "angel's egg": {
     "title": "Angel's Egg",
     "overview": "In the ruins of a strange city, a young girl takes care of a large egg she holds carefully in her arms. She bonds with a boy who is searching for a bird he saw in a dream.",
@@ -434,6 +445,17 @@
     "tmdbId": 562,
     "fetchedAt": "2026-12-12T07:33:44.588Z"
   },
+  "die hard (1988)": {
+    "title": "Die Hard",
+    "overview": "High above the city of L.A. a team of terrorists has seized a building, taken hostages, and declared war. One man has manages to escape... An off-duty cop hiding somewhere inside. He's alone, tired... and the only chance anyone has got.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/7Bjd8kfmDSOzpmhySpEhkUyK2oH.jpg",
+    "rating": 7.8,
+    "year": "1988",
+    "runtime": 132,
+    "trailerUrl": "https://www.youtube.com/watch?v=TotSHi0ViUc",
+    "tmdbId": 562,
+    "fetchedAt": "2026-12-13T06:58:37.828Z"
+  },
   "digger": {
     "title": "Digger",
     "overview": "The most powerful man in the world embarks on a frantic mission to prove he is humanity's savior before the disaster he's unleashed destroys everything.",
@@ -739,6 +761,17 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json."
     }
   },
+  "giant – the play": {
+    "title": "Giant - The Play",
+    "overview": "Set in the summer of 1983, just before the release of The Witches, Giant imagines a tense meeting between Roald Dahl and his American and British publishers as they scramble to contain the fallout from his public denunciation of Israel and defence of the Palestinians in a review of a book on the 1982 Lebanon war. Filmed live onstage at the Harold Pinter Theatre in London's West End in 2025.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/mI3F2JdhxQuXiCoWKAtAZssQVkj.jpg",
+    "rating": 8,
+    "year": "2026",
+    "runtime": 136,
+    "trailerUrl": "https://www.youtube.com/watch?v=BvmeEjQC_fo",
+    "tmdbId": 1694097,
+    "fetchedAt": "2026-12-13T06:58:55.635Z"
+  },
   "godzilla minus zero": {
     "title": "Godzilla Minus Zero",
     "overview": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",
@@ -771,6 +804,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=Qg7kfV_vD3Q",
     "tmdbId": 927,
     "fetchedAt": "2026-12-12T07:33:05.724Z"
+  },
+  "gremlins (1984)": {
+    "title": "Gremlins",
+    "overview": "After receiving an exotic small animal as a Christmas gift, a young man inadvertently breaks three important rules concerning his new pet, which unleashes a horde of malevolently mischievous creatures on a small town.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg",
+    "rating": 7.149,
+    "year": "1984",
+    "runtime": 106,
+    "trailerUrl": "https://www.youtube.com/watch?v=Qg7kfV_vD3Q",
+    "tmdbId": 927,
+    "fetchedAt": "2026-12-13T06:58:37.916Z"
   },
   "grey gardens": {
     "title": "Grey Gardens",
@@ -893,6 +937,17 @@
     "tmdbId": 1286656,
     "fetchedAt": "2026-12-12T07:33:23.568Z"
   },
+  "ink": {
+    "title": "INK",
+    "overview": "After buying a struggling British tabloid in 1969, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
+    "rating": 6.889,
+    "year": "2026",
+    "runtime": 116,
+    "trailerUrl": "https://www.youtube.com/watch?v=-IK_cCkRqfU",
+    "tmdbId": 1532610,
+    "fetchedAt": "2026-12-13T06:58:55.748Z"
+  },
   "it's a wonderful life": {
     "title": "It's a Wonderful Life",
     "overview": "George Bailey has spent his entire life giving to the people of Bedford Falls.  All that prevents rich skinflint Mr. Potter from taking over the entire town is George's modest building and loan company.  But on Christmas Eve the business's $8,000 is lost and George's troubles begin.",
@@ -903,6 +958,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=qmhslgPd2L8",
     "tmdbId": 1585,
     "fetchedAt": "2026-12-12T07:33:21.839Z"
+  },
+  "it's a wonderful life (1946)": {
+    "title": "It's a Wonderful Life",
+    "overview": "George Bailey has spent his entire life giving to the people of Bedford Falls.  All that prevents rich skinflint Mr. Potter from taking over the entire town is George's modest building and loan company.  But on Christmas Eve the business's $8,000 is lost and George's troubles begin.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
+    "rating": 8.3,
+    "year": "1946",
+    "runtime": 131,
+    "trailerUrl": "https://www.youtube.com/watch?v=qmhslgPd2L8",
+    "tmdbId": 1585,
+    "fetchedAt": "2026-12-13T06:59:01.981Z"
   },
   "jingle all the way": {
     "title": "Jingle All the Way",
@@ -1177,6 +1243,49 @@
     "tmdbId": 804,
     "fetchedAt": "2026-12-12T07:33:32.052Z"
   },
+  "royal ballet: the nutcracker": {
+    "title": "The Royal Ballet: The Nutcracker",
+    "overview": "Join Clara at a delightful Christmas Eve party that becomes a magical adventure once everyone else is tucked up in bed. Marvel at the brilliance of Tchaikovsky’s score, as Clara and her enchanted Nutcracker fight the Mouse King and visit the Sugar Plum Fairy in the glittering Kingdom of Sweets. Peter Wright’s much-loved production for The Royal Ballet, with gorgeous period designs by Julia Trevelyan Oman, keeps true to the spirit of this festive ballet classic, combining the thrill of the fairy tale with spectacular dancing.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/5JQKG6tPDGFLY3XBaTcR51RCTee.jpg",
+    "rating": null,
+    "year": "2024",
+    "runtime": 140,
+    "trailerUrl": "https://www.youtube.com/watch?v=n8-k5XqwvVk",
+    "tmdbId": 1300037,
+    "fetchedAt": "2026-12-13T06:59:32.542Z",
+    "review": {
+      "canonicalTitle": "Royal Ballet: The Nutcracker",
+      "category": "ambiguous",
+      "score": 0.87,
+      "topCandidates": [
+        {
+          "tmdbId": 1300037,
+          "title": "The Royal Ballet: The Nutcracker",
+          "year": "2024",
+          "score": 0.87,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1300037"
+        },
+        {
+          "tmdbId": 1213631,
+          "title": "The Royal Ballet: The Nutcracker",
+          "year": "2021",
+          "score": 0.87,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1213631"
+        },
+        {
+          "tmdbId": 1011386,
+          "title": "The Royal Ballet: The Nutcracker",
+          "year": "2022",
+          "score": 0.87,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1011386"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json."
+    }
+  },
   "royal opera: carmen": {
     "title": "Royal Opera House: Carmen",
     "overview": "Carmen declares that any man she loves should beware. However, even she is unprepared for what will happen when she decides to seduce Don José, an army corporal who initially appears uninterested in her charms. Don José soon abandons his sweetheart Micaëla and his army job for Carmen, and joins her and her smuggler friends in the mountains. But Carmen quickly wearies of Don José's possessiveness. When she turns her attentions to the dashing toreador Escamillo, Don José's jealousy erupts into violence.",
@@ -1290,6 +1399,28 @@
       ],
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json."
     }
+  },
+  "star trek: generations": {
+    "title": "Star Trek: Generations",
+    "overview": "Captain Jean-Luc Picard and the crew of the Enterprise-D find themselves at odds with the renegade scientist Soran who is destroying entire star systems. Only one man can help Picard stop Soran's scheme...and he's been dead for seventy-eight years.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/wqU1XiJgvgJVrFCWjZEqat3icMT.jpg",
+    "rating": 6.524,
+    "year": "1994",
+    "runtime": 118,
+    "trailerUrl": "https://www.youtube.com/watch?v=IcSgqjqOOIM",
+    "tmdbId": 193,
+    "fetchedAt": "2026-12-13T06:59:19.367Z"
+  },
+  "star trek: the motion picture": {
+    "title": "Star Trek: The Motion Picture",
+    "overview": "When an unidentified alien destroys three powerful Klingon cruisers, Captain James T. Kirk returns to the newly transformed U.S.S. Enterprise to take command.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/wfiAfNwH6CMKxz4vRaW8CPTabtk.jpg",
+    "rating": 6.485,
+    "year": "1979",
+    "runtime": 132,
+    "trailerUrl": "https://www.youtube.com/watch?v=MYCihSfXE_E",
+    "tmdbId": 152,
+    "fetchedAt": "2026-12-13T06:59:19.268Z"
   },
   "suddenly in the dark": {
     "title": "Suddenly in the Dark",
@@ -1618,6 +1749,17 @@
     "tmdbId": 35165,
     "fetchedAt": "2026-12-12T07:33:44.606Z"
   },
+  "the santa clause (1994)": {
+    "title": "The Santa Clause",
+    "overview": "On Christmas Eve, divorced dad Scott Calvin and his son discover Santa Claus has fallen off their roof. When Scott takes the reins of the magical sleigh, he finds he is now the new Santa, and must convince a world of disbelievers, including himself.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/hvV2rI60qOYELT7tHHLpxtafnBZ.jpg",
+    "rating": 6.541,
+    "year": "1994",
+    "runtime": 97,
+    "trailerUrl": "https://www.youtube.com/watch?v=aCc7bTJ8FCM",
+    "tmdbId": 11395,
+    "fetchedAt": "2026-12-13T06:59:02.105Z"
+  },
   "the uprising": {
     "title": "The Uprising",
     "overview": "As war and plague devastate 14th-century England, a humble peasant ignites a rebellion, uniting an army of commoners to defy the King’s might in a desperate fight for justice and survival.",
@@ -1628,6 +1770,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=Tmf3wFh6Bgc",
     "tmdbId": 977942,
     "fetchedAt": "2026-12-12T07:33:31.901Z"
+  },
+  "the virgin suicides": {
+    "title": "The Virgin Suicides",
+    "overview": "A group of male friends become obsessed with five mysterious sisters who are sheltered by their strict, religious parents.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/1NCQtXPQnaHRjOZVmktA9BSM35F.jpg",
+    "rating": 7.139,
+    "year": "2000",
+    "runtime": 97,
+    "trailerUrl": "https://www.youtube.com/watch?v=8kDcCGlaBwY",
+    "tmdbId": 1443,
+    "fetchedAt": "2026-12-13T06:58:46.983Z"
   },
   "the witches": {
     "title": "The Witches",

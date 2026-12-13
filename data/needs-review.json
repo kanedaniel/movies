@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T08:10:09.159Z",
-  "count": 12,
+  "generatedAt": "2026-12-13T07:00:30.826Z",
+  "count": 13,
   "items": [
     {
       "canonicalTitle": "The Grapes of Wrath",
@@ -97,6 +97,15 @@
       "scrapedTitle": "King of Darkness – Filmmaker Q&A"
     },
     {
+      "canonicalTitle": "Golden Boy: NT Live",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Golden Boy: NT Live"
+    },
+    {
       "canonicalTitle": "Home Alone and Home Alone 2: Lost in New York",
       "category": "no-results",
       "score": 0,
@@ -104,6 +113,15 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Cinema Nova",
       "scrapedTitle": "Home Alone and Home Alone 2: Lost in New York"
+    },
+    {
+      "canonicalTitle": "A Very Jazzy Christmas with Jennifer Salisbury",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Lido Cinemas",
+      "scrapedTitle": "A Very Jazzy Christmas with Jennifer Salisbury"
     },
     {
       "canonicalTitle": "The Fence",
@@ -140,13 +158,38 @@
       "scrapedTitle": "The Fence"
     },
     {
-      "canonicalTitle": "Jan Tankard's Bête Noire",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
+      "canonicalTitle": "Royal Ballet: The Nutcracker",
+      "category": "ambiguous",
+      "score": 0.87,
+      "topCandidates": [
+        {
+          "tmdbId": 1300037,
+          "title": "The Royal Ballet: The Nutcracker",
+          "year": "2024",
+          "score": 0.87,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1300037"
+        },
+        {
+          "tmdbId": 1213631,
+          "title": "The Royal Ballet: The Nutcracker",
+          "year": "2021",
+          "score": 0.87,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1213631"
+        },
+        {
+          "tmdbId": 1011386,
+          "title": "The Royal Ballet: The Nutcracker",
+          "year": "2022",
+          "score": 0.87,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1011386"
+        }
+      ],
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Lido Cinemas",
-      "scrapedTitle": "Jan Tankard’s Bête Noire"
+      "cinema": "Palace Como",
+      "scrapedTitle": "Royal Ballet: The Nutcracker"
     },
     {
       "canonicalTitle": "Royal Opera: Carmen",
@@ -217,38 +260,13 @@
       "scrapedTitle": "Black Christmas"
     },
     {
-      "canonicalTitle": "Wild Asia",
-      "category": "no-match",
-      "score": 0.43,
-      "topCandidates": [
-        {
-          "tmdbId": 1033952,
-          "title": "Wild Edens: South Asia",
-          "year": "2019",
-          "score": 0.43,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1033952"
-        },
-        {
-          "tmdbId": 1633329,
-          "title": "Wild Asia: Life at Extremes",
-          "year": "2026",
-          "score": 0.35,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1633329"
-        },
-        {
-          "tmdbId": 790294,
-          "title": "Wild Asia Creatures of The Thaw",
-          "year": "2009",
-          "score": 0.29,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/790294"
-        }
-      ],
+      "canonicalTitle": "Dune: Part One & Two",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Imax Melbourne",
-      "scrapedTitle": "Wild Asia 3D"
+      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
     },
     {
       "canonicalTitle": "Museum Alive",
@@ -309,15 +327,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Imax Melbourne",
       "scrapedTitle": "Australia 3D"
-    },
-    {
-      "canonicalTitle": "Dune: Part One & Two",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
     }
   ]
 }
