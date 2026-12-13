@@ -1038,94 +1038,38 @@ async function scrapeImax(page, targetDate) {
   return { cinema: 'Imax Melbourne', url, sessions };
 }
 
-async function scrapeCoburgDriveIn(page, targetDate) {
-  console.log(`Scraping Coburg Drive-In for ${targetDate}...`);
-  const sessions = [];
-  const url = 'https://www.flicks.com.au/cinema/village-cinemas-coburg-drive-in/';
-  
-  await openPage(page, url, { listings: '.times-calendar__el' });
-
-  // Parse target date to find the right tab to click
-  const [year, month, day] = targetDate.split('-').map(Number);
-  
-  // Click on the date tab to load that day's sessions
-  // The tab buttons contain spans with day, date, month
-  const clicked = await page.evaluate((targetDay, targetMonth) => {
-    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const targetMonthName = monthNames[targetMonth - 1];
-    
-    const tabs = document.querySelectorAll('.times-calendar__el');
-    for (const tab of tabs) {
-      const dateEl = tab.querySelector('.times-calendar__el__date');
-      const monthEl = tab.querySelector('.times-calendar__el__month');
-      
-      const tabDate = dateEl?.textContent?.trim();
-      const tabMonth = monthEl?.textContent?.trim();
-      
-      if (tabDate === String(targetDay) && tabMonth === targetMonthName) {
-        const btn = tab.querySelector('button');
-        if (btn) {
-          btn.click();
-          return `Clicked tab for ${tabDate} ${tabMonth}`;
-        }
-      }
-    }
-    return 'No matching tab found';
-  }, day, month);
-  
-  if (clicked === 'No matching tab found') return { cinema: 'Coburg Drive-In', url, sessions };
-
-  // The films appear before their times do, so wait for the times themselves
-  await page.waitForFunction(date =>
-    document.querySelector(`.timetable__day[data-date="${date}"] .times-calendar-times__el__time`),
-  { timeout: 20000, polling: 500 }, targetDate);
-  await sleep(1000);
-
-  // Now extract the films for the target date
-  const films = await page.evaluate((targetDate) => {
-    const items = [];
-    
-    // Find the timetable__day div with matching data-date
-    const dayDiv = document.querySelector(`.timetable__day[data-date="${targetDate}"]`);
-
-    // Get all movie articles in this day
-    const articles = dayDiv.querySelectorAll('article.timetable__article');
-    
-    articles.forEach(article => {
-      // Get title from h3.cinema-times__movie-title
-      const titleEl = article.querySelector('h3.cinema-times__movie-title');
-      const title = titleEl?.textContent?.trim();
-      if (!title) return;
-      
-      // Get times from span.times-calendar-times__el__time
-      const times = [];
-      article.querySelectorAll('.times-calendar-times__el__time').forEach(timeEl => {
-        const time = timeEl.textContent?.trim();
-        if (time) times.push(time);
-      });
-      
-      if (times.length > 0) {
-        items.push({
-          title,
-          times,
-          url: 'https://villagecinemas.com.au/cinemas/coburg-drive-in'
-        });
-      }
-    });
-    
-    return { items, debug: `Found ${articles.length} articles` };
-  }, targetDate);
-  
-
-  
-  for (const film of films.items) {
-    sessions.push(film);
+// Village's page gets its sessions as plain data. This is the request behind its
+// "All dates" button, so it's fetched once and shared by every day. It's asked for
+// openly, without the browser's disguises: if Village ever refuses, let it fail.
+let coburgProgramme = null;
+async function loadCoburgProgramme() {
+  const api = 'https://villagecinemas.com.au/api';
+  const { hits, nbHits } = await (await fetchWithRetry(`${api}/algolia/sessions/hits?f.c=004`)).json();
+  if (!hits?.length || hits.length !== nbHits) {
+    throw new Error(`sessions didn't load properly (${hits?.length} of ${nbHits})`);
   }
-  
-  console.log(`  Found ${sessions.length} films`);
-  
-  
-  return { cinema: 'Coburg Drive-In', url: 'https://villagecinemas.com.au/cinemas/coburg-drive-in', sessions };
+  // Times must be Melbourne clock times: "2026-12-14T21:20:00.000000+11:00"
+  const odd = hits.find(h => h.cinema.cinemaId !== '004' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:.*\+1[01]:00$/.test(h.showtime));
+  if (odd) throw new Error(`unexpected session: cinema ${odd.cinema.cinemaId}, ${odd.showtime}`);
+
+  // Only needed for links to each film's page, so carry on without it
+  const movies = await fetchWithRetry(`${api}/movies/active`).then(r => r.json()).catch(() => []);
+  const slugs = new Map(movies.map(m => [m.movie.movieHoCode, m.slug]));
+  return hits.map(({ movie, showtime }) => ({ movie, showtime, slug: slugs.get(movie.movieHoCode) }));
+}
+
+async function scrapeCoburgDriveIn(page, targetDate) {
+  const url = 'https://villagecinemas.com.au/cinemas/coburg-drive-in';
+  coburgProgramme = coburgProgramme || loadCoburgProgramme().catch(e => { coburgProgramme = null; throw e; });
+  const programme = await coburgProgramme;
+
+  // A session after midnight belongs to the new day, as on Village's own page
+  const sessions = programme.filter(s => s.showtime.startsWith(targetDate)).map(({ movie, showtime, slug }) => ({
+    title: movie.titleOverride || movie.title,
+    times: [showtime.slice(11, 16)],
+    url: slug ? `https://villagecinemas.com.au/movies/${slug}` : url
+  }));
+  return { cinema: 'Coburg Drive-In', url, sessions };
 }
 
 // ============================================================================
