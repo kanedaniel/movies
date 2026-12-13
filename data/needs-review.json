@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T23:37:50.226Z",
-  "count": 6,
+  "generatedAt": "2026-12-13T23:42:22.959Z",
+  "count": 5,
   "items": [
     {
       "canonicalTitle": "King of Darkness",
@@ -38,41 +38,6 @@
       "cinema": "Cinema Nova",
       "scrapedTitle": "Home Alone and Home Alone 2: Lost in New York",
       "listingUrl": "https://www.cinemanova.com.au/films/home-alone-and-home-alone-2-lost-in-new-york"
-    },
-    {
-      "canonicalTitle": "The Fence",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 1254800,
-          "title": "The Fence",
-          "year": "2026",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1254800"
-        },
-        {
-          "tmdbId": 1517994,
-          "title": "The Fence",
-          "year": "2026",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1517994"
-        },
-        {
-          "tmdbId": 1013126,
-          "title": "The Fence",
-          "year": "2022",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1013126"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Lido Cinemas",
-      "scrapedTitle": "The Fence",
-      "listingUrl": "https://www.lidocinemas.com.au/movies/the-fence"
     },
     {
       "canonicalTitle": "Royal Opera: Carmen",

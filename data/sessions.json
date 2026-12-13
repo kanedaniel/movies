@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T23:37:50.226Z",
+  "generatedAt": "2026-12-13T23:42:22.959Z",
   "days": [
     {
       "date": "Monday 14 December 2026",
@@ -655,13 +655,12 @@
               "title": "The Hunger Games: Sunrise on the Reaping",
               "tags": [],
               "times": [
-                "10:15am",
                 "1:00pm",
                 "4:15pm",
                 "6:00pm",
                 "8:45pm"
               ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114281",
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114267",
               "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
               "posterPath": "https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
               "rating": 7.626,
@@ -702,22 +701,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
             },
             {
-              "title": "Behemoth!",
-              "tags": [],
-              "times": [
-                "10:15am",
-                "1:15pm",
-                "9:10pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114263",
-              "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
-              "rating": 7.149,
-              "year": "2026",
-              "runtime": 127,
-              "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
-            },
-            {
               "title": "The Fence",
               "tags": [],
               "times": [
@@ -748,6 +731,21 @@
               "year": "2026",
               "runtime": 90,
               "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
+            },
+            {
+              "title": "Behemoth!",
+              "tags": [],
+              "times": [
+                "1:15pm",
+                "9:10pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114270",
+              "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
+              "rating": 7.149,
+              "year": "2026",
+              "runtime": 127,
+              "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
             },
             {
               "title": "Her Private Hell",
@@ -2909,22 +2907,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
             },
             {
-              "title": "Behemoth!",
-              "tags": [],
-              "times": [
-                "10:30am",
-                "1:15pm",
-                "9:15pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114324",
-              "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
-              "rating": 7.149,
-              "year": "2026",
-              "runtime": 127,
-              "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
-            },
-            {
               "title": "The Fence",
               "tags": [],
               "times": [
@@ -2954,6 +2936,22 @@
               "year": "2026",
               "runtime": 90,
               "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
+            },
+            {
+              "title": "Behemoth!",
+              "tags": [],
+              "times": [
+                "10:30am",
+                "1:15pm",
+                "9:15pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114324",
+              "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
+              "rating": 7.149,
+              "year": "2026",
+              "runtime": 127,
+              "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
             },
             {
               "title": "Her Private Hell",
@@ -5458,21 +5456,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
             },
             {
-              "title": "Behemoth!",
-              "tags": [],
-              "times": [
-                "10:10am",
-                "12:50pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114354",
-              "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
-              "rating": 7.149,
-              "year": "2026",
-              "runtime": 127,
-              "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
-            },
-            {
               "title": "The Fence",
               "tags": [],
               "times": [
@@ -5502,6 +5485,21 @@
               "year": "2026",
               "runtime": 90,
               "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
+            },
+            {
+              "title": "Behemoth!",
+              "tags": [],
+              "times": [
+                "10:10am",
+                "12:50pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114354",
+              "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
+              "rating": 7.149,
+              "year": "2026",
+              "runtime": 127,
+              "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
             },
             {
               "title": "Her Private Hell",
