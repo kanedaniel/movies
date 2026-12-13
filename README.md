@@ -13,8 +13,6 @@ Every pull request runs the tests and a trial scrape on GitHub without touching 
 
 ## Fixing a wrong film
 
-**The easy way.** Visit `damovies.cool/?fix` once on your phone or computer. Every listing then has a **Wrong film?** link (only on that device; `?fix=off` hides them). Tap it, paste the right film's TMDB link, press **Create**. The site updates itself in about 10 minutes. If it isn't a film at all, type `Not a film` instead.
-
 When the matcher isn't sure, it lists the film in the "Films to check" issue, where each candidate has a **Use this** link.
 
 **By hand.** Fixes live in `data/tmdb-overrides.json`: `"Title": 12345` for a film, `"Title": { "id": 1920, "type": "tv" }` for TV, `"Title": false` for not a film. Use `"Crash (1996)"` when two films share a title. Capitals and punctuation don't matter.
