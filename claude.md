@@ -1,6 +1,6 @@
 # damovies.cool
 
-Session times for 14 Melbourne cinemas on one static page. README.md explains how it all fits together. Kane isn't a developer: explain GitHub steps plainly and do them for him once he agrees.
+Session times for 15 Melbourne cinemas on one static page. README.md explains how it all fits together. Kane isn't a developer: explain GitHub steps plainly and do them for him once he agrees.
 
 ## Design
 - Old newspaper movie ads, referenced rather than imitated: one black column holding the starred title sign, the nav box and the listings. Strictly black and white, posters included, with a subtle ink bleed on the title and cinema names, and rough edges on the sign, posters, film boxes, nav box and the lines inside it (the --nibble and --rough-line tokens: small tiled images, not filters, so they stay fast). The black is flat, with a few irregular white flecks (--flecks)
