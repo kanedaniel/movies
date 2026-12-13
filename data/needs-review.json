@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T07:03:13.636Z",
+  "generatedAt": "2026-12-13T09:11:47.542Z",
   "count": 13,
   "items": [
     {
@@ -158,40 +158,6 @@
       "scrapedTitle": "The Fence"
     },
     {
-      "canonicalTitle": "Royal Opera: Carmen",
-      "category": "low-confidence",
-      "score": 0.75,
-      "topCandidates": [
-        {
-          "tmdbId": 1151422,
-          "title": "Royal Opera House: Carmen",
-          "year": "2026",
-          "score": 0.75,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1151422"
-        },
-        {
-          "tmdbId": 508142,
-          "title": "Royal Opera House: Carmen",
-          "year": "2018",
-          "score": 0.75,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/508142"
-        },
-        {
-          "tmdbId": 612828,
-          "title": "Royal Opera House: Carmen",
-          "year": "2019",
-          "score": 0.75,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/612828"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Palace Como",
-      "scrapedTitle": "Royal Opera: Carmen"
-    },
-    {
       "canonicalTitle": "Royal Ballet: The Nutcracker",
       "category": "ambiguous",
       "score": 0.87,
@@ -224,6 +190,40 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Palace Como",
       "scrapedTitle": "Royal Ballet: The Nutcracker"
+    },
+    {
+      "canonicalTitle": "Royal Opera: Carmen",
+      "category": "low-confidence",
+      "score": 0.75,
+      "topCandidates": [
+        {
+          "tmdbId": 1151422,
+          "title": "Royal Opera House: Carmen",
+          "year": "2026",
+          "score": 0.75,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1151422"
+        },
+        {
+          "tmdbId": 508142,
+          "title": "Royal Opera House: Carmen",
+          "year": "2018",
+          "score": 0.75,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/508142"
+        },
+        {
+          "tmdbId": 612828,
+          "title": "Royal Opera House: Carmen",
+          "year": "2019",
+          "score": 0.75,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/612828"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Palace Como",
+      "scrapedTitle": "Royal Opera: Carmen"
     },
     {
       "canonicalTitle": "Black Christmas",
