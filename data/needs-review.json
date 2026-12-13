@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T23:22:27.762Z",
-  "count": 10,
+  "generatedAt": "2026-12-13T23:25:16.574Z",
+  "count": 8,
   "items": [
     {
       "canonicalTitle": "The Grapes of Wrath",
@@ -35,15 +35,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "ACMI",
       "scrapedTitle": "The Grapes of Wrath"
-    },
-    {
-      "canonicalTitle": "Ken Russel's The Devils",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Thornbury Picture House",
-      "scrapedTitle": "Ken Russel's The Devils"
     },
     {
       "canonicalTitle": "King of Darkness",
@@ -181,40 +172,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Palace Como",
       "scrapedTitle": "Royal Ballet: The Nutcracker"
-    },
-    {
-      "canonicalTitle": "Black Christmas",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 16938,
-          "title": "Black Christmas",
-          "year": "1974",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/16938"
-        },
-        {
-          "tmdbId": 9656,
-          "title": "Black Christmas",
-          "year": "2006",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/9656"
-        },
-        {
-          "tmdbId": 551808,
-          "title": "Black Christmas",
-          "year": "2019",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/551808"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Palace Westgarth",
-      "scrapedTitle": "Black Christmas"
     },
     {
       "canonicalTitle": "Australia",
