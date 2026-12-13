@@ -500,6 +500,17 @@
     "tmdbId": 1600149,
     "fetchedAt": "2026-12-12T07:33:31.813Z"
   },
+  "duckweed": {
+    "title": "Duckweed",
+    "overview": "Obscure, aging, and living on the outskirts of London, writer of supernatural fiction Quentin Crisp asks himself a fundamental existential question: ‘Who am I?' This feature-length film-essay is structured around readings of Crisp’s own zuihitsu of the same name, which, in essence, is the story of his life. As we follow Crisp on a walk deeper into the ‘‘little wood’’ of his private landscape, the binaries of success and failure begin to fade away.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/v8AximEWzXRJtMppWAgYCTCrjnP.jpg",
+    "rating": null,
+    "year": "2026",
+    "runtime": 74,
+    "trailerUrl": null,
+    "tmdbId": 1506696,
+    "fetchedAt": "2026-12-13T23:17:09.350Z"
+  },
   "dune": {
     "title": "Dune",
     "overview": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive.",
@@ -651,6 +662,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=qhSTQss7mzs",
     "tmdbId": 1337592,
     "fetchedAt": "2026-12-12T07:33:23.785Z"
+  },
+  "everest: the other side": {
+    "title": "Everest: The Other Side",
+    "overview": "An intimate portrait of two people bound by love, ambition, and the pursuit of the impossible. Elite ski mountaineers Jim Morrison and Hilaree Nelson fell deeply in love while reaching the pinnacle of their sport. Their drive sharpened into a shared dream: to climb and ski the direct North Face of Mount Everest—the most difficult and dangerous climb on the mountain and the most coveted ski line on Earth—something only a handful have ever achieved, and no one has successfully skied down.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/2m9ts8LfjG8d4xcUtx66aApngJL.jpg",
+    "rating": 6.333,
+    "year": "2026",
+    "runtime": 115,
+    "trailerUrl": "https://www.youtube.com/watch?v=q6XUlPdTuto",
+    "tmdbId": 1603262,
+    "fetchedAt": "2026-12-13T23:17:09.283Z"
   },
   "eyes wide shut (1999)": {
     "title": "Eyes Wide Shut",

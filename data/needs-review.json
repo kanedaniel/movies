@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T22:40:54.672Z",
-  "count": 13,
+  "generatedAt": "2026-12-13T23:19:30.791Z",
+  "count": 14,
   "items": [
     {
       "canonicalTitle": "The Grapes of Wrath",
@@ -37,30 +37,13 @@
       "scrapedTitle": "The Grapes of Wrath"
     },
     {
-      "canonicalTitle": "King of Darkness",
-      "category": "no-match",
-      "score": 0.48,
-      "topCandidates": [
-        {
-          "tmdbId": 1099276,
-          "title": "The King of Kita: Roar of Darkness",
-          "year": "1997",
-          "score": 0.48,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1099276"
-        },
-        {
-          "tmdbId": 857150,
-          "title": "The King of Minami: Agent of Darkness",
-          "year": "2005",
-          "score": 0.44,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/857150"
-        }
-      ],
+      "canonicalTitle": "Ken Russel's The Devils",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Eclipse Cinema",
-      "scrapedTitle": "King of Darkness – Filmmaker Q&A"
+      "cinema": "Thornbury Picture House",
+      "scrapedTitle": "Ken Russel's The Devils"
     },
     {
       "canonicalTitle": "The Witches",
@@ -97,6 +80,32 @@
       "scrapedTitle": "The Witches"
     },
     {
+      "canonicalTitle": "King of Darkness",
+      "category": "no-match",
+      "score": 0.48,
+      "topCandidates": [
+        {
+          "tmdbId": 1099276,
+          "title": "The King of Kita: Roar of Darkness",
+          "year": "1997",
+          "score": 0.48,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1099276"
+        },
+        {
+          "tmdbId": 857150,
+          "title": "The King of Minami: Agent of Darkness",
+          "year": "2005",
+          "score": 0.44,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/857150"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Eclipse Cinema",
+      "scrapedTitle": "King of Darkness – Filmmaker Q&A"
+    },
+    {
       "canonicalTitle": "Golden Boy: NT Live",
       "category": "no-results",
       "score": 0,
@@ -113,15 +122,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Cinema Nova",
       "scrapedTitle": "Home Alone and Home Alone 2: Lost in New York"
-    },
-    {
-      "canonicalTitle": "A Very Jazzy Christmas with Jennifer Salisbury",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Lido Cinemas",
-      "scrapedTitle": "A Very Jazzy Christmas with Jennifer Salisbury"
     },
     {
       "canonicalTitle": "The Fence",
@@ -156,6 +156,15 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Lido Cinemas",
       "scrapedTitle": "The Fence"
+    },
+    {
+      "canonicalTitle": "A Very Jazzy Christmas with Jennifer Salisbury",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Lido Cinemas",
+      "scrapedTitle": "A Very Jazzy Christmas with Jennifer Salisbury"
     },
     {
       "canonicalTitle": "Royal Opera: Carmen",
@@ -260,6 +269,15 @@
       "scrapedTitle": "Black Christmas"
     },
     {
+      "canonicalTitle": "Dune: Part One & Two",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Imax Melbourne",
+      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
+    },
+    {
       "canonicalTitle": "Museum Alive",
       "category": "no-match",
       "score": 0.25,
@@ -318,15 +336,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Imax Melbourne",
       "scrapedTitle": "Australia 3D"
-    },
-    {
-      "canonicalTitle": "Dune: Part One & Two",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
     }
   ]
 }

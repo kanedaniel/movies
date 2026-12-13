@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T22:40:54.672Z",
+  "generatedAt": "2026-12-13T23:19:30.791Z",
   "days": [
     {
       "date": "Monday 14 December 2026",
@@ -27,6 +27,40 @@
               "year": "2026",
               "runtime": 106,
               "trailerUrl": "https://www.youtube.com/watch?v=UFtkc11i3uE"
+            }
+          ]
+        },
+        {
+          "cinema": "Thornbury Picture House",
+          "url": "https://www.thornburypicturehouse.com.au/full-programme/",
+          "sessions": [
+            {
+              "title": "The Only Living Pickpocket in New York",
+              "tags": [],
+              "times": [
+                "6:10pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/the-only-living-pickpocket-in-new-york/",
+              "overview": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
+              "rating": 7.4,
+              "year": "2026",
+              "runtime": 88,
+              "trailerUrl": "https://www.youtube.com/watch?v=rCYjIPQLC8w"
+            },
+            {
+              "title": "Ken Russel's The Devils",
+              "tags": [],
+              "times": [
+                "8:00pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/ken-russels-the-devils/",
+              "overview": null,
+              "posterPath": null,
+              "rating": null,
+              "year": null,
+              "runtime": null,
+              "trailerUrl": null
             }
           ]
         },
@@ -1216,7 +1250,6 @@
               "title": "The Fox",
               "tags": [],
               "times": [
-                "10:00am",
                 "5:50pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/the-fox",
@@ -1385,7 +1418,6 @@
               "title": "Look Back",
               "tags": [],
               "times": [
-                "10:00am",
                 "1:40pm",
                 "3:50pm",
                 "6:10pm"
@@ -1418,7 +1450,6 @@
               "title": "The Fox",
               "tags": [],
               "times": [
-                "10:00am",
                 "12:00pm",
                 "4:00pm",
                 "6:20pm"
@@ -1499,7 +1530,6 @@
               "title": "The Only Living Pickpocket in New York",
               "tags": [],
               "times": [
-                "10:00am",
                 "4:10pm",
                 "6:00pm"
               ],
@@ -2268,6 +2298,42 @@
           "cinema": "Brunswick Picture House",
           "url": "https://www.brunswickpicturehouse.com.au/full-programme/",
           "sessions": []
+        },
+        {
+          "cinema": "Thornbury Picture House",
+          "url": "https://www.thornburypicturehouse.com.au/full-programme/",
+          "sessions": [
+            {
+              "title": "Everest: The Other Side",
+              "tags": [],
+              "times": [
+                "6:15pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/everest-the-other-side/",
+              "overview": "An intimate portrait of two people bound by love, ambition, and the pursuit of the impossible. Elite ski mountaineers Jim Morrison and Hilaree Nelson fell deeply in love while reaching the pinnacle of their sport. Their drive sharpened into a shared dream: to climb and ski the direct North Face of Mount Everest—the most difficult and dangerous climb on the mountain and the most coveted ski line on Earth—something only a handful have ever achieved, and no one has successfully skied down.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/2m9ts8LfjG8d4xcUtx66aApngJL.jpg",
+              "rating": 6.333,
+              "year": "2026",
+              "runtime": 115,
+              "trailerUrl": "https://www.youtube.com/watch?v=q6XUlPdTuto"
+            },
+            {
+              "title": "Duckweed",
+              "tags": [
+                "Q&A"
+              ],
+              "times": [
+                "8:30pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/duckweed-filmmaker-qa/",
+              "overview": "Obscure, aging, and living on the outskirts of London, writer of supernatural fiction Quentin Crisp asks himself a fundamental existential question: ‘Who am I?' This feature-length film-essay is structured around readings of Crisp’s own zuihitsu of the same name, which, in essence, is the story of his life. As we follow Crisp on a walk deeper into the ‘‘little wood’’ of his private landscape, the binaries of success and failure begin to fade away.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/v8AximEWzXRJtMppWAgYCTCrjnP.jpg",
+              "rating": null,
+              "year": "2026",
+              "runtime": 74,
+              "trailerUrl": null
+            }
+          ]
         },
         {
           "cinema": "Eclipse Cinema",
@@ -4746,6 +4812,84 @@
           ]
         },
         {
+          "cinema": "Thornbury Picture House",
+          "url": "https://www.thornburypicturehouse.com.au/full-programme/",
+          "sessions": [
+            {
+              "title": "The Only Living Pickpocket in New York",
+              "tags": [
+                "Bubs session"
+              ],
+              "times": [
+                "11:00am"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/the-only-living-pickpocket-in-new-york---cry-baby/",
+              "overview": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
+              "rating": 7.4,
+              "year": "2026",
+              "runtime": 88,
+              "trailerUrl": "https://www.youtube.com/watch?v=rCYjIPQLC8w"
+            },
+            {
+              "title": "Behemoth!",
+              "tags": [],
+              "times": [
+                "2:15pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/behemoth/",
+              "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
+              "rating": 7.149,
+              "year": "2026",
+              "runtime": 127,
+              "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
+            },
+            {
+              "title": "The Only Living Pickpocket in New York",
+              "tags": [],
+              "times": [
+                "4:40pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/the-only-living-pickpocket-in-new-york/",
+              "overview": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
+              "rating": 7.4,
+              "year": "2026",
+              "runtime": 88,
+              "trailerUrl": "https://www.youtube.com/watch?v=rCYjIPQLC8w"
+            },
+            {
+              "title": "Dune: Part Three",
+              "tags": [],
+              "times": [
+                "8:20pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/dune-part-three/",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            },
+            {
+              "title": "Wasteman",
+              "tags": [],
+              "times": [
+                "6:30pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/wasteman/",
+              "overview": "Taylor's hopes for a fresh start post-parole are jeopardised by cellmate Dee's arrival. As Dee takes Taylor under his wing, a vicious attack tests their bond, forcing Taylor to choose between protecting Dee and his own chances at freedom.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/lKK9ImwpoTCwDZKgYpjIIJCnlf0.jpg",
+              "rating": 7.413,
+              "year": "2026",
+              "runtime": 90,
+              "trailerUrl": "https://www.youtube.com/watch?v=-AC4JSw4HRo"
+            }
+          ]
+        },
+        {
           "cinema": "Eclipse Cinema",
           "url": "https://eclipse-cinema.com.au/session-time/",
           "sessions": [
@@ -6945,6 +7089,28 @@
           ]
         },
         {
+          "cinema": "Thornbury Picture House",
+          "url": "https://www.thornburypicturehouse.com.au/full-programme/",
+          "sessions": [
+            {
+              "title": "Dune: Part Three",
+              "tags": [],
+              "times": [
+                "3:10pm",
+                "6:10pm",
+                "9:00pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/dune-part-three/",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            }
+          ]
+        },
+        {
           "cinema": "Eclipse Cinema",
           "url": "https://eclipse-cinema.com.au/session-time/",
           "sessions": [
@@ -7581,6 +7747,54 @@
               "year": "1990",
               "runtime": 103,
               "trailerUrl": "https://www.youtube.com/watch?v=KsKosCOH7iY"
+            }
+          ]
+        },
+        {
+          "cinema": "Thornbury Picture House",
+          "url": "https://www.thornburypicturehouse.com.au/full-programme/",
+          "sessions": [
+            {
+              "title": "You Can See Everything",
+              "tags": [],
+              "times": [
+                "5:00pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/you-can-see-everything/",
+              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
+              "rating": 8.325,
+              "year": "2026",
+              "runtime": 175,
+              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
+            },
+            {
+              "title": "Dune: Part Three",
+              "tags": [],
+              "times": [
+                "8:15pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/dune-part-three/",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            },
+            {
+              "title": "The Muppet Christmas Carol",
+              "tags": [],
+              "times": [
+                "3:10pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/the-muppet-christmas-carol-1992/",
+              "overview": "'Tis the season for love, laughter, and one of the most cherished stories of all time! Join Kermit the Frog, Miss Piggy, and all the hilarious Muppets in this merry, magical version of Charles Dickens' classic tale of Ebenezer Scrooge, miser extraordinaire. One fateful Christmas Eve, Scrooge is visited by the Ghosts of Christmas Past, Present and Future. Together with kind, humble Bob Cratchit (Kermit the Frog) and his family, these Spirits open Scrooge's eyes --- and his heart --- to the true meaning of Christmas.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/ssrV29QSVVJuemBHho0Qx7pFYak.jpg",
+              "rating": 7.471,
+              "year": "1992",
+              "runtime": 86,
+              "trailerUrl": "https://www.youtube.com/watch?v=JXaVI60BFJM"
             }
           ]
         },
@@ -8254,6 +8468,55 @@
               "year": "1984",
               "runtime": 106,
               "trailerUrl": "https://www.youtube.com/watch?v=Qg7kfV_vD3Q"
+            }
+          ]
+        },
+        {
+          "cinema": "Thornbury Picture House",
+          "url": "https://www.thornburypicturehouse.com.au/full-programme/",
+          "sessions": [
+            {
+              "title": "Dune: Part Three",
+              "tags": [],
+              "times": [
+                "1:00pm",
+                "8:25pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/dune-part-three/",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            },
+            {
+              "title": "Home Alone",
+              "tags": [],
+              "times": [
+                "6:25pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/home-alone-1990/",
+              "overview": "Eight-year-old Kevin McCallister makes the most of the situation after his family unwittingly leaves him behind when they go on Christmas vacation. When thieves try to break into his home, he puts up a fight like no other.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg",
+              "rating": 7.478,
+              "year": "1990",
+              "runtime": 103,
+              "trailerUrl": "https://www.youtube.com/watch?v=KsKosCOH7iY"
+            },
+            {
+              "title": "Little Women",
+              "tags": [],
+              "times": [
+                "3:50pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/little-women-2019/",
+              "overview": "Four sisters come of age in America in the aftermath of the Civil War.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/yn5ihODtZ7ofn8pDYfxCmxh8AXI.jpg",
+              "rating": 7.9,
+              "year": "2019",
+              "runtime": 135,
+              "trailerUrl": "https://www.youtube.com/watch?v=AST2-4db4ic"
             }
           ]
         },
@@ -8979,6 +9242,68 @@
               "year": "2019",
               "runtime": 135,
               "trailerUrl": "https://www.youtube.com/watch?v=AST2-4db4ic"
+            }
+          ]
+        },
+        {
+          "cinema": "Thornbury Picture House",
+          "url": "https://www.thornburypicturehouse.com.au/full-programme/",
+          "sessions": [
+            {
+              "title": "You Can See Everything",
+              "tags": [],
+              "times": [
+                "2:15pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/you-can-see-everything/",
+              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
+              "rating": 8.325,
+              "year": "2026",
+              "runtime": 175,
+              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
+            },
+            {
+              "title": "Dune: Part Three",
+              "tags": [],
+              "times": [
+                "7:35pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/dune-part-three/",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            },
+            {
+              "title": "The Muppet Christmas Carol",
+              "tags": [],
+              "times": [
+                "12:30pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/the-muppet-christmas-carol-1992/",
+              "overview": "'Tis the season for love, laughter, and one of the most cherished stories of all time! Join Kermit the Frog, Miss Piggy, and all the hilarious Muppets in this merry, magical version of Charles Dickens' classic tale of Ebenezer Scrooge, miser extraordinaire. One fateful Christmas Eve, Scrooge is visited by the Ghosts of Christmas Past, Present and Future. Together with kind, humble Bob Cratchit (Kermit the Frog) and his family, these Spirits open Scrooge's eyes --- and his heart --- to the true meaning of Christmas.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/ssrV29QSVVJuemBHho0Qx7pFYak.jpg",
+              "rating": 7.471,
+              "year": "1992",
+              "runtime": 86,
+              "trailerUrl": "https://www.youtube.com/watch?v=JXaVI60BFJM"
+            },
+            {
+              "title": "Gremlins",
+              "tags": [],
+              "times": [
+                "5:30pm"
+              ],
+              "url": "https://www.thornburypicturehouse.com.au/movie/gremlins-1984/",
+              "overview": "After receiving an exotic small animal as a Christmas gift, a young man inadvertently breaks three important rules concerning his new pet, which unleashes a horde of malevolently mischievous creatures on a small town.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg",
+              "rating": 7.149,
+              "year": "1984",
+              "runtime": 106,
+              "trailerUrl": "https://www.youtube.com/watch?v=Qg7kfV_vD3Q"
             }
           ]
         },
