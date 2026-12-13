@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T23:42:22.959Z",
-  "count": 5,
+  "generatedAt": "2026-12-13T23:45:06.181Z",
+  "count": 4,
   "items": [
     {
       "canonicalTitle": "King of Darkness",
@@ -38,41 +38,6 @@
       "cinema": "Cinema Nova",
       "scrapedTitle": "Home Alone and Home Alone 2: Lost in New York",
       "listingUrl": "https://www.cinemanova.com.au/films/home-alone-and-home-alone-2-lost-in-new-york"
-    },
-    {
-      "canonicalTitle": "Royal Opera: Carmen",
-      "category": "low-confidence",
-      "score": 0.75,
-      "topCandidates": [
-        {
-          "tmdbId": 1151422,
-          "title": "Royal Opera House: Carmen",
-          "year": "2026",
-          "score": 0.75,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1151422"
-        },
-        {
-          "tmdbId": 508142,
-          "title": "Royal Opera House: Carmen",
-          "year": "2018",
-          "score": 0.75,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/508142"
-        },
-        {
-          "tmdbId": 612828,
-          "title": "Royal Opera House: Carmen",
-          "year": "2019",
-          "score": 0.75,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/612828"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Palace Como",
-      "scrapedTitle": "Royal Opera: Carmen",
-      "listingUrl": "https://www.palacecinemas.com.au/movies/royal-opera-carmen"
     },
     {
       "canonicalTitle": "Australia",

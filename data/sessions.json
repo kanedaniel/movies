@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T23:42:22.959Z",
+  "generatedAt": "2026-12-13T23:45:06.181Z",
   "days": [
     {
       "date": "Monday 14 December 2026",
@@ -853,20 +853,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
             },
             {
-              "title": "The Uprising",
-              "tags": [],
-              "times": [
-                "10:20am"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114260",
-              "overview": "As war and plague devastate 14th-century England, a humble peasant ignites a rebellion, uniting an army of commoners to defy the King’s might in a desperate fight for justice and survival.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/7TUl15TOsIvndKlgMWTtLgtEzZP.jpg",
-              "rating": 7.6,
-              "year": "2026",
-              "runtime": 128,
-              "trailerUrl": "https://www.youtube.com/watch?v=Tmf3wFh6Bgc"
-            },
-            {
               "title": "Lido Film Trivia - Christmas Edition",
               "tags": [],
               "times": [
@@ -956,7 +942,6 @@
               "title": "Focker In-Law",
               "tags": [],
               "times": [
-                "10:20am",
                 "1:45pm",
                 "4:30pm",
                 "7:00pm",
@@ -3072,20 +3057,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=r3mJrSA1x5s"
             },
             {
-              "title": "The Uprising",
-              "tags": [],
-              "times": [
-                "10:45am"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114321",
-              "overview": "As war and plague devastate 14th-century England, a humble peasant ignites a rebellion, uniting an army of commoners to defy the King’s might in a desperate fight for justice and survival.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/7TUl15TOsIvndKlgMWTtLgtEzZP.jpg",
-              "rating": 7.6,
-              "year": "2026",
-              "runtime": 128,
-              "trailerUrl": "https://www.youtube.com/watch?v=Tmf3wFh6Bgc"
-            },
-            {
               "title": "Focker In-Law",
               "tags": [],
               "times": [
@@ -3112,6 +3083,20 @@
               "year": "2006",
               "runtime": 136,
               "trailerUrl": "https://www.youtube.com/watch?v=NLVLsyE4uUA"
+            },
+            {
+              "title": "The Uprising",
+              "tags": [],
+              "times": [
+                "10:45am"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114321",
+              "overview": "As war and plague devastate 14th-century England, a humble peasant ignites a rebellion, uniting an army of commoners to defy the King’s might in a desperate fight for justice and survival.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/7TUl15TOsIvndKlgMWTtLgtEzZP.jpg",
+              "rating": 7.6,
+              "year": "2026",
+              "runtime": 128,
+              "trailerUrl": "https://www.youtube.com/watch?v=Tmf3wFh6Bgc"
             },
             {
               "title": "Wildwood",
@@ -5588,20 +5573,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=bOFRnkiBDO4"
             },
             {
-              "title": "The Uprising",
-              "tags": [],
-              "times": [
-                "10:20am"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114351",
-              "overview": "As war and plague devastate 14th-century England, a humble peasant ignites a rebellion, uniting an army of commoners to defy the King’s might in a desperate fight for justice and survival.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/7TUl15TOsIvndKlgMWTtLgtEzZP.jpg",
-              "rating": 7.6,
-              "year": "2026",
-              "runtime": 128,
-              "trailerUrl": "https://www.youtube.com/watch?v=Tmf3wFh6Bgc"
-            },
-            {
               "title": "Focker In-Law",
               "tags": [],
               "times": [
@@ -5614,6 +5585,20 @@
               "year": "2026",
               "runtime": 105,
               "trailerUrl": "https://www.youtube.com/watch?v=lfbEM2gKzGE"
+            },
+            {
+              "title": "The Uprising",
+              "tags": [],
+              "times": [
+                "10:20am"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114351",
+              "overview": "As war and plague devastate 14th-century England, a humble peasant ignites a rebellion, uniting an army of commoners to defy the King’s might in a desperate fight for justice and survival.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/7TUl15TOsIvndKlgMWTtLgtEzZP.jpg",
+              "rating": 7.6,
+              "year": "2026",
+              "runtime": 128,
+              "trailerUrl": "https://www.youtube.com/watch?v=Tmf3wFh6Bgc"
             },
             {
               "title": "The Muppet Christmas Carol",
