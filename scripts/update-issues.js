@@ -9,8 +9,9 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-// Two runs a day, so this is about a day and a half of nothing.
-const FAILED_RUNS_BEFORE_ALERT = 3;
+// Up to five runs a day while a cinema is failing, so this is about a day and
+// a half of nothing.
+const FAILED_RUNS_BEFORE_ALERT = 7;
 
 const read = file => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', file), 'utf8'));
 const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8' });

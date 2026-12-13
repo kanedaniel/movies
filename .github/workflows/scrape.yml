@@ -2,11 +2,10 @@ name: Scrape Cinema Sessions
 
 on:
   schedule:
-    # UTC. Early morning in Melbourne, plus a second run a few hours later to
-    # pick up late changes and cover for a failed or delayed first run. GitHub
-    # often starts these late, so nothing here may depend on the exact time.
-    - cron: '23 17 * * *'
-    - cron: '23 21 * * *'
+    # UTC. Every two hours from just after midnight until morning in Melbourne.
+    # GitHub often starts these hours late or drops them, so there are several
+    # chances. One with nothing to do skips itself (see "Is an update needed?").
+    - cron: '23 14,16,18,20,22 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,8 +19,31 @@ concurrency:
   group: scrape
 
 jobs:
-  scrape:
+  due:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      needed: ${{ steps.check.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Is an update needed?
+        id: check
+        # Runs started by hand or by a change to the scraper always go ahead
+        run: |
+          needed=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            needed=$(node scripts/needs-scrape.js || echo true) # if in doubt, update
+          fi
+          echo "needed=$needed" | tee -a "$GITHUB_OUTPUT"
+
+  scrape:
+    needs: due
+    if: needs.due.outputs.needed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

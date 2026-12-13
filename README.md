@@ -6,7 +6,7 @@ A single page showing session times across Melbourne cinemas, with film details 
 
 ## How it works
 
-1. Twice a day a GitHub Action (`.github/workflows/scrape.yml`) visits every cinema's site, tidies the titles, looks each film up on TMDB and saves `data/sessions.json` to `main`.
+1. Through the early morning a GitHub Action (`.github/workflows/scrape.yml`) runs up to five times, because GitHub often starts them late. Each run skips itself if the times are under three hours old and every cinema worked. Otherwise it visits every cinema's site, tidies the titles, looks each film up on TMDB and saves `data/sessions.json` to `main`.
 2. GitHub Pages serves `main` as damovies.cool. `index.html` reads that file. There is no server.
 
 Every pull request runs the tests and a trial scrape on GitHub without touching the site.

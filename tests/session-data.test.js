@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { mergeSessions, applyFallback, updateHealth, findOverride } = require('../src/session-data');
 const { parseIssue, applyFix } = require('../scripts/apply-match-fix');
+const { needsScrape } = require('../scripts/needs-scrape');
 
 const film = (title, times, tags = []) => ({ title, times, tags });
 const day = (dateKey, ...cinemas) => ({ dateKey, cinemas });
@@ -41,6 +42,16 @@ test('health counts failed runs and resets on success', () => {
   h = updateHealth(h, ['A'], new Set(['A']), 't2');
   assert.equal(h.cinemas.A.failedRuns, 2);
   assert.deepEqual(updateHealth(h, ['A'], new Set(), 't3').cinemas.A, { lastOk: 't3', failedRuns: 0 });
+});
+
+test('a scheduled run skips fresh sessions, unless a cinema failed', () => {
+  const now = Date.parse('2026-12-14T20:00:00Z');
+  const saved = (generatedAt, cinema) => ({ generatedAt, days: [day('d1', { cinema: 'A', sessions: [], ...cinema })] });
+  assert.equal(needsScrape(saved('2026-12-14T18:30:00Z'), now), false);
+  assert.equal(needsScrape(saved('2026-12-14T16:00:00Z'), now), true, 'old');
+  assert.equal(needsScrape(saved('2026-12-14T18:30:00Z', { staleSince: 'yesterday' }), now), true, 'showing old times');
+  assert.equal(needsScrape(saved('2026-12-14T18:30:00Z', { unavailable: true }), now), true, 'showing nothing');
+  assert.equal(needsScrape(null, now), true, 'nothing saved');
 });
 
 test('overrides ignore case and punctuation, and a year is more specific', () => {
