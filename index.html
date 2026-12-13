@@ -107,7 +107,7 @@
     /* Small caps-and-mono labels: buttons, dates, film facts, times */
     .date-banner, .cinema-toggle, .search-input::placeholder, .repertory-toggle-switch button,
     .cinema-header a, .cinema-note, .show-more-btn, .no-matches button, .sign-line, .film-meta,
-    .film-tags li, .film-time, .fix-link, .day-menu button, footer, .loading {
+    .film-tags li, .film-time, .day-menu button, footer, .loading {
       font-family: var(--mono);
       font-weight: 400;
       text-transform: uppercase;
@@ -649,9 +649,8 @@
 
     .film-head h3.long { font-size: 1.12rem; }
     /* Small links, finger-sized: the area that responds reaches past the words */
-    .trailer-link, .fix-link { position: relative; }
-    .trailer-link::after, .fix-link::after { content: ''; position: absolute; inset: -7px -10px -20px; }
-    .fix-link::after { bottom: -7px; }
+    .trailer-link { position: relative; }
+    .trailer-link::after { content: ''; position: absolute; inset: -7px -10px -20px; }
 
     .film-head h3 a:hover, .film-meta a:hover { color: var(--paper-dim); }
 
@@ -703,9 +702,6 @@
       overflow: hidden;
     }
 
-    .film-text:has(.fix-link) .film-overview { -webkit-line-clamp: 4; line-clamp: 4; }
-    .fix-link { display: inline-block; font-size: 0.72rem; margin: 0.4rem 0 0 0.95rem; }
-    .fix-link:hover { background: var(--ink); color: var(--paper); }
 
     /* Session times, one box each. Four fill the space beside the description. */
     .film-times {
@@ -816,7 +812,7 @@
       .film-tags { grid-column: 1; grid-row: auto; justify-content: flex-start; max-width: none; }
       .film-tags li { height: 22px; font-size: 0.66rem; }
 
-      .film-overview, .fix-link { margin: 0.6rem 0.75rem 0; }
+      .film-overview { margin: 0.6rem 0.75rem 0; }
       .film-overview { -webkit-line-clamp: 3; line-clamp: 3; font-size: 0.88rem; }
 
       .film-times, .film-times.many, .film-times.lots {
@@ -934,27 +930,6 @@
   <script>
     let globalData = null;
     let currentDayIndex = 0;
-
-    // Kane's shortcut for correcting a listing: visit damovies.cool/?fix once on
-    // a device to show "Wrong film?" links there, ?fix=off to hide them again.
-    // The links only open a GitHub form; GitHub ignores anyone but the repo owner.
-    let fixMode = false;
-    try {
-      const fixParam = new URLSearchParams(location.search).get('fix');
-      if (fixParam === 'off') localStorage.removeItem('fixMode');
-      else if (fixParam !== null) localStorage.setItem('fixMode', '1');
-      fixMode = localStorage.getItem('fixMode') === '1';
-    } catch (e) {}
-
-    function fixLinks(session) {
-      if (!fixMode) return '';
-      const titles = session.films ? session.films.map(f => f.title) : [session.title];
-      return titles.map(title => {
-        const params = new URLSearchParams({ template: 'wrong-film.yml', title: `Wrong film: ${title}`, listing: title });
-        const label = titles.length > 1 ? `Wrong film? (${title})` : 'Wrong film?';
-        return `<a class="fix-link" href="${esc(`https://github.com/kanedaniel/movies/issues/new?${params}`)}" target="_blank" rel="noopener">${esc(label)}</a>`;
-      }).join('');
-    }
 
     // Melbourne's date, offset by whole days, as YYYY-MM-DD
     function melbourneDateKey(offset = 0) {
@@ -1309,7 +1284,6 @@
                 </div>
                 <div class="film-text">
                   ${session.overview ? `<p class="film-overview">${esc(session.overview)}</p>` : ''}
-                  ${fixLinks(session)}
                 </div>
               </div>
               <ul class="film-times ${timeList.length > 4 ? 'many' : ''} ${timeList.length > 8 ? 'lots' : ''} ${timeList.length > 10 ? 'packed' : ''}" aria-label="Session times">${times}</ul>
