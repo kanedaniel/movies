@@ -4,6 +4,8 @@ const { mergeSessions, applyFallback, updateHealth, findOverride } = require('..
 const { parseIssue, applyFix } = require('../scripts/apply-match-fix');
 const { needsScrape } = require('../scripts/needs-scrape');
 
+const { reviewBody } = require('../scripts/update-issues');
+
 const film = (title, times, tags = []) => ({ title, times, tags });
 const day = (dateKey, ...cinemas) => ({ dateKey, cinemas });
 
@@ -52,6 +54,15 @@ test('a scheduled run skips fresh sessions, unless a cinema failed', () => {
   assert.equal(needsScrape(saved('2026-12-14T18:30:00Z', { staleSince: 'yesterday' }), now), true, 'showing old times');
   assert.equal(needsScrape(saved('2026-12-14T18:30:00Z', { unavailable: true }), now), true, 'showing nothing');
   assert.equal(needsScrape(null, now), true, 'nothing saved');
+});
+
+test('films to check link to the cinema\'s own listing when there is one', () => {
+  const item = { canonicalTitle: 'The Fence', scrapedTitle: 'The Fence', cinema: 'Lido Cinemas', category: 'ambiguous' };
+  const line = listingUrl => reviewBody({ items: [{ ...item, listingUrl }] }).split('\n').find(l => l.startsWith('- **'));
+  assert.equal(line('https://a.com/movies/the-fence'), '- **The Fence** (Lido Cinemas) · [See the listing](https://a.com/movies/the-fence)');
+  assert.match(line('https://a.com/crash-(1996)'), /\(https:\/\/a\.com\/crash-%281996%29\)$/);
+  assert.equal(line(undefined), '- **The Fence** (Lido Cinemas)');
+  assert.equal(line('javascript:alert(1)'), '- **The Fence** (Lido Cinemas)');
 });
 
 test('overrides ignore case and punctuation, and a year is more specific', () => {
