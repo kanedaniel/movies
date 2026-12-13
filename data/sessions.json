@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T23:28:39.247Z",
+  "generatedAt": "2026-12-13T23:37:50.226Z",
   "days": [
     {
       "date": "Monday 14 December 2026",
@@ -158,7 +158,7 @@
               "times": [
                 "10:15am"
               ],
-              "url": "https://www.cinemanova.com.au/films/angel-s-egg",
+              "url": "https://www.cinemanova.com.au/films/angels-egg",
               "overview": "In the ruins of a strange city, a young girl takes care of a large egg she holds carefully in her arms. She bonds with a boy who is searching for a bird he saw in a dream.",
               "posterPath": "https://image.tmdb.org/t/p/w300/dcEUGvckbePFzPKhGXnS9T3kZMG.jpg",
               "rating": 7.693,
@@ -175,7 +175,7 @@
                 "2:20pm",
                 "7:00pm"
               ],
-              "url": "https://www.cinemanova.com.au/films/big-girls-don-t-cry",
+              "url": "https://www.cinemanova.com.au/films/big-girls-dont-cry",
               "overview": "Over one transformative summer in rural New Zealand in 2006, 14-year-old Sid discovers desire, identity, and the internet as she imitates the people she longs to be loved by.",
               "posterPath": "https://image.tmdb.org/t/p/w300/cuChyQhIhDvEBQqqszcAlBlw61H.jpg",
               "rating": 6,
@@ -855,20 +855,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
             },
             {
-              "title": "Focker In-Law",
-              "tags": [],
-              "times": [
-                "10:10am"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114266",
-              "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
-              "rating": 7.063,
-              "year": "2026",
-              "runtime": 105,
-              "trailerUrl": "https://www.youtube.com/watch?v=lfbEM2gKzGE"
-            },
-            {
               "title": "The Uprising",
               "tags": [],
               "times": [
@@ -1296,20 +1282,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
             },
             {
-              "title": "The Uprising",
-              "tags": [],
-              "times": [
-                "10:15am"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/the-uprising",
-              "overview": "As war and plague devastate 14th-century England, a humble peasant ignites a rebellion, uniting an army of commoners to defy the King’s might in a desperate fight for justice and survival.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/7TUl15TOsIvndKlgMWTtLgtEzZP.jpg",
-              "rating": 7.6,
-              "year": "2026",
-              "runtime": 128,
-              "trailerUrl": "https://www.youtube.com/watch?v=Tmf3wFh6Bgc"
-            },
-            {
               "title": "The Incomer",
               "tags": [],
               "times": [
@@ -1395,7 +1367,6 @@
               "title": "Hexed",
               "tags": [],
               "times": [
-                "10:15am",
                 "3:10pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/disneys-hexed",
@@ -2066,22 +2037,6 @@
           "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
           "sessions": [
             {
-              "title": "Museum Alive",
-              "tags": [
-                "3D"
-              ],
-              "times": [
-                "10:20am"
-              ],
-              "url": "https://web.imaxmelbourne.com.au/films/Museum-Alive-3D/HO00000013",
-              "overview": null,
-              "posterPath": null,
-              "rating": null,
-              "year": null,
-              "runtime": null,
-              "trailerUrl": null
-            },
-            {
               "title": "Australia",
               "tags": [
                 "3D"
@@ -2425,7 +2380,7 @@
               "times": [
                 "10:15am"
               ],
-              "url": "https://www.cinemanova.com.au/films/angel-s-egg",
+              "url": "https://www.cinemanova.com.au/films/angels-egg",
               "overview": "In the ruins of a strange city, a young girl takes care of a large egg she holds carefully in her arms. She bonds with a boy who is searching for a bird he saw in a dream.",
               "posterPath": "https://image.tmdb.org/t/p/w300/dcEUGvckbePFzPKhGXnS9T3kZMG.jpg",
               "rating": 7.693,
@@ -2442,7 +2397,7 @@
                 "2:20pm",
                 "7:00pm"
               ],
-              "url": "https://www.cinemanova.com.au/films/big-girls-don-t-cry",
+              "url": "https://www.cinemanova.com.au/films/big-girls-dont-cry",
               "overview": "Over one transformative summer in rural New Zealand in 2006, 14-year-old Sid discovers desire, identity, and the internet as she imitates the people she longs to be loved by.",
               "posterPath": "https://image.tmdb.org/t/p/w300/cuChyQhIhDvEBQqqszcAlBlw61H.jpg",
               "rating": 6,
@@ -3105,20 +3060,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
             },
             {
-              "title": "Focker In-Law",
-              "tags": [],
-              "times": [
-                "10:20am"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114320",
-              "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
-              "rating": 7.063,
-              "year": "2026",
-              "runtime": 105,
-              "trailerUrl": "https://www.youtube.com/watch?v=lfbEM2gKzGE"
-            },
-            {
               "title": "Love Actually",
               "tags": [],
               "times": [
@@ -3145,6 +3086,20 @@
               "year": "2026",
               "runtime": 128,
               "trailerUrl": "https://www.youtube.com/watch?v=Tmf3wFh6Bgc"
+            },
+            {
+              "title": "Focker In-Law",
+              "tags": [],
+              "times": [
+                "10:20am"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114320",
+              "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
+              "rating": 7.063,
+              "year": "2026",
+              "runtime": 105,
+              "trailerUrl": "https://www.youtube.com/watch?v=lfbEM2gKzGE"
             },
             {
               "title": "The Holiday",
@@ -4993,7 +4948,7 @@
               "times": [
                 "10:15am"
               ],
-              "url": "https://www.cinemanova.com.au/films/angel-s-egg",
+              "url": "https://www.cinemanova.com.au/films/angels-egg",
               "overview": "In the ruins of a strange city, a young girl takes care of a large egg she holds carefully in her arms. She bonds with a boy who is searching for a bird he saw in a dream.",
               "posterPath": "https://image.tmdb.org/t/p/w300/dcEUGvckbePFzPKhGXnS9T3kZMG.jpg",
               "rating": 7.693,
@@ -5010,7 +4965,7 @@
                 "2:20pm",
                 "7:00pm"
               ],
-              "url": "https://www.cinemanova.com.au/films/big-girls-don-t-cry",
+              "url": "https://www.cinemanova.com.au/films/big-girls-dont-cry",
               "overview": "Over one transformative summer in rural New Zealand in 2006, 14-year-old Sid discovers desire, identity, and the internet as she imitates the people she longs to be loved by.",
               "posterPath": "https://image.tmdb.org/t/p/w300/cuChyQhIhDvEBQqqszcAlBlw61H.jpg",
               "rating": 6,
@@ -5389,7 +5344,7 @@
               "times": [
                 "8:40pm"
               ],
-              "url": "https://www.cinemanova.com.au/films/pan-s-labyrinth",
+              "url": "https://www.cinemanova.com.au/films/pans-labyrinth",
               "overview": "In post–civil war Spain, 10-year-old Ofelia moves with her pregnant mother to live under the control of her cruel stepfather. Drawn into a mysterious labyrinth, she meets a faun who reveals that she may be a lost princess from an underground kingdom. To return to her true father, she must complete a series of surreal and perilous tasks that blur the line between reality and fantasy.",
               "posterPath": "https://image.tmdb.org/t/p/w300/khBQ6nN5FLfg9XgPXIZDkABJjqo.jpg",
               "rating": 7.769,
@@ -5635,20 +5590,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=bOFRnkiBDO4"
             },
             {
-              "title": "Focker In-Law",
-              "tags": [],
-              "times": [
-                "10:10am"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114350",
-              "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
-              "rating": 7.063,
-              "year": "2026",
-              "runtime": 105,
-              "trailerUrl": "https://www.youtube.com/watch?v=lfbEM2gKzGE"
-            },
-            {
               "title": "The Uprising",
               "tags": [],
               "times": [
@@ -5661,6 +5602,20 @@
               "year": "2026",
               "runtime": 128,
               "trailerUrl": "https://www.youtube.com/watch?v=Tmf3wFh6Bgc"
+            },
+            {
+              "title": "Focker In-Law",
+              "tags": [],
+              "times": [
+                "10:10am"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114350",
+              "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
+              "rating": 7.063,
+              "year": "2026",
+              "runtime": 105,
+              "trailerUrl": "https://www.youtube.com/watch?v=lfbEM2gKzGE"
             },
             {
               "title": "The Muppet Christmas Carol",
@@ -7183,7 +7138,7 @@
               "times": [
                 "3:50pm"
               ],
-              "url": "https://www.cinemanova.com.au/films/it-s-a-wonderful-life",
+              "url": "https://www.cinemanova.com.au/films/its-a-wonderful-life",
               "overview": "George Bailey has spent his entire life giving to the people of Bedford Falls.  All that prevents rich skinflint Mr. Potter from taking over the entire town is George's modest building and loan company.  But on Christmas Eve the business's $8,000 is lost and George's troubles begin.",
               "posterPath": "https://image.tmdb.org/t/p/w300/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
               "rating": 8.28,
@@ -7898,7 +7853,7 @@
               "times": [
                 "6:40pm"
               ],
-              "url": "https://www.cinemanova.com.au/films/it-s-a-wonderful-life",
+              "url": "https://www.cinemanova.com.au/films/its-a-wonderful-life",
               "overview": "George Bailey has spent his entire life giving to the people of Bedford Falls.  All that prevents rich skinflint Mr. Potter from taking over the entire town is George's modest building and loan company.  But on Christmas Eve the business's $8,000 is lost and George's troubles begin.",
               "posterPath": "https://image.tmdb.org/t/p/w300/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
               "rating": 8.28,
@@ -8634,7 +8589,7 @@
               "times": [
                 "1:00pm"
               ],
-              "url": "https://www.cinemanova.com.au/films/it-s-a-wonderful-life",
+              "url": "https://www.cinemanova.com.au/films/its-a-wonderful-life",
               "overview": "George Bailey has spent his entire life giving to the people of Bedford Falls.  All that prevents rich skinflint Mr. Potter from taking over the entire town is George's modest building and loan company.  But on Christmas Eve the business's $8,000 is lost and George's troubles begin.",
               "posterPath": "https://image.tmdb.org/t/p/w300/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
               "rating": 8.28,
@@ -9393,7 +9348,7 @@
               "times": [
                 "1:00pm"
               ],
-              "url": "https://www.cinemanova.com.au/films/it-s-a-wonderful-life",
+              "url": "https://www.cinemanova.com.au/films/its-a-wonderful-life",
               "overview": "George Bailey has spent his entire life giving to the people of Bedford Falls.  All that prevents rich skinflint Mr. Potter from taking over the entire town is George's modest building and loan company.  But on Christmas Eve the business's $8,000 is lost and George's troubles begin.",
               "posterPath": "https://image.tmdb.org/t/p/w300/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
               "rating": 8.28,

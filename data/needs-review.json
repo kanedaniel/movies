@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T23:28:39.247Z",
-  "count": 7,
+  "generatedAt": "2026-12-13T23:37:50.226Z",
+  "count": 6,
   "items": [
     {
       "canonicalTitle": "King of Darkness",
@@ -26,7 +26,8 @@
       ],
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Eclipse Cinema",
-      "scrapedTitle": "King of Darkness – Filmmaker Q&A"
+      "scrapedTitle": "King of Darkness – Filmmaker Q&A",
+      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
     },
     {
       "canonicalTitle": "Home Alone and Home Alone 2: Lost in New York",
@@ -35,7 +36,8 @@
       "topCandidates": [],
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Cinema Nova",
-      "scrapedTitle": "Home Alone and Home Alone 2: Lost in New York"
+      "scrapedTitle": "Home Alone and Home Alone 2: Lost in New York",
+      "listingUrl": "https://www.cinemanova.com.au/films/home-alone-and-home-alone-2-lost-in-new-york"
     },
     {
       "canonicalTitle": "The Fence",
@@ -69,7 +71,8 @@
       ],
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Lido Cinemas",
-      "scrapedTitle": "The Fence"
+      "scrapedTitle": "The Fence",
+      "listingUrl": "https://www.lidocinemas.com.au/movies/the-fence"
     },
     {
       "canonicalTitle": "Royal Opera: Carmen",
@@ -103,33 +106,8 @@
       ],
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Palace Como",
-      "scrapedTitle": "Royal Opera: Carmen"
-    },
-    {
-      "canonicalTitle": "Museum Alive",
-      "category": "no-match",
-      "score": 0.25,
-      "topCandidates": [
-        {
-          "tmdbId": 246818,
-          "title": "David Attenborough's Natural History Museum Alive",
-          "year": "2014",
-          "score": 0.25,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/246818"
-        },
-        {
-          "tmdbId": 1341734,
-          "title": "The Making of David Attenborough's Natural History Museum Alive",
-          "year": "2014",
-          "score": 0.19,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1341734"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "Museum Alive 3D"
+      "scrapedTitle": "Royal Opera: Carmen",
+      "listingUrl": "https://www.palacecinemas.com.au/movies/royal-opera-carmen"
     },
     {
       "canonicalTitle": "Australia",
@@ -163,7 +141,8 @@
       ],
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Imax Melbourne",
-      "scrapedTitle": "Australia 3D"
+      "scrapedTitle": "Australia 3D",
+      "listingUrl": "https://web.imaxmelbourne.com.au/films/Australia-3D/HO00000558"
     },
     {
       "canonicalTitle": "Dune: Part One & Two",
@@ -172,7 +151,8 @@
       "topCandidates": [],
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Imax Melbourne",
-      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE"
+      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE",
+      "listingUrl": "https://web.imaxmelbourne.com.au/films/DUNE-PART-ONE-TWO-DOUBLE-FEATURE/HO00000441"
     }
   ]
 }
