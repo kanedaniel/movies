@@ -390,6 +390,17 @@
     "tmdbId": 982116,
     "fetchedAt": "2026-12-12T07:33:05.662Z"
   },
+  "carol (2015)": {
+    "title": "Carol",
+    "overview": "In 1950s New York, a department-store clerk who dreams of a better life falls for an older, married woman.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/cJeled7EyPdur6TnCA5GYg0UVna.jpg",
+    "rating": 7.5,
+    "year": "2015",
+    "runtime": 118,
+    "trailerUrl": "https://www.youtube.com/watch?v=HmHimbF_2IU",
+    "tmdbId": 258480,
+    "fetchedAt": "2026-12-13T22:38:59.909Z"
+  },
   "chopin": {
     "title": "Chopin",
     "overview": "“Chopin” tells the story of Chopin Wu (played by Liu), who returns home to small-town America where he grew up to amend an estranged relationship with his workaholic father (Dai). With a sudden appearance from his ailing grandmother (Chen), he is confronted by a past he had left behind. In the midst of a health crisis and a broken family, Wu is forced to re-examine old relationships, embrace a heritage he once denied and discover the importance of family and identity.",
@@ -1003,6 +1014,17 @@
     "tmdbId": 1422041,
     "fetchedAt": "2026-12-12T07:33:22.906Z"
   },
+  "little women (2019)": {
+    "title": "Little Women",
+    "overview": "Four sisters come of age in America in the aftermath of the Civil War.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/yn5ihODtZ7ofn8pDYfxCmxh8AXI.jpg",
+    "rating": 7.9,
+    "year": "2019",
+    "runtime": 135,
+    "trailerUrl": "https://www.youtube.com/watch?v=AST2-4db4ic",
+    "tmdbId": 331482,
+    "fetchedAt": "2026-12-13T22:38:35.666Z"
+  },
   "look back": {
     "title": "Look Back",
     "overview": "Popular, outgoing Fujino is celebrated by her classmates for her funny comics in the class newspaper. One day, her teacher asks her to share the space with Kyomoto, a truant recluse whose beautiful artwork sparks a competitive fervor in Fujino. What starts as jealousy transforms when Fujino realizes their shared passion for drawing.",
@@ -1121,6 +1143,17 @@
     "trailerUrl": null,
     "tmdbId": 1728391,
     "fetchedAt": "2026-12-12T07:32:57.161Z"
+  },
+  "meet me in st louis (1944)": {
+    "title": "Meet Me in St. Louis",
+    "overview": "A year in the life of a turn-of-the-century middle class family, leading up to the opening of the 1904 St. Louis World's Fair.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/ekVeUvG81pidsv2LMtWf5yYcNbq.jpg",
+    "rating": 7.017,
+    "year": "1944",
+    "runtime": 114,
+    "trailerUrl": "https://www.youtube.com/watch?v=dLNa7mp0wWo",
+    "tmdbId": 909,
+    "fetchedAt": "2026-12-13T22:38:59.875Z"
   },
   "ningla a-na": {
     "title": "Ningla A-Na",
@@ -1433,6 +1466,17 @@
     "tmdbId": 124310,
     "fetchedAt": "2026-12-12T07:32:57.215Z"
   },
+  "the apartment": {
+    "title": "The Apartment",
+    "overview": "Living high off the glory days of high school, Henry Henderson spends his days online sports betting and living with his grandmother. When she forces Henry to try and get a real job, a mysterious offer appears...",
+    "posterPath": "https://image.tmdb.org/t/p/w300/mYMg1pYwInSanpaPuNJ3jHWLhtW.jpg",
+    "rating": null,
+    "year": "2026",
+    "runtime": 10,
+    "trailerUrl": null,
+    "tmdbId": 1873117,
+    "fetchedAt": "2026-12-13T22:39:19.208Z"
+  },
   "the dance of reality": {
     "title": "The Dance of Reality",
     "overview": "'Having broken away from my illusory self, I was desperately seeking a path and a meaning to life.' This phrase perfectly sums up Alejandro Jodorowsky’s biographical project: reconstituting the incredible adventure of his life. He was born in 1929 Tocopilla, a coastal town on edge of the Chilean desert, where he discovered the fundamentals of reality, as he underwent an unhappy and alienated childhood as part of an uprooted family.",
@@ -1694,6 +1738,17 @@
     "tmdbId": 950028,
     "fetchedAt": "2026-12-12T07:33:22.959Z"
   },
+  "the muppet christmas carol": {
+    "title": "The Muppet Christmas Carol",
+    "overview": "'Tis the season for love, laughter, and one of the most cherished stories of all time! Join Kermit the Frog, Miss Piggy, and all the hilarious Muppets in this merry, magical version of Charles Dickens' classic tale of Ebenezer Scrooge, miser extraordinaire. One fateful Christmas Eve, Scrooge is visited by the Ghosts of Christmas Past, Present and Future. Together with kind, humble Bob Cratchit (Kermit the Frog) and his family, these Spirits open Scrooge's eyes --- and his heart --- to the true meaning of Christmas.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/ssrV29QSVVJuemBHho0Qx7pFYak.jpg",
+    "rating": 7.47,
+    "year": "1992",
+    "runtime": 86,
+    "trailerUrl": "https://www.youtube.com/watch?v=JXaVI60BFJM",
+    "tmdbId": 10437,
+    "fetchedAt": "2026-12-13T22:39:19.157Z"
+  },
   "the muppet christmas carol (1992)": {
     "title": "The Muppet Christmas Carol",
     "overview": "'Tis the season for love, laughter, and one of the most cherished stories of all time! Join Kermit the Frog, Miss Piggy, and all the hilarious Muppets in this merry, magical version of Charles Dickens' classic tale of Ebenezer Scrooge, miser extraordinaire. One fateful Christmas Eve, Scrooge is visited by the Ghosts of Christmas Past, Present and Future. Together with kind, humble Bob Cratchit (Kermit the Frog) and his family, these Spirits open Scrooge's eyes --- and his heart --- to the true meaning of Christmas.",
@@ -1704,6 +1759,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=JXaVI60BFJM",
     "tmdbId": 10437,
     "fetchedAt": "2026-12-12T07:33:05.726Z"
+  },
+  "the nightmare before christmas": {
+    "title": "The Nightmare Before Christmas",
+    "overview": "Tired of scaring humans every October 31 with the same old bag of tricks, Jack Skellington, the spindly Pumpkin King of Halloween Town, kidnaps Santa Claus and plans to deliver shrunken heads and other ghoulish gifts to children on Christmas morning in his place. But, as the holiday approaches, Jack's rag-doll girlfriend Sally tries to foil his well-meaning yet misguided plans.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
+    "rating": 7.859,
+    "year": "1993",
+    "runtime": 76,
+    "trailerUrl": "https://www.youtube.com/watch?v=IoYahD_xNR0",
+    "tmdbId": 9479,
+    "fetchedAt": "2026-12-13T22:39:19.112Z"
   },
   "the odyssey": {
     "title": "The Odyssey",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T09:11:47.542Z",
+  "generatedAt": "2026-12-13T22:40:54.672Z",
   "count": 13,
   "items": [
     {
@@ -37,6 +37,32 @@
       "scrapedTitle": "The Grapes of Wrath"
     },
     {
+      "canonicalTitle": "King of Darkness",
+      "category": "no-match",
+      "score": 0.48,
+      "topCandidates": [
+        {
+          "tmdbId": 1099276,
+          "title": "The King of Kita: Roar of Darkness",
+          "year": "1997",
+          "score": 0.48,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1099276"
+        },
+        {
+          "tmdbId": 857150,
+          "title": "The King of Minami: Agent of Darkness",
+          "year": "2005",
+          "score": 0.44,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/857150"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Eclipse Cinema",
+      "scrapedTitle": "King of Darkness – Filmmaker Q&A"
+    },
+    {
       "canonicalTitle": "The Witches",
       "category": "ambiguous",
       "score": 1,
@@ -69,32 +95,6 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Eclipse Cinema",
       "scrapedTitle": "The Witches"
-    },
-    {
-      "canonicalTitle": "King of Darkness",
-      "category": "no-match",
-      "score": 0.48,
-      "topCandidates": [
-        {
-          "tmdbId": 1099276,
-          "title": "The King of Kita: Roar of Darkness",
-          "year": "1997",
-          "score": 0.48,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1099276"
-        },
-        {
-          "tmdbId": 857150,
-          "title": "The King of Minami: Agent of Darkness",
-          "year": "2005",
-          "score": 0.44,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/857150"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Eclipse Cinema",
-      "scrapedTitle": "King of Darkness – Filmmaker Q&A"
     },
     {
       "canonicalTitle": "Golden Boy: NT Live",
@@ -158,40 +158,6 @@
       "scrapedTitle": "The Fence"
     },
     {
-      "canonicalTitle": "Royal Ballet: The Nutcracker",
-      "category": "ambiguous",
-      "score": 0.87,
-      "topCandidates": [
-        {
-          "tmdbId": 1300037,
-          "title": "The Royal Ballet: The Nutcracker",
-          "year": "2024",
-          "score": 0.87,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1300037"
-        },
-        {
-          "tmdbId": 1213631,
-          "title": "The Royal Ballet: The Nutcracker",
-          "year": "2021",
-          "score": 0.87,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1213631"
-        },
-        {
-          "tmdbId": 1011386,
-          "title": "The Royal Ballet: The Nutcracker",
-          "year": "2022",
-          "score": 0.87,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1011386"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Palace Como",
-      "scrapedTitle": "Royal Ballet: The Nutcracker"
-    },
-    {
       "canonicalTitle": "Royal Opera: Carmen",
       "category": "low-confidence",
       "score": 0.75,
@@ -224,6 +190,40 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Palace Como",
       "scrapedTitle": "Royal Opera: Carmen"
+    },
+    {
+      "canonicalTitle": "Royal Ballet: The Nutcracker",
+      "category": "ambiguous",
+      "score": 0.87,
+      "topCandidates": [
+        {
+          "tmdbId": 1300037,
+          "title": "The Royal Ballet: The Nutcracker",
+          "year": "2024",
+          "score": 0.87,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1300037"
+        },
+        {
+          "tmdbId": 1213631,
+          "title": "The Royal Ballet: The Nutcracker",
+          "year": "2021",
+          "score": 0.87,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1213631"
+        },
+        {
+          "tmdbId": 1011386,
+          "title": "The Royal Ballet: The Nutcracker",
+          "year": "2022",
+          "score": 0.87,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1011386"
+        }
+      ],
+      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
+      "cinema": "Palace Como",
+      "scrapedTitle": "Royal Ballet: The Nutcracker"
     },
     {
       "canonicalTitle": "Black Christmas",
