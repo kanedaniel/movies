@@ -2,7 +2,7 @@
 
 A single page showing session times across Melbourne cinemas, with film details from TMDB.
 
-**Cinemas:** ACMI, The Astor, Brunswick Picture House, Cinema Nova, Coburg Drive-In, Eclipse, Hoyts Melbourne Central, IMAX Melbourne, Lido, Palace Como, Palace Kino, Palace Westgarth, Pentridge, Sun Theatre.
+**Cinemas:** ACMI, The Astor, Brunswick Picture House, Cinema Nova, Coburg Drive-In, Eclipse, Hoyts Melbourne Central, IMAX Melbourne, Lido, Palace Como, Palace Kino, Palace Westgarth, Pentridge, Sun Theatre, Thornbury Picture House.
 
 ## How it works
 

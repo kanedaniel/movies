@@ -407,15 +407,18 @@ async function scrapeACMI(page, targetDate) {
   return { cinema: 'ACMI', url: websiteUrl, sessions };
 }
 
-// The full programme lists every day on one page, so load it once for the week.
-let brunswickProgramme = null;
-async function loadBrunswickProgramme(page, url) {
+// Brunswick and Thornbury have the same owners and the same website. The full
+// programme lists every day on one page, so load it once per cinema for the week.
+const pictureHouseProgrammes = new Map(); // programme URL -> Promise
+async function loadPictureHouseProgramme(page, url) {
   await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
   // The site sometimes serves its home page (today only) or fills in late.
   // Several day headings with films under them means the programme is there.
+  // They must be different days: the home page shows today more than once.
   await page.waitForFunction(() =>
-    [...document.querySelectorAll('.text-h6')]
-      .filter(h => h.nextElementSibling?.querySelector('.poster-title')).length >= 3,
+    new Set([...document.querySelectorAll('.text-h6')]
+      .filter(h => h.nextElementSibling?.querySelector('.poster-title'))
+      .map(h => h.textContent.replace(/\s+/g, ' ').trim())).size >= 3,
   { timeout: 30000, polling: 500 }); // the default polling pauses in background tabs
   await sleep(2000);
 
@@ -436,11 +439,12 @@ async function loadBrunswickProgramme(page, url) {
     })));
 }
 
-async function scrapeBrunswickPictureHouse(page, targetDate) {
-  const url = 'https://www.brunswickpicturehouse.com.au/full-programme/';
-  brunswickProgramme = brunswickProgramme ||
-    loadBrunswickProgramme(page, url).catch(e => { brunswickProgramme = null; throw e; });
-  const programme = await brunswickProgramme;
+async function scrapePictureHouse(page, targetDate, cinema, url) {
+  if (!pictureHouseProgrammes.has(url)) {
+    pictureHouseProgrammes.set(url, loadPictureHouseProgramme(page, url)
+      .catch(e => { pictureHouseProgrammes.delete(url); throw e; }));
+  }
+  const programme = await pictureHouseProgrammes.get(url);
 
   // Day headings read "Today Sat, Dec 12, 2026" or "Mon, Dec 14, 2026"
   const [year, month, day] = targetDate.split('-').map(Number);
@@ -448,7 +452,17 @@ async function scrapeBrunswickPictureHouse(page, targetDate) {
     timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
   });
   const sessions = programme.filter(d => d.heading.includes(heading)).flatMap(d => d.films);
-  return { cinema: 'Brunswick Picture House', url, sessions };
+  return { cinema, url, sessions };
+}
+
+async function scrapeBrunswickPictureHouse(page, targetDate) {
+  return scrapePictureHouse(page, targetDate, 'Brunswick Picture House',
+    'https://www.brunswickpicturehouse.com.au/full-programme/');
+}
+
+async function scrapeThornburyPictureHouse(page, targetDate) {
+  return scrapePictureHouse(page, targetDate, 'Thornbury Picture House',
+    'https://www.thornburypicturehouse.com.au/full-programme/');
 }
 
 async function scrapeEclipse(page, targetDate) {
@@ -1200,6 +1214,7 @@ function lookup(parsed, rawTitle, cinema) {
 const SCRAPERS = [
   ['ACMI', scrapeACMI, 'https://www.acmi.net.au/whats-on/'],
   ['Brunswick Picture House', scrapeBrunswickPictureHouse, 'https://www.brunswickpicturehouse.com.au/'],
+  ['Thornbury Picture House', scrapeThornburyPictureHouse, 'https://www.thornburypicturehouse.com.au/'],
   ['Eclipse Cinema', scrapeEclipse, 'https://eclipse-cinema.com.au/session-time/'],
   ['Cinema Nova', scrapeCinemaNova, 'https://www.cinemanova.com.au/'],
   ['Lido Cinemas', scrapeLido, 'https://www.lidocinemas.com.au/now-showing'],
