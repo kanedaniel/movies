@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T23:19:30.791Z",
+  "generatedAt": "2026-12-13T23:22:27.762Z",
   "days": [
     {
       "date": "Monday 14 December 2026",
@@ -2068,22 +2068,6 @@
           "cinema": "Imax Melbourne",
           "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
           "sessions": [
-            {
-              "title": "Museum Alive",
-              "tags": [
-                "3D"
-              ],
-              "times": [
-                "10:20am"
-              ],
-              "url": "https://web.imaxmelbourne.com.au/films/Museum-Alive-3D/HO00000013",
-              "overview": null,
-              "posterPath": null,
-              "rating": null,
-              "year": null,
-              "runtime": null,
-              "trailerUrl": null
-            },
             {
               "title": "Australia",
               "tags": [
