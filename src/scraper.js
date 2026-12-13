@@ -1040,8 +1040,13 @@ async function scrapeCoburgDriveIn(page, targetDate) {
   const sessions = [];
   const url = 'https://www.flicks.com.au/cinema/village-cinemas-coburg-drive-in/';
   
-  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  const response = await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
   await sleep(2000);
+
+  // No dates at all means the page didn't load, not that nothing is on
+  if (!await page.$('.times-calendar__el')) {
+    throw new Error(`no dates on the Flicks page (status ${response?.status()}, "${await page.title()}")`);
+  }
   
   // Parse target date to find the right tab to click
   const [year, month, day] = targetDate.split('-').map(Number);
