@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T12:16:57.003Z",
+  "generatedAt": "2026-12-14T12:35:36.329Z",
   "count": 1,
   "items": [
     {
@@ -24,7 +24,6 @@
           "url": "https://www.themoviedb.org/movie/857150"
         }
       ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
       "cinema": "Eclipse Cinema",
       "scrapedTitle": "King of Darkness – Filmmaker Q&A",
       "listingUrl": "https://eclipse-cinema.com.au/session-time/"
