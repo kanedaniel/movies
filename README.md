@@ -23,7 +23,8 @@ When the matcher isn't sure, it lists the film in the "Films to check" issue, wh
 
 ## When something breaks
 
-- **One cinema fails:** its last good times stay up with a note. After about a day and a half of nothing, a "cinema scraper has stopped working" issue opens.
+- **One cinema fails:** its last good times stay up with a note. After about a day and a half of failing, even for only some days of the week, a "cinema scraper has stopped working" issue opens.
+- **TMDB fails:** films keep the details they had last time. After three runs a "film details aren't loading" issue opens.
 - **Most cinemas fail:** nothing is saved, and the job fails so GitHub sends an email.
 - **The live site goes blank:** about every hour another Action (`.github/workflows/check-site.yml`) looks at the live site. If the listings are blank or broken it has GitHub publish the site again, and if that doesn't work a "site is down" issue opens.
 - **The job stops running:** the page says when times were last updated, and never shows a past day as today.
