@@ -319,94 +319,48 @@ async function openPage(page, url, { listings, timeout = 60000 } = {}) {
   }
 }
 
-async function scrapeACMI(page, targetDate) {
-  const sessions = [];
-  
-  const apiUrl = `https://admin.acmi.net.au/api/v2/calendar/by-day/?date=${targetDate}`;
-  const websiteUrl = `https://www.acmi.net.au/whats-on/?what=film&when_start=${targetDate}&when_end=${targetDate}`;
+// Some sites list the whole week on one page. Loads it once, the first time any
+// day asks, and shares it between them. A failed load is forgotten, so that
+// retrying means something.
+const weekPages = new Map(); // address -> Promise
+function loadOnce(url, load) {
+  if (!weekPages.has(url)) {
+    weekPages.set(url, load().catch(e => { weekPages.delete(url); throw e; }));
+  }
+  return weekPages.get(url);
+}
 
-  const response = await fetchWithRetry(apiUrl, {
+// ACMI's calendar, as data: { occurrences: [{ date, occurrences: [event, ...] }, ...] }
+// from the given day to about a month on. Days ACMI is closed are left out.
+// Anything else means it has changed, which mustn't pass for a day with no films.
+async function scrapeACMI(page, targetDate) {
+  const url = `https://www.acmi.net.au/whats-on/?what=film&when_start=${targetDate}&when_end=${targetDate}`;
+  const response = await fetchWithRetry(`https://admin.acmi.net.au/api/v2/calendar/by-day/?date=${targetDate}`, {
     headers: { 'User-Agent': USER_AGENT }
   });
-  
-  const json = await response.json();
-  
-  // Handle both array and object responses
-  let data = json;
-  if (!Array.isArray(json)) {
-    // Try common wrapper keys
-    data = json.occurrences || json.data || json.results || json.items || json.events || [];
-  }
-  
-  if (!Array.isArray(data)) {
-    return { cinema: 'ACMI', url: websiteUrl, sessions };
-  }
+  const days = (await response.json())?.occurrences;
 
-  // Flatten nested structure - data may be [{date, occurrences: [...]}]
-  let items = data;
-  if (data.length > 0 && data[0].occurrences && Array.isArray(data[0].occurrences)) {
-    // Only take occurrences from target date
-    const targetData = data.find(d => d.date === targetDate);
-    items = targetData?.occurrences || [];
-  }
-  
-  // Group sessions by film title
-  const filmMap = new Map();
-  
-  for (const item of items) {
-    // Check for film type in various places
-    const eventType = item.event_type?.name || item.event?.event_type?.name || item.type || '';
-    
-    // Skip non-films (but if type is unknown/empty, include it)
-    if (eventType && eventType !== 'Film') continue;
-    
-    // Double-check the date matches target
-    if (item.start_datetime) {
-      const itemDate = item.start_datetime.split('T')[0];
-      if (itemDate !== targetDate) continue;
-    }
-    
-    const title = item.event?.title || item.title;
-    if (!title) continue;
-    
-    // Extract time from start_datetime (e.g., "2025-12-30T16:00:00+11:00")
-    // Parse directly from the string to avoid timezone conversion
-    let time = 'See website';
-    if (item.start_datetime) {
-      const timeMatch = item.start_datetime.match(/T(\d{2}):(\d{2})/);
-      if (timeMatch) {
-        const hours = parseInt(timeMatch[1], 10);
-        const mins = parseInt(timeMatch[2], 10);
-        const ampm = hours >= 12 ? 'pm' : 'am';
-        const hour12 = hours % 12 || 12;
-        time = mins > 0 ? `${hour12}:${mins.toString().padStart(2, '0')}${ampm}` : `${hour12}${ampm}`;
-      }
-    }
-    
-    // Build URL
-    const filmUrl = item.event?.url 
-      ? `https://www.acmi.net.au${item.event.url}` 
-      : websiteUrl;
-    
-    if (filmMap.has(title)) {
-      filmMap.get(title).times.push(time);
-    } else {
-      filmMap.set(title, {
-        title,
-        times: [time],
-        url: filmUrl
-      });
-    }
-  }
-  
-  filmMap.forEach(film => sessions.push(film));
+  const isFilm = o => o.event?.event_type?.name === 'Film';
+  const known = Array.isArray(days) &&
+    days.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d.date) && Array.isArray(d.occurrences)) &&
+    days.flatMap(d => d.occurrences).filter(isFilm)
+      .every(o => o.event.title && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(o.start_datetime));
+  if (!known) throw new Error("ACMI's calendar isn't in the form expected");
+  if (!days.some(d => d.occurrences.some(isFilm))) throw new Error("ACMI's calendar has no films for a month");
 
-  return { cinema: 'ACMI', url: websiteUrl, sessions };
+  const films = new Map();
+  for (const o of days.find(d => d.date === targetDate)?.occurrences.filter(isFilm) || []) {
+    const [date, time] = o.start_datetime.split('T'); // already Melbourne time
+    if (date !== targetDate) continue;
+    const { title, url: path } = o.event;
+    if (!films.has(title)) films.set(title, { title, times: [], url: path ? `https://www.acmi.net.au${path}` : url });
+    films.get(title).times.push(time.slice(0, 5));
+  }
+  return { cinema: 'ACMI', url, sessions: [...films.values()] };
 }
 
 // Brunswick and Thornbury have the same owners and the same website. The full
 // programme lists every day on one page, so load it once per cinema for the week.
-const pictureHouseProgrammes = new Map(); // programme URL -> Promise
 async function loadPictureHouseProgramme(page, url) {
   await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
   // The site sometimes serves its home page (today only) or fills in late.
@@ -437,11 +391,7 @@ async function loadPictureHouseProgramme(page, url) {
 }
 
 async function scrapePictureHouse(page, targetDate, cinema, url) {
-  if (!pictureHouseProgrammes.has(url)) {
-    pictureHouseProgrammes.set(url, loadPictureHouseProgramme(page, url)
-      .catch(e => { pictureHouseProgrammes.delete(url); throw e; }));
-  }
-  const programme = await pictureHouseProgrammes.get(url);
+  const programme = await loadOnce(url, () => loadPictureHouseProgramme(page, url));
 
   // Day headings read "Today Sat, Dec 12, 2026" or "Mon, Dec 14, 2026"
   const [year, month, day] = targetDate.split('-').map(Number);
@@ -464,125 +414,84 @@ async function scrapeThornburyPictureHouse(page, targetDate) {
 
 async function scrapeEclipse(page, targetDate) {
   const url = 'https://eclipse-cinema.com.au/session-time/';
-  
-  // Build date string in Eclipse format: "Mon-05-Jan"
+
+  const films = await loadOnce(url, async () => {
+    await openPage(page, url, { listings: '[class*="veezi-f-date-"]', timeout: 90000 });
+    return page.evaluate(() => [...document.querySelectorAll('[class*="veezi-f-date-"]')].map(entry => ({
+      title: entry.querySelector('.veezi-filter-film-title')?.textContent.trim(),
+      sessions: [...entry.querySelectorAll('a.veezi-time, p.veezi-soldout')].map(el => ({
+        day: el.className, // ends with the day, like "veezi-time-ST00000570-Sat-19-Dec"
+        time: (el.querySelector('p') || el).textContent.trim()
+      }))
+    })));
+  });
+
   const [year, month, day] = targetDate.split('-').map(Number);
-  const targetDateObj = new Date(year, month - 1, day);
-  const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  
-  const eclipseDateStr = `${dayNames[targetDateObj.getDay()]}-${String(day).padStart(2, '0')}-${monthNames[month - 1]}`;
-  
-  await openPage(page, url, { listings: '[class*="veezi-f-date-"]', timeout: 90000 });
-  
-  const films = await page.evaluate((dateStr) => {
-    const items = [];
-    
-    // Find all film entries that have screenings on the target date
-    const filmEntries = document.querySelectorAll(`.veezi-f-date-${dateStr}`);
-    
-    filmEntries.forEach(entry => {
-      // Get title
-      const titleEl = entry.querySelector('.veezi-filter-film-title');
-      const title = titleEl?.textContent?.trim();
-      if (!title) return;
-      
-      // Get times for this specific date
-      const times = [];
-      const timeLinks = entry.querySelectorAll(`a.veezi-time[class*="-${dateStr}"], p.veezi-soldout[class*="-${dateStr}"]`);
-      
-      timeLinks.forEach(link => {
-        const timeEl = link.querySelector('p') || link;
-        const time = timeEl?.textContent?.trim();
-        if (time && /^\d{1,2}:\d{2}$/.test(time)) {
-          times.push(time);
-        }
-      });
-      
-      if (times.length > 0) {
-        items.push({
-          title,
-          times,
-          url: 'https://eclipse-cinema.com.au/session-time/'
-        });
-      }
-    });
-    
-    return items;
-  }, eclipseDateStr);
-  
-  return { cinema: 'Eclipse Cinema', url, sessions: films };
+  const part = options => new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
+  const label = `-${part({ weekday: 'short' })}-${String(day).padStart(2, '0')}-${part({ month: 'short' })}`;
+
+  const sessions = films.map(({ title, sessions }) => ({
+    title,
+    times: sessions.filter(s => s.day.includes(label) && /^\d{1,2}:\d{2}$/.test(s.time)).map(s => s.time),
+    url
+  })).filter(f => f.title && f.times.length);
+  return { cinema: 'Eclipse Cinema', url, sessions };
 }
 
+// Cinema Nova has a page for each date, addressed by when that day starts in
+// Melbourne. It says the date at the top and again on every film.
 async function scrapeCinemaNova(page, targetDate) {
-  // Build URL based on target date
-  const [year, month, day] = targetDate.split('-').map(Number);
-  const targetDateObj = new Date(year, month - 1, day);
-  const today = new Date();
-  const melbourneToday = new Date(today.toLocaleString('en-US', { timeZone: 'Australia/Melbourne' }));
-  melbourneToday.setHours(0, 0, 0, 0);
-  
-  const diffDays = Math.round((targetDateObj - melbourneToday) / (1000 * 60 * 60 * 24));
-  
-  let daySlug;
-  if (diffDays === 0) {
-    daySlug = 'today';
-  } else {
-    // Use lowercase day name (e.g., "monday", "tuesday")
-    daySlug = targetDateObj.toLocaleDateString('en-AU', { weekday: 'long' }).toLowerCase();
-  }
-  
-  const url = `https://www.cinemanova.com.au/films-${daySlug}-after-0:00`;
-  
+  const midnight = ['+11:00', '+10:00'].map(offset => new Date(`${targetDate}T00:00:00${offset}`))
+    .find(d => d.toLocaleTimeString('en-GB', { timeZone: 'Australia/Melbourne' }) === '00:00:00');
+  const url = `https://www.cinemanova.com.au/films-by-date-${midnight / 1000}`;
   await openPage(page, url);
-  
-  // Cinema Nova has a table with time | title format
-  const films = await page.evaluate(() => {
-    const items = [];
-    const filmMap = new Map();
-    
-    // Find the session table - it has rows with time and title
-    const rows = document.querySelectorAll('tr, table tr');
-    
-    rows.forEach(row => {
-      const cells = row.querySelectorAll('td');
-      if (cells.length >= 2) {
-        // First cell is time link, second is title
-        const timeCell = cells[0];
-        const titleCell = cells[1];
-        
-        const timeLink = timeCell.querySelector('a');
-        const time = timeLink?.textContent?.trim() || timeCell.textContent?.trim();
-        const title = titleCell.textContent?.trim();
-        
-        // Validate time format
-        if (time && title && /^\d{1,2}:\d{2}$/.test(time)) {
-          if (filmMap.has(title)) {
-            filmMap.get(title).times.push(time);
-          } else {
-            filmMap.set(title, {
-              title,
-              times: [time],
-              url: `https://www.cinemanova.com.au/films/${title.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
-            });
-          }
-        }
-      }
-    });
-    
-    // Convert map to array
-    filmMap.forEach(film => items.push(film));
-    return items;
-  });
-  
-  return { cinema: 'Cinema Nova', url, sessions: films };
+
+  const { heading, films } = await page.evaluate(() => ({
+    heading: [...document.querySelectorAll('h3')].map(h => h.textContent.trim()).find(t => /^Films showing/i.test(t)),
+    films: [...document.querySelectorAll('.movie-area')].map(film => ({
+      title: film.querySelector('.film-title')?.textContent.trim(),
+      url: film.querySelector('.film-title')?.href,
+      days: [...film.querySelectorAll('.start-times')].map(day => ({
+        date: day.querySelector('.start-times-date')?.textContent.trim(),
+        times: [...day.querySelectorAll('.showtime')].map(a => a.querySelector('p')?.textContent.trim())
+      }))
+    }))
+  }));
+
+  // Dates read "Wednesday, 16th December"
+  const day = Number(targetDate.slice(8));
+  const part = options => midnight.toLocaleDateString('en-AU', { timeZone: 'Australia/Melbourne', ...options });
+  const isTarget = text => new RegExp(`\\b${part({ weekday: 'long' })},? ${day}(?:st|nd|rd|th) ${part({ month: 'long' })}\\b`, 'i').test(text);
+  if (!isTarget(heading)) throw new Error(`asked for ${targetDate} but the page says "${heading}"`);
+
+  const sessions = films.map(({ title, url, days }) => ({
+    title,
+    url,
+    times: days.filter(d => isTarget(d.date)).flatMap(d => d.times).filter(t => /^\d{1,2}:\d{2}$/.test(t))
+  })).filter(f => f.title && f.times.length);
+  // Today's films stay on the page without times once they've all started
+  if (films.length && !sessions.length && targetDate !== getMelbourneDateStr(0)) {
+    throw new Error(`no times found for any of ${films.length} films`);
+  }
+  return { cinema: 'Cinema Nova', url, sessions };
 }
 
 async function scrapeLido(page, targetDate) {
   const base = 'https://www.lidocinemas.com.au/now-showing';
   const url = targetDate === getMelbourneDateStr(0) ? base : `${base}/${targetDate}`;
 
-  await openPage(page, url);
+  await openPage(page, url, { listings: 'a[href^="/now-showing"]' });
+
+  // The row of days marks the one being shown. A day that isn't in the row has
+  // no sessions, and the page falls back to "All Films"
+  const day = await page.evaluate(path => {
+    const links = [...document.querySelectorAll('a.btn-primary[href^="/now-showing"]')];
+    if (!links.some(a => a.classList.contains('Selected'))) return 'unknown';
+    const link = links.find(a => a.getAttribute('href') === path);
+    return !link ? 'missing' : link.classList.contains('Selected') ? 'selected' : 'not selected';
+  }, new URL(url).pathname);
+  if (day === 'missing') return { cinema: 'Lido Cinemas', url, sessions: [] };
+  if (day !== 'selected') throw new Error(`asked for ${targetDate} but the page doesn't show it as the day selected`);
 
   const sessions = await page.evaluate(() =>
     [...document.querySelectorAll('a.sessions-link[data-name]')].map(link => ({
@@ -781,164 +690,66 @@ async function scrapePentridge(page, targetDate) {
   );
 }
 
-// Helper function to extract Palace cinema data from __NEXT_DATA__
+// Palace's pages carry every session as data, for the whole week and beyond
 async function scrapePalaceFromNextData(page, targetDate, cinemaName, url) {
-  await openPage(page, url);
+  const { cinemaId, movies } = await loadOnce(url, async () => {
+    await openPage(page, url, { listings: '#__NEXT_DATA__' });
+    const data = await page.evaluate(() => {
+      const { cinema, sessions } = JSON.parse(document.getElementById('__NEXT_DATA__').textContent).props.pageProps;
+      return { cinemaId: cinema?.cinemaId, movies: sessions };
+    });
+    if (!data.cinemaId || !data.movies?.length) throw new Error('no films on the page for any day');
+    return data;
+  });
 
-  const result = await page.evaluate((targetDateStr) => {
-    const items = [];
-    
-    // Find __NEXT_DATA__ script tag
-    const nextDataScript = document.getElementById('__NEXT_DATA__');
-    if (!nextDataScript) {
-      return { error: 'No __NEXT_DATA__ found' };
-    }
-    
-    try {
-      const data = JSON.parse(nextDataScript.textContent);
-      
-      const cinemaId = data?.props?.pageProps?.cinema?.cinemaId;
-      
-      if (!cinemaId) {
-        return { error: 'Could not determine cinema ID' };
-      }
-      
-      const movies = data?.props?.pageProps?.sessions || [];
-      if (!movies.length) return { error: 'no films on the page for any day' };
-      
-      movies.forEach(movie => {
-        const title = movie.title;
-        const slug = movie.slug;
-        if (!title) return;
-        
-        // Filter sessions for target date and this cinema
-        const targetSessions = (movie.sessions || []).filter(session => {
-          // Date is stored as UTC but represents local time
-          // e.g., "2026-01-01T10:00:00.000Z" means 10:00am Melbourne time
-          const sessionDate = session.date?.substring(0, 10); // Get YYYY-MM-DD
-          const matchesCinema = session.cinemaId === cinemaId;
-          return sessionDate === targetDateStr && matchesCinema;
-        });
-        
-        if (targetSessions.length > 0) {
-          // Extract times (the hour:minute from the ISO string)
-          const times = targetSessions.map(session => {
-            // "2026-01-01T10:00:00.000Z" -> "10:00"
-            const timeStr = session.date?.substring(11, 16); // "HH:MM"
-            const [hours, minutes] = timeStr.split(':');
-            const hour = parseInt(hours, 10);
-            const ampm = hour >= 12 ? 'pm' : 'am';
-            const hour12 = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
-            return `${hour12}:${minutes}${ampm}`;
-          });
-          
-          items.push({
-            title,
-            times,
-            url: `https://www.palacecinemas.com.au/movies/${slug}`
-          });
-        }
-      });
-    } catch (e) {
-      return { error: e.message };
-    }
-    
-    return { items };
-  }, targetDate);
-  
-  if (result.error) throw new Error(result.error);
-
-  return { cinema: cinemaName, url, sessions: result.items };
+  const sessions = movies.map(movie => ({
+    title: movie.title,
+    // "2026-01-01T10:00:00.000Z" means 10:00am in Melbourne, whatever the Z says
+    times: (movie.sessions || [])
+      .filter(s => s.cinemaId === cinemaId && s.date?.startsWith(targetDate))
+      .map(s => s.date.slice(11, 16)),
+    url: `https://www.palacecinemas.com.au/movies/${movie.slug}`
+  })).filter(f => f.title && f.times.length);
+  return { cinema: cinemaName, url, sessions };
 }
 
 async function scrapeSunTheatre(page, targetDate) {
   const url = 'https://suntheatre.com.au/now-playing/';
-  
-  // Build date string in Sun Theatre format: "Thu 1st Jan:" (no year, with colon)
-  const [year, month, day] = targetDate.split('-').map(Number);
-  const targetDateObj = new Date(year, month - 1, day);
-  const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const suffix = (day === 1 || day === 21 || day === 31) ? 'st' : 
-                 (day === 2 || day === 22) ? 'nd' : 
-                 (day === 3 || day === 23) ? 'rd' : 'th';
-  const dateStr = `${dayNames[targetDateObj.getDay()]} ${day}${suffix} ${months[month - 1]}:`;
 
-  await openPage(page, url, { listings: '.wpcinema_allshowing_movie' });
-  
-  const films = await page.evaluate((dateStr) => {
-    const items = [];
-    
-    document.querySelectorAll('.wpcinema_allshowing_movie').forEach(movieDiv => {
-      // Get title
-      const titleEl = movieDiv.querySelector('.movietitle a');
-      if (!titleEl) return;
-      
-      // Get text content but exclude the rating span
-      let title = '';
-      titleEl.childNodes.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE) {
-          title += node.textContent;
-        }
+  const films = await loadOnce(url, async () => {
+    await openPage(page, url, { listings: '.wpcinema_allshowing_movie' });
+    return page.evaluate(() => {
+      const ownText = el => [...(el?.childNodes || [])].filter(n => n.nodeType === Node.TEXT_NODE).map(n => n.textContent).join('').trim();
+      const FILM = '.wpcinema_allshowing_movie';
+      return [...document.querySelectorAll(FILM)].map(film => {
+        // Films end up nested inside the one before, so only take what's this film's own
+        const own = selector => [...film.querySelectorAll(selector)].filter(el => el.closest(FILM) === film);
+        const link = own('.movietitle a')[0];
+        return {
+          title: ownText(link), // without the rating, which is in a tag of its own
+          url: link?.getAttribute('href') || '',
+          days: own('.wpc-sessions .wpc-session-wrap').map(wrap => ({
+            label: wrap.querySelector('.wpc-movie-label')?.textContent.trim() || '',
+            // A time is in a link, or straight in the tag once it's closed. Icons can follow it
+            times: [...wrap.querySelectorAll('.wpc-session-times span[class^="wpcinema_session"]')]
+              .map(el => (el.querySelector('a') || el).childNodes[0]?.textContent.trim() || '')
+          }))
+        };
       });
-      title = title.trim();
-      if (!title) return;
-      
-      // Get movie URL
-      const movieUrl = titleEl.getAttribute('href') || '';
-      
-      // Find target date's session wrap - must be inside .wpc-sessions
-      const sessionsContainer = movieDiv.querySelector('.wpc-sessions');
-      if (!sessionsContainer) return; // Skip items without session times (special events)
-      
-      const sessionWraps = sessionsContainer.querySelectorAll('.wpc-session-wrap');
-      let targetTimes = [];
-      let foundDate = false;
-      
-      sessionWraps.forEach(wrap => {
-        const dateLabel = wrap.querySelector('.wpc-movie-label');
-        if (!dateLabel) return;
-        
-        const dateText = dateLabel.textContent?.trim() || '';
-        // Check if this matches target date (dateText is like "Wed 31st Dec 2025:")
-        if (dateText.startsWith(dateStr)) {
-          foundDate = true;
-          // Get all times from this wrap ONLY
-          const timesDiv = wrap.querySelector('.wpc-session-times');
-          if (timesDiv) {
-            timesDiv.querySelectorAll('span[class^="wpcinema_session"]').forEach(span => {
-              // Time is either in an <a> or directly in the span (if closed)
-              const link = span.querySelector('a');
-              let timeText = '';
-              if (link) {
-                // Get just the time, not the category icons
-                timeText = link.childNodes[0]?.textContent?.trim() || '';
-              } else {
-                // Session closed - get text from span
-                timeText = span.childNodes[0]?.textContent?.trim() || '';
-              }
-              if (timeText && /^\d{1,2}:\d{2}(am|pm)$/i.test(timeText)) {
-                targetTimes.push(timeText);
-              }
-            });
-          }
-        }
-      });
-      
-      // Only add films that have sessions on target date
-      if (foundDate && targetTimes.length > 0) {
-        items.push({
-          title,
-          times: targetTimes,
-          url: movieUrl
-        });
-      }
     });
-    
-    return items;
-  }, dateStr);
+  });
 
-  return { cinema: 'Sun Theatre', url, sessions: films };
+  // Days read "Wed 31st Dec 2025:"
+  const [year, month, day] = targetDate.split('-').map(Number);
+  const part = options => new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
+  const label = new RegExp(`^${part({ weekday: 'short' })} ${day}(?:st|nd|rd|th) ${part({ month: 'short' })}\\b`);
+
+  const sessions = films.map(({ title, url, days }) => ({
+    title,
+    url,
+    times: days.filter(d => label.test(d.label)).flatMap(d => d.times).filter(t => /^\d{1,2}:\d{2}(am|pm)$/i.test(t))
+  })).filter(f => f.title && f.times.length);
+  return { cinema: 'Sun Theatre', url, sessions };
 }
 
 // IMAX's site loads each day's sessions as data when its date tab is clicked.

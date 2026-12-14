@@ -20,6 +20,7 @@ Session times for 15 Melbourne cinemas on one static page. README.md explains ho
 - Tests run before every update, so they must not depend on the files in data/ that the job writes. Never run scripts/update-issues.js or check-site.js locally against the real `gh`
 - Never edit data/sessions.json, tmdb-cache.json, needs-review.json or scraper-health.json by hand; the daily job writes them
 - A scraper must throw when a page didn't load properly, never return an empty or default day. Publishing today's films under another day is the worst failure
+- Where a page says which day it's showing, check it. Where one page lists the whole week, load it through loadOnce() rather than once per day
 - Pages are opened on Melbourne time (emulateTimezone), because GitHub's machines run on UTC and cinema sites work out "Today" from the browser's clock. `TZ=UTC npm run scrape:test` imitates them
 - Don't use Puppeteer's default waitForFunction polling; it pauses in background tabs. Pass `polling: 500`
 
