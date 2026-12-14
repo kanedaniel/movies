@@ -4,7 +4,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  loadTitleRules, parseTitle, generateQueryVariants, scoreCandidate, isSameTitle, displayTitle
+  loadTitleRules, parseTitle, splitDoubleFeature, generateQueryVariants, scoreCandidate, isSameTitle, displayTitle
 } = require('../src/title-pipeline');
 
 const rules = loadTitleRules();
@@ -106,6 +106,28 @@ for (const [raw, title, tags = [], year = null] of CASES) {
       { title, tags: [...tags].sort(), year }
     );
   });
+}
+
+// [scraped title, the two films or null]
+for (const [raw, films] of [
+  ['Casablanca + Maltese Falcon, The', ['Casablanca', 'Maltese Falcon, The']],
+  ['Boy and the Heron, The + Wind Rises, The', ['Boy and the Heron, The', 'Wind Rises, The']],
+  ['Blade Runner: Final Cut + Dune (1984)', ['Blade Runner: Final Cut', 'Dune (1984)']],
+  ['Yojimbo+ Sanjuro', ['Yojimbo', 'Sanjuro']],
+  ['Lucifer Rising + Inauguration of the Pleasure Dome', ['Lucifer Rising', 'Inauguration of the Pleasure Dome']],
+  ['Shrek and Shrek 2', ['Shrek', 'Shrek 2']],
+  ['Home Alone and Home Alone 2: Lost in New York', ['Home Alone', 'Home Alone 2: Lost in New York']],
+  ['DUNE: PART ONE &amp; TWO - DOUBLE FEATURE', ['DUNE: PART ONE', 'DUNE: PART TWO']],
+  ['BLADE RUNNER (1982) & BLADE RUNNER 2049 - DOUBLE FEATURE', ['BLADE RUNNER (1982)', 'BLADE RUNNER 2049']],
+  // Looks like two, so the scraper checks whether the whole thing is a film
+  ['Romeo + Juliet', ['Romeo', 'Juliet']],
+  // One film, or a film with something extra
+  ...['Minions & Monsters', 'You, Me & Tuscany', 'Moss & Freud', 'Orwell: 2+2=5', 'Asako I & II', 'Thelma & Louise (4K Restoration)',
+    'Emma & Thomas', 'Harry Potter and the Deathly Hallows: Part 2', 'Double Indemnity (1944)', 'Alien Double Feature',
+    'Pink Flamingos + Drag Bingo', 'Tastes of Africa + Q&A', 'The Adventures of Priscilla, Queen of the Desert + Shadow Cast'
+  ].map(t => [t, null])
+]) {
+  test(`double feature: ${raw}`, () => assert.deepEqual(splitDoubleFeature(raw), films));
 }
 
 test('unknown festival codes are flagged, known ones are not', () => {
