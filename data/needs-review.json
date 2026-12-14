@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-14T12:35:36.329Z",
-  "count": 1,
+  "generatedAt": "2026-12-14T21:06:49.931Z",
+  "count": 3,
   "items": [
     {
       "canonicalTitle": "King of Darkness",
@@ -27,6 +27,66 @@
       "cinema": "Eclipse Cinema",
       "scrapedTitle": "King of Darkness – Filmmaker Q&A",
       "listingUrl": "https://eclipse-cinema.com.au/session-time/"
+    },
+    {
+      "canonicalTitle": "Going Down",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 270814,
+          "title": "Going Down",
+          "year": "1983",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/270814"
+        },
+        {
+          "tmdbId": 1468780,
+          "title": "Going Down",
+          "year": "2023",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1468780"
+        },
+        {
+          "tmdbId": 104055,
+          "title": "Going Down",
+          "year": "2003",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/104055"
+        }
+      ],
+      "cinema": "Eclipse Cinema",
+      "scrapedTitle": "Going Down",
+      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
+    },
+    {
+      "canonicalTitle": "Heated Rivalry",
+      "category": "no-match",
+      "score": 0.3,
+      "topCandidates": [
+        {
+          "tmdbId": 1874732,
+          "title": "Heated Rivalry Presents ... A Kingfisher Christmas",
+          "year": null,
+          "score": 0.3,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1874732"
+        },
+        {
+          "tmdbId": 530375,
+          "title": "WWE Network Collection: SummerSlam's Most Heated Rivalry",
+          "year": "2016",
+          "score": 0.26,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/530375"
+        }
+      ],
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Heated Rivalry",
+      "listingUrl": "https://www.cinemanova.com.au/films/heated-rivalry"
     }
   ]
 }

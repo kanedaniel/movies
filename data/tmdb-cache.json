@@ -324,6 +324,17 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json."
     }
   },
+  "black christmas (1974)": {
+    "title": "Black Christmas",
+    "overview": "As the residents of the Pi Kappa Sigma sorority house prepare for the festive season, a stranger begins to harass them with a series of obscene phone calls.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/ym0QcbrKNujzDyAU1IHGYUdRWub.jpg",
+    "rating": 6.964,
+    "year": "1974",
+    "runtime": 98,
+    "trailerUrl": "https://www.youtube.com/watch?v=TbzMWFXkOaY",
+    "tmdbId": 16938,
+    "fetchedAt": "2026-12-14T21:05:33.330Z"
+  },
   "blue heron": {
     "title": "Blue Heron",
     "overview": "A family of six's fresh start on 1990s Vancouver Island unravels as their youngest child, Sasha, witnesses the increasingly dangerous behavior of her older brother, Jeremy.",
@@ -837,6 +848,48 @@
     "trailerUrl": "https://www.youtube.com/watch?v=XbWoyfA44qA",
     "tmdbId": 1381071,
     "fetchedAt": "2026-12-12T08:03:05.069Z"
+  },
+  "going down": {
+    "title": "Going Down",
+    "overview": "Middle-class Karli, alcoholic Jane, unemployed Jackie, and square Ellen are four friends living together and barely scraping by in suburban Sydney. But when Karli’s father offers her a little money and a one-way ticket to New York, she finally sees a way out of her dead-end life—that is, until the money goes missing, kickstarting a final night out on the town that none of them will ever forget.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/qOyOgrFSzxYrucyQGNTmUGX4ujT.jpg",
+    "rating": 4.4,
+    "year": "1983",
+    "runtime": 94,
+    "trailerUrl": "https://www.youtube.com/watch?v=t88HoolqLPs",
+    "tmdbId": 270814,
+    "fetchedAt": "2026-12-14T21:04:54.912Z",
+    "review": {
+      "canonicalTitle": "Going Down",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 270814,
+          "title": "Going Down",
+          "year": "1983",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/270814"
+        },
+        {
+          "tmdbId": 1468780,
+          "title": "Going Down",
+          "year": "2023",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1468780"
+        },
+        {
+          "tmdbId": 104055,
+          "title": "Going Down",
+          "year": "2003",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/104055"
+        }
+      ]
+    }
   },
   "gremlins": {
     "title": "Gremlins",
@@ -1461,6 +1514,17 @@
     "tmdbId": 1477104,
     "fetchedAt": "2026-12-12T07:34:24.257Z"
   },
+  "silent night, deadly night (1984)": {
+    "title": "Silent Night, Deadly Night",
+    "overview": "After a man dressed as Santa Claus brutally murders Billy Chapman's parents, little Billy then endures the cruelty of a sadistic nun at his orphanage. Years later, when adult Billy has to fill in for an absent in-store Santa, his childhood trauma brings him to the breaking point.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/ypj2JwAN4vWcc4zSqFCTgUwMbJV.jpg",
+    "rating": 5.925,
+    "year": "1984",
+    "runtime": 79,
+    "trailerUrl": "https://www.youtube.com/watch?v=jKNfNEwBVY8",
+    "tmdbId": 27414,
+    "fetchedAt": "2026-12-14T21:05:33.310Z"
+  },
   "spider-man: (brand new) brand new day": {
     "title": "Spider-Man: Brand New Day",
     "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
@@ -1694,6 +1758,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=O05arcJjOd0",
     "tmdbId": 1596296,
     "fetchedAt": "2026-12-12T07:33:23.469Z"
+  },
+  "the holdovers": {
+    "title": "The Holdovers",
+    "overview": "A curmudgeonly instructor at a New England prep school is forced to remain on campus during Christmas break to babysit the handful of students with nowhere to go. Eventually, he forms an unlikely bond with one of them — a damaged, brainy troublemaker — and with the school’s head cook, who has just lost a son in Vietnam.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/VHSzNBTwxV8vh7wylo7O9CLdac.jpg",
+    "rating": 7.6,
+    "year": "2023",
+    "runtime": 133,
+    "trailerUrl": "https://www.youtube.com/watch?v=vPZHvdIb6kU",
+    "tmdbId": 840430,
+    "fetchedAt": "2026-12-14T21:05:02.578Z"
   },
   "the holiday": {
     "title": "The Holiday",
