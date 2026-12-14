@@ -89,12 +89,12 @@ function standardiseTime(timeStr) {
   
   let hours, mins;
   
-  // Try 12-hour format with space: "10:30 AM", "2:15 PM"
-  const match12space = timeStr.match(/^(\d{1,2}):(\d{2})\s*(am|pm)$/i);
-  if (match12space) {
-    hours = parseInt(match12space[1], 10);
-    mins = parseInt(match12space[2], 10);
-    const period = match12space[3].toLowerCase();
+  // 12-hour format: "10:30 AM", "2:15pm"
+  const match12 = timeStr.match(/^(\d{1,2}):(\d{2})\s*(am|pm)$/i);
+  if (match12) {
+    hours = parseInt(match12[1], 10);
+    mins = parseInt(match12[2], 10);
+    const period = match12[3].toLowerCase();
     return `${hours}:${mins.toString().padStart(2, '0')}${period}`;
   }
   
@@ -104,15 +104,6 @@ function standardiseTime(timeStr) {
     hours = parseInt(match12noMins[1], 10);
     const period = match12noMins[2].toLowerCase();
     return `${hours}:00${period}`;
-  }
-  
-  // Try 12-hour format with minutes: "2:30pm", "10:00am"
-  const match12 = timeStr.match(/^(\d{1,2}):(\d{2})\s*(am|pm)$/i);
-  if (match12) {
-    hours = parseInt(match12[1], 10);
-    mins = parseInt(match12[2], 10);
-    const period = match12[3].toLowerCase();
-    return `${hours}:${mins.toString().padStart(2, '0')}${period}`;
   }
   
   // Try 24-hour format: "14:35", "9:00"
@@ -229,8 +220,7 @@ async function searchTMDB(title, context) {
       score: round(r.score),
       viaVariant: r.why,
       url: `https://www.themoviedb.org/movie/${r.candidate.id}`
-    })),
-    suggestedFix: 'If this is a film, add its TMDB id to data/tmdb-overrides.json.'
+    }))
   };
 
   if (!best || best.score < SCORE_FLOOR) return { ...NO_MATCH, review };
@@ -330,23 +320,14 @@ async function openPage(page, url, { listings, timeout = 60000 } = {}) {
 }
 
 async function scrapeACMI(page, targetDate) {
-  console.log(`Scraping ACMI for ${targetDate}...`);
   const sessions = [];
   
   const apiUrl = `https://admin.acmi.net.au/api/v2/calendar/by-day/?date=${targetDate}`;
   const websiteUrl = `https://www.acmi.net.au/whats-on/?what=film&when_start=${targetDate}&when_end=${targetDate}`;
-  
-  console.log(`  API URL: ${apiUrl}`);
-  
+
   const response = await fetchWithRetry(apiUrl, {
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-    }
+    headers: { 'User-Agent': USER_AGENT }
   });
-  
-  if (!response.ok) {
-    throw new Error(`API returned ${response.status}`);
-  }
   
   const json = await response.json();
   
@@ -355,29 +336,18 @@ async function scrapeACMI(page, targetDate) {
   if (!Array.isArray(json)) {
     // Try common wrapper keys
     data = json.occurrences || json.data || json.results || json.items || json.events || [];
-    console.log(`  Response is object, keys: ${Object.keys(json).join(', ')}`);
   }
   
   if (!Array.isArray(data)) {
-    console.log(`  Could not find array in response`);
     return { cinema: 'ACMI', url: websiteUrl, sessions };
   }
-  
-  console.log(`  Found ${data.length} items in API response`);
-  
-  // Debug: show first item structure
-  if (data.length > 0) {
-    const first = data[0];
-    console.log(`  First item keys: ${Object.keys(first).join(', ')}`);
-  }
-  
+
   // Flatten nested structure - data may be [{date, occurrences: [...]}]
   let items = data;
   if (data.length > 0 && data[0].occurrences && Array.isArray(data[0].occurrences)) {
     // Only take occurrences from target date
     const targetData = data.find(d => d.date === targetDate);
     items = targetData?.occurrences || [];
-    console.log(`  Found ${items.length} occurrences for ${targetDate}`);
   }
   
   // Group sessions by film title
@@ -430,9 +400,7 @@ async function scrapeACMI(page, targetDate) {
   }
   
   filmMap.forEach(film => sessions.push(film));
-  
-  console.log(`  Found ${sessions.length} films`);
-  
+
   return { cinema: 'ACMI', url: websiteUrl, sessions };
 }
 
@@ -495,8 +463,6 @@ async function scrapeThornburyPictureHouse(page, targetDate) {
 }
 
 async function scrapeEclipse(page, targetDate) {
-  console.log(`Scraping Eclipse Cinema for ${targetDate}...`);
-  const sessions = [];
   const url = 'https://eclipse-cinema.com.au/session-time/';
   
   // Build date string in Eclipse format: "Mon-05-Jan"
@@ -506,7 +472,6 @@ async function scrapeEclipse(page, targetDate) {
   const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   
   const eclipseDateStr = `${dayNames[targetDateObj.getDay()]}-${String(day).padStart(2, '0')}-${monthNames[month - 1]}`;
-  console.log(`  Looking for date class: veezi-f-date-${eclipseDateStr}`);
   
   await openPage(page, url, { listings: '[class*="veezi-f-date-"]', timeout: 90000 });
   
@@ -546,19 +511,10 @@ async function scrapeEclipse(page, targetDate) {
     return items;
   }, eclipseDateStr);
   
-  for (const film of films) {
-    sessions.push(film);
-  }
-  
-  console.log(`  Found ${sessions.length} films`);
-  
-  return { cinema: 'Eclipse Cinema', url, sessions };
+  return { cinema: 'Eclipse Cinema', url, sessions: films };
 }
 
 async function scrapeCinemaNova(page, targetDate) {
-  console.log(`Scraping Cinema Nova for ${targetDate}...`);
-  const sessions = [];
-  
   // Build URL based on target date
   const [year, month, day] = targetDate.split('-').map(Number);
   const targetDateObj = new Date(year, month - 1, day);
@@ -577,7 +533,6 @@ async function scrapeCinemaNova(page, targetDate) {
   }
   
   const url = `https://www.cinemanova.com.au/films-${daySlug}-after-0:00`;
-  console.log(`  Using URL: ${url}`);
   
   await openPage(page, url);
   
@@ -620,13 +575,7 @@ async function scrapeCinemaNova(page, targetDate) {
     return items;
   });
   
-  for (const film of films) {
-    sessions.push(film);
-  }
-  
-  console.log(`  Found ${sessions.length} films`);
-  
-  return { cinema: 'Cinema Nova', url, sessions };
+  return { cinema: 'Cinema Nova', url, sessions: films };
 }
 
 async function scrapeLido(page, targetDate) {
@@ -647,8 +596,6 @@ async function scrapeLido(page, targetDate) {
 }
 
 async function scrapeHoyts(page, targetDate) {
-  console.log(`Scraping Hoyts Melbourne Central for ${targetDate}...`);
-  const sessions = [];
   const url = 'https://www.hoyts.com.au/cinemas/melbourne-central';
   
   await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
@@ -674,9 +621,7 @@ async function scrapeHoyts(page, targetDate) {
     const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     dateLabel = `${dayNames[targetDateObj.getDay()]} ${day} ${monthNames[month - 1]}`;
   }
-  
-  console.log(`  Looking for date: ${dateLabel}`);
-  
+
   // Select the day and confirm it took. A click before the page is ready is
   // ignored, and reading on regardless would list today's films on another day.
   await page.waitForSelector('.date-slide__link', { timeout: 20000 });
@@ -689,7 +634,7 @@ async function scrapeHoyts(page, targetDate) {
   }, dateLabel);
 
   let state = await selectDate();
-  if (state === 'missing') return { cinema: 'Hoyts Melbourne Central', url, sessions };
+  if (state === 'missing') return { cinema: 'Hoyts Melbourne Central', url, sessions: [] };
   for (let i = 0; i < 5 && state !== 'selected'; i++) {
     await sleep(2000);
     state = await selectDate();
@@ -736,13 +681,7 @@ async function scrapeHoyts(page, targetDate) {
     return items;
   });
   
-  for (const film of films) {
-    sessions.push(film);
-  }
-  
-  console.log(`  Found ${sessions.length} films`);
-  
-  return { cinema: 'Hoyts Melbourne Central', url, sessions, note: 'Lux sessions not listed' };
+  return { cinema: 'Hoyts Melbourne Central', url, sessions: films, note: 'Lux sessions not listed' };
 }
 
 // The Astor loads sessions ten at a time. Fetched once and shared by every day.
@@ -811,8 +750,7 @@ async function scrapePalaceComo(page, targetDate) {
     page,
     targetDate,
     'Palace Como',
-    'https://www.palacecinemas.com.au/cinemas/palace-cinema-como',
-    '155'
+    'https://www.palacecinemas.com.au/cinemas/palace-cinema-como'
   );
 }
 
@@ -821,8 +759,7 @@ async function scrapePalaceKino(page, targetDate) {
     page,
     targetDate,
     'Palace Kino',
-    'https://www.palacecinemas.com.au/cinemas/the-kino-melbourne',
-    null  // Will auto-detect from page data
+    'https://www.palacecinemas.com.au/cinemas/the-kino-melbourne'
   );
 }
 
@@ -831,8 +768,7 @@ async function scrapePalaceWestgarth(page, targetDate) {
     page,
     targetDate,
     'Palace Westgarth',
-    'https://www.palacecinemas.com.au/cinemas/palace-westgarth',
-    null  // Will auto-detect from page data
+    'https://www.palacecinemas.com.au/cinemas/palace-westgarth'
   );
 }
 
@@ -841,44 +777,34 @@ async function scrapePentridge(page, targetDate) {
     page,
     targetDate,
     'Pentridge Cinema',
-    'https://www.palacecinemas.com.au/cinemas/pentridge-cinema',
-    null  // Will auto-detect from page data
+    'https://www.palacecinemas.com.au/cinemas/pentridge-cinema'
   );
 }
 
 // Helper function to extract Palace cinema data from __NEXT_DATA__
-async function scrapePalaceFromNextData(page, targetDate, cinemaName, url, cinemaId) {
-  console.log(`Scraping ${cinemaName} for ${targetDate}...`);
-  const sessions = [];
-  
+async function scrapePalaceFromNextData(page, targetDate, cinemaName, url) {
   await openPage(page, url);
-  
-  console.log(`  Looking for date: ${targetDate}`);
-  
-  const result = await page.evaluate((targetDateStr, cinemaIdParam) => {
+
+  const result = await page.evaluate((targetDateStr) => {
     const items = [];
-    const debug = { found: false, movieCount: 0, targetSessionCount: 0, cinemaId: null };
     
     // Find __NEXT_DATA__ script tag
     const nextDataScript = document.getElementById('__NEXT_DATA__');
     if (!nextDataScript) {
-      return { items, debug, error: 'No __NEXT_DATA__ found' };
+      return { error: 'No __NEXT_DATA__ found' };
     }
     
     try {
       const data = JSON.parse(nextDataScript.textContent);
       
-      // Auto-detect cinema ID from the page data if not provided
-      const cinemaId = cinemaIdParam || data?.props?.pageProps?.cinema?.cinemaId;
-      debug.cinemaId = cinemaId;
+      const cinemaId = data?.props?.pageProps?.cinema?.cinemaId;
       
       if (!cinemaId) {
-        return { items, debug, error: 'Could not determine cinema ID' };
+        return { error: 'Could not determine cinema ID' };
       }
       
       const movies = data?.props?.pageProps?.sessions || [];
-      debug.found = true;
-      debug.movieCount = movies.length;
+      if (!movies.length) return { error: 'no films on the page for any day' };
       
       movies.forEach(movie => {
         const title = movie.title;
@@ -895,8 +821,6 @@ async function scrapePalaceFromNextData(page, targetDate, cinemaName, url, cinem
         });
         
         if (targetSessions.length > 0) {
-          debug.targetSessionCount += targetSessions.length;
-          
           // Extract times (the hour:minute from the ISO string)
           const times = targetSessions.map(session => {
             // "2026-01-01T10:00:00.000Z" -> "10:00"
@@ -916,31 +840,18 @@ async function scrapePalaceFromNextData(page, targetDate, cinemaName, url, cinem
         }
       });
     } catch (e) {
-      return { items, debug, error: e.message };
+      return { error: e.message };
     }
     
-    return { items, debug };
-  }, targetDate, cinemaId);
+    return { items };
+  }, targetDate);
   
-  if (!result.error && !result.debug.movieCount) result.error = 'no films on the page for any day';
-  if (result.error) {
-    throw new Error(result.error);
-  } else {
-    console.log(`  Debug - cinemaId: ${result.debug.cinemaId}, movies: ${result.debug.movieCount}, target sessions: ${result.debug.targetSessionCount}`);
-  }
-  
-  for (const film of result.items) {
-    sessions.push(film);
-  }
-  
-  console.log(`  Found ${sessions.length} films`);
-  
-  return { cinema: cinemaName, url, sessions };
+  if (result.error) throw new Error(result.error);
+
+  return { cinema: cinemaName, url, sessions: result.items };
 }
 
 async function scrapeSunTheatre(page, targetDate) {
-  console.log(`Scraping Sun Theatre for ${targetDate}...`);
-  const sessions = [];
   const url = 'https://suntheatre.com.au/now-playing/';
   
   // Build date string in Sun Theatre format: "Thu 1st Jan:" (no year, with colon)
@@ -952,18 +863,13 @@ async function scrapeSunTheatre(page, targetDate) {
                  (day === 2 || day === 22) ? 'nd' : 
                  (day === 3 || day === 23) ? 'rd' : 'th';
   const dateStr = `${dayNames[targetDateObj.getDay()]} ${day}${suffix} ${months[month - 1]}:`;
-  
-  console.log(`  Looking for date: ${dateStr}`);
-  
+
   await openPage(page, url, { listings: '.wpcinema_allshowing_movie' });
   
-  const result = await page.evaluate((dateStr) => {
+  const films = await page.evaluate((dateStr) => {
     const items = [];
-    const debug = { moviesFound: 0, dateMatches: 0 };
     
     document.querySelectorAll('.wpcinema_allshowing_movie').forEach(movieDiv => {
-      debug.moviesFound++;
-      
       // Get title
       const titleEl = movieDiv.querySelector('.movietitle a');
       if (!titleEl) return;
@@ -997,7 +903,6 @@ async function scrapeSunTheatre(page, targetDate) {
         // Check if this matches target date (dateText is like "Wed 31st Dec 2025:")
         if (dateText.startsWith(dateStr)) {
           foundDate = true;
-          debug.dateMatches++;
           // Get all times from this wrap ONLY
           const timesDiv = wrap.querySelector('.wpc-session-times');
           if (timesDiv) {
@@ -1030,18 +935,10 @@ async function scrapeSunTheatre(page, targetDate) {
       }
     });
     
-    return { items, debug };
+    return items;
   }, dateStr);
-  
-  console.log(`  Debug: ${result.debug.moviesFound} movies found, ${result.debug.dateMatches} date matches`);
-  
-  for (const film of result.items) {
-    sessions.push(film);
-  }
-  
-  console.log(`  Found ${sessions.length} films`);
-  
-  return { cinema: 'Sun Theatre', url, sessions };
+
+  return { cinema: 'Sun Theatre', url, sessions: films };
 }
 
 // IMAX's site loads each day's sessions as data when its date tab is clicked.
@@ -1083,8 +980,6 @@ async function scrapeImax(page, targetDate) {
 }
 
 async function scrapeCoburgDriveIn(page, targetDate) {
-  console.log(`Scraping Coburg Drive-In for ${targetDate}...`);
-  const sessions = [];
   const url = 'https://www.flicks.com.au/cinema/village-cinemas-coburg-drive-in/';
   
   await openPage(page, url, { listings: '.times-calendar__el' });
@@ -1117,7 +1012,7 @@ async function scrapeCoburgDriveIn(page, targetDate) {
     return 'No matching tab found';
   }, day, month);
   
-  if (clicked === 'No matching tab found') return { cinema: 'Coburg Drive-In', url, sessions };
+  if (clicked === 'No matching tab found') return { cinema: 'Coburg Drive-In', url, sessions: [] };
 
   // The films appear before their times do, so wait for the times themselves
   await page.waitForFunction(date =>
@@ -1157,19 +1052,10 @@ async function scrapeCoburgDriveIn(page, targetDate) {
       }
     });
     
-    return { items, debug: `Found ${articles.length} articles` };
+    return items;
   }, targetDate);
-  
 
-  
-  for (const film of films.items) {
-    sessions.push(film);
-  }
-  
-  console.log(`  Found ${sessions.length} films`);
-  
-  
-  return { cinema: 'Coburg Drive-In', url: 'https://villagecinemas.com.au/cinemas/coburg-drive-in', sessions };
+  return { cinema: 'Coburg Drive-In', url: 'https://villagecinemas.com.au/cinemas/coburg-drive-in', sessions: films };
 }
 
 // ============================================================================

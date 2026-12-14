@@ -11,7 +11,7 @@ Session times for 15 Melbourne cinemas on one static page. README.md explains ho
 - Nav box: thin lines divide it, nothing inside has its own frame, and whatever is selected is solid black
 - Every film box is the same size, with session times under the black bar
 - The first script in index.html loads the listings and must not depend on the ones after it (posters, stars, the cinema row's fade). tidyListings() drops anything unusable, so one bad entry can't blank the page
-- applyFilters() decides what shows, from the search, cinemas, repertory mode and premium seats together. Don't hide films anywhere else
+- applyFilters() decides what shows, from the search, cinemas and repertory mode together. Don't hide films anywhere else
 - Don't introduce new colours or fonts without asking
 
 ## Scraper
