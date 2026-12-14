@@ -62,7 +62,7 @@ function healthBody({ cinemas }) {
   ].join('\n');
 }
 
-function syncIssue(label, title, body, closing) {
+function syncIssue(label, title, body, closing, ...whenOpening) {
   gh('label', 'create', label, '--force', '--color', 'FBCA04');
   const [existing] = JSON.parse(gh('issue', 'list', '--label', label, '--state', 'open', '--limit', '1', '--json', 'number'));
   if (!body) {
@@ -70,11 +70,11 @@ function syncIssue(label, title, body, closing) {
   } else if (existing) {
     gh('issue', 'edit', String(existing.number), '--title', title, '--body', body);
   } else {
-    gh('issue', 'create', '--label', label, '--title', title, '--body', body);
+    gh('issue', 'create', '--label', label, '--title', title, '--body', body, ...whenOpening);
   }
 }
 
-module.exports = { reviewBody, healthBody };
+module.exports = { reviewBody, healthBody, syncIssue };
 
 if (require.main === module) {
   syncIssue('needs-review', 'Films to check', reviewBody(read('needs-review.json')), 'Nothing left to check.');

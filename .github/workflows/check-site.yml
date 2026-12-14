@@ -1,0 +1,27 @@
+# Looks at the live site about every hour and publishes it again if the
+# listings are blank (see scripts/check-site.js).
+name: Check Live Site
+
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: check-site
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25 # enough to raise the alert even if the site hangs
+    permissions:
+      contents: read
+      pages: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Is the live site working?
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/check-site.js
