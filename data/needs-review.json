@@ -1,41 +1,7 @@
 {
-  "generatedAt": "2026-12-14T21:14:44.783Z",
-  "count": 2,
+  "generatedAt": "2026-12-14T21:18:52.507Z",
+  "count": 1,
   "items": [
-    {
-      "canonicalTitle": "Going Down",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 270814,
-          "title": "Going Down",
-          "year": "1983",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/270814"
-        },
-        {
-          "tmdbId": 1468780,
-          "title": "Going Down",
-          "year": "2023",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1468780"
-        },
-        {
-          "tmdbId": 104055,
-          "title": "Going Down",
-          "year": "2003",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/104055"
-        }
-      ],
-      "cinema": "Eclipse Cinema",
-      "scrapedTitle": "Going Down",
-      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
-    },
     {
       "canonicalTitle": "King of Darkness",
       "category": "no-match",

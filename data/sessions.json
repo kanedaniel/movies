@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:14:44.783Z",
+  "generatedAt": "2026-12-14T21:18:52.507Z",
   "days": [
     {
       "date": "Tuesday 15 December 2026",
@@ -4523,7 +4523,7 @@
         },
         {
           "cinema": "Imax Melbourne",
-          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
+          "url": "https://web.imaxmelbourne.com.au/",
           "sessions": [
             {
               "title": "Dune: Part Three",
@@ -4562,7 +4562,8 @@
               "runtime": 45,
               "trailerUrl": "https://www.youtube.com/watch?v=ZEnhWHAlslM"
             }
-          ]
+          ],
+          "staleSince": "2026-12-14T21:14:44.783Z"
         },
         {
           "cinema": "Sun Theatre",
@@ -6184,7 +6185,7 @@
         },
         {
           "cinema": "Imax Melbourne",
-          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
+          "url": "https://web.imaxmelbourne.com.au/",
           "sessions": [
             {
               "title": "Dune: Part Three",
@@ -6223,7 +6224,8 @@
               "runtime": 151,
               "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
             }
-          ]
+          ],
+          "staleSince": "2026-12-14T21:14:44.783Z"
         },
         {
           "cinema": "Sun Theatre",
@@ -7749,7 +7751,7 @@
         },
         {
           "cinema": "Imax Melbourne",
-          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
+          "url": "https://web.imaxmelbourne.com.au/",
           "sessions": [
             {
               "title": "Dune: Part Three",
@@ -7787,7 +7789,8 @@
               "runtime": 151,
               "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
             }
-          ]
+          ],
+          "staleSince": "2026-12-14T21:14:44.783Z"
         },
         {
           "cinema": "Sun Theatre",
@@ -9369,7 +9372,7 @@
         },
         {
           "cinema": "Imax Melbourne",
-          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
+          "url": "https://web.imaxmelbourne.com.au/",
           "sessions": [
             {
               "title": "Dune: Part Three",
@@ -9392,7 +9395,8 @@
               "runtime": 151,
               "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
             }
-          ]
+          ],
+          "staleSince": "2026-12-14T21:14:44.783Z"
         },
         {
           "cinema": "Sun Theatre",
@@ -10957,7 +10961,7 @@
         },
         {
           "cinema": "Imax Melbourne",
-          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
+          "url": "https://web.imaxmelbourne.com.au/",
           "sessions": [
             {
               "title": "Dune: Part Three",
@@ -10980,7 +10984,8 @@
               "runtime": 151,
               "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
             }
-          ]
+          ],
+          "staleSince": "2026-12-14T21:14:44.783Z"
         },
         {
           "cinema": "Sun Theatre",
@@ -12457,7 +12462,7 @@
         },
         {
           "cinema": "Imax Melbourne",
-          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
+          "url": "https://web.imaxmelbourne.com.au/",
           "sessions": [
             {
               "title": "Dune: Part Three",
@@ -12495,7 +12500,8 @@
               "runtime": 151,
               "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
             }
-          ]
+          ],
+          "staleSince": "2026-12-14T21:14:44.783Z"
         },
         {
           "cinema": "Sun Theatre",
