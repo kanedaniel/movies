@@ -6,16 +6,17 @@ const { findProblem, checkSite, alertBody } = require('../scripts/check-site');
 
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const page = read('index.html');
-const listings = read('data/sessions.json');
+// Not the saved listings: if those were bad, this would block the update that replaces them
+const listings = JSON.stringify({ days: [{ cinemas: [{ sessions: [] }, { sessions: [{ title: 'Alien', times: ['7:00pm'] }] }] }] });
 
-test('the real page and listings are fine', () => {
+test('the real page and good listings are fine', () => {
   assert.strictEqual(findProblem(page, listings), null);
 });
 
 test('blank, damaged and empty files are caught', () => {
   assert.match(findProblem(page, ''), /blank/); // what happened on 14 December 2026
   assert.match(findProblem('', listings), /page is blank/);
-  assert.match(findProblem(page, listings.slice(0, 5000)), /damaged/);
+  assert.match(findProblem(page, listings.slice(0, 40)), /damaged/);
   for (const empty of ['null', '{}', '{"days":[]}', '{"days":[{"cinemas":[{"sessions":[]}]}]}']) {
     assert.match(findProblem(page, empty), /no films/);
   }

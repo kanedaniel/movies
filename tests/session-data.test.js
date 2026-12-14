@@ -1,10 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { mergeSessions, applyFallback, updateHealth, findOverride } = require('../src/session-data');
+const { mergeSessions, applyFallback, updateHealth, sortSavedFilms, findOverride } = require('../src/session-data');
 const { parseIssue, applyFix } = require('../scripts/apply-match-fix');
 const { needsScrape } = require('../scripts/needs-scrape');
 
-const { reviewBody } = require('../scripts/update-issues');
+const { reviewBody, healthBody, detailsBody } = require('../scripts/update-issues');
 
 const film = (title, times, tags = []) => ({ title, times, tags });
 const day = (dateKey, ...cinemas) => ({ dateKey, cinemas });
@@ -39,11 +39,44 @@ test('a cinema with nothing all week counts as broken', () => {
   assert.ok(broken.has('A'));
 });
 
-test('health counts failed runs and resets on success', () => {
-  let h = updateHealth(null, ['A'], new Set(['A']), 't1');
-  h = updateHealth(h, ['A'], new Set(['A']), 't2');
-  assert.equal(h.cinemas.A.failedRuns, 2);
-  assert.deepEqual(updateHealth(h, ['A'], new Set(), 't3').cinemas.A, { lastOk: 't3', failedRuns: 0 });
+test('health counts runs where any day failed, and resets once every day works', () => {
+  const good = { cinema: 'A', sessions: [film('X', ['1:00pm'])] };
+  const quiet = { cinema: 'A', sessions: [] };
+  const failed = { cinema: 'A', sessions: [], unavailable: true };
+  const old = { ...good, staleSince: 'yesterday' };
+
+  let h = updateHealth(null, ['A'], [day('d1', failed), day('d2', old), day('d3', good)], '2026-12-14');
+  assert.deepEqual(h.cinemas.A, { lastOk: null, failedRuns: 1, failedDays: '2 of 3' });
+  for (let i = 0; i < 6; i++) h = updateHealth(h, ['A'], [day('d1', failed), day('d2', good)], '2026-12-14');
+  assert.equal(h.cinemas.A.failedRuns, 7);
+  assert.match(healthBody(h), /\*\*A\*\*: 1 of 2 days failing/);
+
+  h = updateHealth(h, ['A'], [day('d1', quiet), day('d2', good)], '2026-12-15');
+  assert.deepEqual(h.cinemas.A, { lastOk: '2026-12-15', failedRuns: 0 });
+  assert.equal(healthBody(h), null);
+});
+
+test('film details failing three runs in a row raises an alert', () => {
+  const run = (h, ok, failed) => updateHealth(h, [], [], '2026-12-14', { ok, failed });
+  let h = run(null, 10, 1);
+  assert.equal(h.filmDetails.failedRuns, 0, 'the odd failure is normal');
+  h = run(run(h, 0, 4), 0, 4);
+  h = run(h, 0, 0);
+  assert.equal(h.filmDetails.failedRuns, 2, 'nothing to look up says nothing either way');
+  assert.equal(detailsBody(h), null);
+  h = run(h, 0, 4);
+  assert.match(detailsBody(h), /last worked 2026-12-14/);
+  assert.equal(detailsBody(run(h, 3, 0)), null);
+  assert.equal(detailsBody({}), null, 'before this was tracked');
+});
+
+test('saved film details are kept as a fallback after they are due for a refresh', () => {
+  const now = Date.parse('2026-12-14');
+  const { fresh, old } = sortSavedFilms({
+    new: { tmdbId: 1, fetchedAt: '2026-12-10' }, due: { tmdbId: 2, fetchedAt: '2026-11-20' },
+    ancient: { tmdbId: 3, fetchedAt: '2026-06-01' }, undated: { tmdbId: 4 }, nothing: { tmdbId: null, fetchedAt: '2026-12-10' }
+  }, now);
+  assert.deepEqual([[...fresh.keys()], [...old.keys()]], [['new'], ['due']]);
 });
 
 test('a scheduled run skips fresh sessions, unless a cinema failed', () => {

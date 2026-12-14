@@ -592,10 +592,10 @@
       width: calc(100% - 1px);
       height: 100%;
       object-fit: cover;
-      visibility: hidden; /* until printPoster() has turned it into specks */
+      filter: grayscale(1) contrast(1.6); /* how it looks if it can't be turned into specks */
     }
-    .poster img.printed { visibility: visible; }
-    .poster img.plain { visibility: visible; filter: grayscale(1) contrast(1.6); } /* if that fails */
+    .poster img.printed { filter: none; }
+    .prints .poster img:not(.printed, .plain) { visibility: hidden; } /* until printPoster() is done with it */
 
     /* Very busy days stretch the box: keep the poster's shape, black below it */
     .film-card:has(.film-times.packed) .poster img { height: var(--poster-h); }
@@ -980,57 +980,120 @@
       return sessionMinutes < nowMinutes;
     }
     
+    // One bad entry must never take the page down, so anything unusable is left
+    // out here and everything after this can trust what it's given
+    function tidyListings(data) {
+      const list = value => Array.isArray(value) ? value.filter(Boolean) : [];
+      const isText = value => typeof value === 'string' && value.trim() !== '';
+      const days = list(data?.days).filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day.dateKey)).map(day => ({
+        ...day,
+        cinemas: list(day.cinemas).filter(cinema => isText(cinema.cinema)).map(cinema => ({
+          ...cinema,
+          sessions: list(cinema.sessions).filter(session => isText(session.title)).map(session => {
+            const times = list(session.times).filter(isText);
+            return {
+              ...session,
+              times: times.length ? times : ['See website'],
+              tags: list(session.tags).filter(isText),
+              rating: Number(session.rating) || null
+            };
+          })
+        }))
+      }));
+      return { ...data, days };
+    }
+
+    let checkedAt = 0;    // when the listings were last asked for
+    let shownDate = null; // Melbourne's date when the page was last drawn
+    async function fetchListings() {
+      checkedAt = Date.now();
+      const response = await fetch('data/sessions.json');
+      if (!response.ok) throw new Error('Failed to load session data');
+      return tidyListings(await response.json());
+    }
+
     async function loadSessions() {
-      const main = document.getElementById('main');
-      
       try {
-        const response = await fetch('data/sessions.json');
-        if (!response.ok) throw new Error('Failed to load session data');
-        
-        globalData = await response.json();
-        
-        if (!globalData.days || globalData.days.length === 0) {
-          main.innerHTML = '<div class="error-state"><h2>No Sessions Found</h2><p>Check back tomorrow!</p></div>';
-          return;
-        }
-        
-        const updated = formatUpdated(globalData.generatedAt);
-        const shortDate = updated.replace(/[a-z]{4,}/gi, word => word.slice(0, 3)).replace(' at ', ', ');
-        document.getElementById('last-updated').innerHTML = `<span class="long">Session times last updated ${esc(updated)}</span><span class="short">Times updated ${esc(shortDate)}</span>`;
-
-        // Never present a past day as current
-        globalData.days = globalData.days.filter(d => d.dateKey >= melbourneDateKey(0));
-        if (globalData.days.length === 0) {
-          document.getElementById('date-banner').textContent = '';
-          main.innerHTML = `<div class="error-state"><h2>Session times are out of date</h2><p>They were last updated ${esc(formatUpdated(globalData.generatedAt))}. Please check the cinema's website for now.</p></div>`;
-          return;
-        }
-
-        // Build day tabs
-        buildDayTabs();
-        updateDayPickerText();
-        
-        // Render first day
-        renderDay(0);
+        globalData = await fetchListings();
+        showListings();
         // Open the cinema row at a remembered choice, so it's clear what's on show
         const chosen = navRow.querySelector('[aria-pressed="true"]');
         if (chosen) navRow.scrollLeft = chosen.offsetLeft - navRow.offsetLeft - 50;
-        
       } catch (error) {
         console.error('Error:', error);
-        main.innerHTML = `<div class="error-state"><h2>Unable to Load</h2><p>Please refresh the page.</p></div>`;
+        document.getElementById('main').innerHTML = `<div class="error-state"><h2>Unable to Load</h2><p>Please refresh the page, or leave it open and it will keep trying.</p></div>`;
       }
     }
-    
+
+    // Draws the page from globalData, staying on the day being looked at
+    function showListings() {
+      const main = document.getElementById('main');
+      const viewing = globalData.days[currentDayIndex]?.dateKey;
+      shownDate = melbourneDateKey(0);
+
+      if (globalData.days.length === 0) {
+        main.innerHTML = '<div class="error-state"><h2>No Sessions Found</h2><p>Check back tomorrow!</p></div>';
+        return;
+      }
+
+      const updated = formatUpdated(globalData.generatedAt);
+      const shortDate = updated.replace(/[a-z]{4,}/gi, word => word.slice(0, 3)).replace(' at ', ', ');
+      document.getElementById('last-updated').innerHTML = `<span class="long">Session times last updated ${esc(updated)}</span><span class="short">Times updated ${esc(shortDate)}</span>`;
+
+      // Never present a past day as current
+      const days = globalData.days.filter(d => d.dateKey >= shownDate);
+      if (days.length === 0) {
+        document.getElementById('date-banner').textContent = '';
+        main.innerHTML = `<div class="error-state"><h2>Session times are out of date</h2><p>They were last updated ${esc(updated)}. Please check the cinema's website for now.</p></div>`;
+        return;
+      }
+      globalData.days = days;
+      currentDayIndex = Math.max(0, days.findIndex(d => d.dateKey === viewing));
+
+      buildDayTabs();
+      updateDayPickerText();
+      renderDay(currentDayIndex);
+    }
+
+    // For a page left open: moves on to the new day after midnight, looks for
+    // newer listings every hour, and otherwise crosses off sessions that have
+    // started. If the listings can't be fetched, it carries on with what it has
+    async function keepCurrent() {
+      if (document.hidden) return;
+      if (!shownDate) { // it hasn't loaded yet, so try again
+        if (Date.now() - checkedAt > 45000) loadSessions();
+        return;
+      }
+      const newDay = shownDate !== melbourneDateKey(0);
+      if (!newDay && Date.now() - checkedAt < 3600000) return crossOffPast();
+      if (Date.now() - checkedAt < 30000) return; // already asking
+      let latest = null;
+      try { latest = await fetchListings(); } catch (e) { console.warn('Could not refresh:', e); }
+      const newer = latest?.days.length && latest.generatedAt !== globalData.generatedAt;
+      if (newer) globalData = latest;
+      if (newer || newDay) showListings();
+      else crossOffPast();
+    }
+
+    const PAST_NOTE = '<span class="sr-only">, already started</span>';
+    function crossOffPast() {
+      document.querySelectorAll('.film-time:not(.past)').forEach(time => {
+        if (!isTimePast(time.textContent, currentDayIndex)) return;
+        time.classList.add('past');
+        time.insertAdjacentHTML('beforeend', PAST_NOTE);
+      });
+    }
+
+    let dayMenuReady = false; // its buttons are redrawn, but only listened to once
     function buildDayTabs() {
       const picker = document.getElementById('day-picker');
       const menu = document.getElementById('day-menu');
 
-      if (!picker || !menu || !globalData.days) return;
+      buildDayMenu();
+      if (dayMenuReady) return;
+      dayMenuReady = true;
 
       picker.addEventListener('click', toggleDayMenu);
-
-      buildDayMenu();
 
       document.addEventListener('keydown', (e) => {
         const menuOpen = menu.classList.contains('open');
@@ -1132,10 +1195,11 @@
       picker.setAttribute('aria-expanded', 'false');
     }
     
-    // Day name and date from a string like "Thursday 9 January 2026".
+    // Day name and date, like "Thursday" and "9 January".
     // "Today" needs its weekday; "Thursday" already says it
     function dayLabel(day) {
-      const [weekday, number, month] = day.date.split(' ');
+      const part = style => new Date(`${day.dateKey}T00:00:00Z`).toLocaleDateString('en-AU', { timeZone: 'UTC', ...style });
+      const weekday = part({ weekday: 'long' }), number = Number(day.dateKey.slice(8)), month = part({ month: 'long' });
       const relative = relativeDay(day);
       return { name: relative || weekday, date: `${relative ? weekday + ' ' : ''}${number} ${month}` };
     }
@@ -1172,7 +1236,7 @@
       let hiddenCinemas = [];
       try {
         const saved = localStorage.getItem('hiddenCinemas');
-        if (saved) hiddenCinemas = JSON.parse(saved);
+        if (saved) hiddenCinemas = [].concat(JSON.parse(saved) ?? []);
       } catch (e) {}
       
       // Build cinema nav
@@ -1216,8 +1280,8 @@
         
         if (cinema.sessions && cinema.sessions.length > 0) {
           const sortedSessions = [...cinema.sessions].sort((a, b) => {
-            const aCount = (a.times || []).filter(t => !t.toLowerCase().includes('see website')).length;
-            const bCount = (b.times || []).filter(t => !t.toLowerCase().includes('see website')).length;
+            const aCount = a.times.filter(t => !t.toLowerCase().includes('see website')).length;
+            const bCount = b.times.filter(t => !t.toLowerCase().includes('see website')).length;
             if (bCount !== aCount) return bCount - aCount;
             return a.title.localeCompare(b.title);
           });
@@ -1233,62 +1297,10 @@
           
           html += `<div class="film-list ${hasMoreThanThree ? 'collapsed' : ''}" data-cinema="${cinemaId}">`;
           
-          for (const session of sortedSessions) {
-            const isDouble = session.isDoubleFeature || session.films;
-            const isImax = cinema.cinema === 'Imax Melbourne';
-            
-            let poster;
-            if (isDouble && session.films && session.films.length >= 2 && session.films[0]?.posterPath && session.films[1]?.posterPath) {
-              poster = `<div class="poster double">
-                ${posterImg(session.films[0].posterPath)}
-                ${posterImg(session.films[1].posterPath)}
-              </div>`;
-            } else if (session.posterPath) {
-              poster = `<div class="poster">${posterImg(session.posterPath)}</div>`;
-            } else {
-              poster = '<div class="poster empty"></div>';
-            }
-            
-            const meta = [];
-            if (session.year) meta.push(`<span>${session.year}</span>`);
-            if (session.runtime) {
-              const hours = Math.floor(session.runtime / 60);
-              const mins = session.runtime % 60;
-              const runtimeStr = hours > 0 ? `${hours}h ${mins.toString().padStart(2, '0')}m` : `${mins}m`;
-              meta.push(`<span>${runtimeStr}</span>`);
-            }
-            if (session.rating) meta.push(`<span class="rating">★ ${session.rating.toFixed(1)}</span>`);
-            if (session.trailerUrl) meta.push(`<a href="${esc(session.trailerUrl)}" target="_blank" rel="noopener" class="trailer-link">▶ Trailer</a>`);
-            
-            const premiumTimes = session.premiumTimes || [];
-            const timeList = session.times || ['See website'];
-            const times = timeList.map(t => {
-              const isGeneric = t.toLowerCase().includes('see website');
-              const hasPremium = isImax && premiumTimes.includes(t);
-              const isPast = isTimePast(t, currentDayIndex);
-              return `<li class="film-time ${isGeneric ? 'see-website' : ''} ${isPast ? 'past' : ''}" data-premium="${hasPremium}">${esc(t)}${isPast ? '<span class="sr-only">, already started</span>' : ''}</li>`;
-            }).join('');
-            
-            const tags = [...(session.tags || [])];
-            if (isDouble && !tags.some(t => /double/i.test(t))) tags.unshift('Double feature');
-            const hasPremiumSession = isImax && premiumTimes.length > 0;
-            const filmYear = session.year ? parseInt(session.year) : null;
-            
-            html += `<article class="film-card ${isDouble ? 'double-feature' : ''}" data-title="${esc([session.title, ...(session.tags || [])].join(' ').toLowerCase())}" data-has-premium="${hasPremiumSession}" data-year="${filmYear || ''}">
-              ${poster}
-              <div class="film-info">
-                <div class="film-head">
-                  <h3 class="${session.title.length > 40 ? 'long' : ''}"><a href="${esc(session.url)}" target="_blank" rel="noopener">${esc(session.title)}</a></h3>
-                  ${meta.length ? `<div class="film-meta">${meta.join('')}</div>` : ''}
-                  ${tags.length ? `<ul class="film-tags">${tags.map(t => `<li class="${/^\d+mm$/.test(t) ? 'keep-case' : ''}">${esc(t)}</li>`).join('')}</ul>` : ''}
-                </div>
-                <div class="film-text">
-                  ${session.overview ? `<p class="film-overview">${esc(session.overview)}</p>` : ''}
-                </div>
-              </div>
-              <ul class="film-times ${timeList.length > 4 ? 'many' : ''} ${timeList.length > 8 ? 'lots' : ''} ${timeList.length > 10 ? 'packed' : ''}" aria-label="Session times">${times}</ul>
-            </article>`;
-          }
+          html += sortedSessions.map(session => {
+            try { return filmBox(session, cinema); }
+            catch (e) { console.warn('Listing left out:', session, e); return ''; }
+          }).join('');
           
           html += '</div>';
           
@@ -1314,6 +1326,67 @@
 
       // Keep the cinemas, search and repertory choice when the day changes
       applyCinemaChoice();
+    }
+
+    // Reading a picture's pixels needs permission from the poster site, asked for
+    // with crossorigin. "?print" avoids copies browsers saved without asking
+    const posterImg = address => `<img src="${esc(address)}?print" alt="" loading="lazy" crossorigin="anonymous">`;
+
+    function filmBox(session, cinema) {
+      const isDouble = session.isDoubleFeature || session.films;
+      const isImax = cinema.cinema === 'Imax Melbourne';
+      
+      let poster;
+      if (isDouble && session.films && session.films.length >= 2 && session.films[0]?.posterPath && session.films[1]?.posterPath) {
+        poster = `<div class="poster double">
+          ${posterImg(session.films[0].posterPath)}
+          ${posterImg(session.films[1].posterPath)}
+        </div>`;
+      } else if (session.posterPath) {
+        poster = `<div class="poster">${posterImg(session.posterPath)}</div>`;
+      } else {
+        poster = '<div class="poster empty"></div>';
+      }
+      
+      const meta = [];
+      if (session.year) meta.push(`<span>${session.year}</span>`);
+      if (session.runtime) {
+        const hours = Math.floor(session.runtime / 60);
+        const mins = session.runtime % 60;
+        const runtimeStr = hours > 0 ? `${hours}h ${mins.toString().padStart(2, '0')}m` : `${mins}m`;
+        meta.push(`<span>${runtimeStr}</span>`);
+      }
+      if (session.rating) meta.push(`<span class="rating">★ ${session.rating.toFixed(1)}</span>`);
+      if (session.trailerUrl) meta.push(`<a href="${esc(session.trailerUrl)}" target="_blank" rel="noopener" class="trailer-link">▶ Trailer</a>`);
+      
+      const premiumTimes = session.premiumTimes || [];
+      const timeList = session.times;
+      const times = timeList.map(t => {
+        const isGeneric = t.toLowerCase().includes('see website');
+        const hasPremium = isImax && premiumTimes.includes(t);
+        const isPast = isTimePast(t, currentDayIndex);
+        return `<li class="film-time ${isGeneric ? 'see-website' : ''} ${isPast ? 'past' : ''}" data-premium="${hasPremium}">${esc(t)}${isPast ? PAST_NOTE : ''}</li>`;
+      }).join('');
+      
+      const tags = [...session.tags];
+      if (isDouble && !tags.some(t => /double/i.test(t))) tags.unshift('Double feature');
+      const hasPremiumSession = isImax && premiumTimes.length > 0;
+      const filmYear = session.year ? parseInt(session.year) : null;
+      
+      return `<article class="film-card ${isDouble ? 'double-feature' : ''}" data-title="${esc([session.title, ...session.tags].join(' ').toLowerCase())}" data-has-premium="${hasPremiumSession}" data-year="${filmYear || ''}">
+        ${poster}
+        <div class="film-info">
+          <div class="film-head">
+            <h3 class="${session.title.length > 40 ? 'long' : ''}"><a href="${esc(session.url)}" target="_blank" rel="noopener">${esc(session.title)}</a></h3>
+            ${meta.length ? `<div class="film-meta">${meta.join('')}</div>` : ''}
+            ${tags.length ? `<ul class="film-tags">${tags.map(t => `<li class="${/^\d+mm$/.test(t) ? 'keep-case' : ''}">${esc(t)}</li>`).join('')}</ul>` : ''}
+          </div>
+          <div class="film-text">
+            ${session.overview ? `<p class="film-overview">${esc(session.overview)}</p>` : ''}
+          </div>
+        </div>
+        <ul class="film-times ${timeList.length > 4 ? 'many' : ''} ${timeList.length > 8 ? 'lots' : ''} ${timeList.length > 10 ? 'packed' : ''}" aria-label="Session times">${times}</ul>
+      </article>`;
     }
 
     // Arrows either side of the cinema row: each press moves on by one name (two
@@ -1352,8 +1425,6 @@
       navSettled = setTimeout(() => { navTarget = null; }, 150);
     }, { passive: true });
     navRow.addEventListener('scroll', updateNavArrows, { passive: true });
-    new ResizeObserver(updateNavArrows).observe(navRow);
-    document.fonts.ready.then(updateNavArrows);
 
     // Press a cinema to see just that one; press more to add them. With none
     // marked, or all of them, everything shows and All is marked instead
@@ -1381,87 +1452,110 @@
       saveCinemaChoice();
     });
 
-    // Set stars round the sign, whatever its size: one in each corner, the rest
-    // evenly between, so every side mirrors the one opposite
-    const sign = document.querySelector('.sign');
-    const signStars = document.querySelector('.sign-stars');
-    // Four hand-wobbled stars, so the ring looks printed like the title
-    const STAR_PATHS = [
-      'M11.5 3.6L12.6 3.9L12.8 5.7L13.9 7.4L14.1 9.9L16.8 10.1L19.5 10.2L21.3 10.5L20.9 10.4L19.5 11.5L18.1 12.9L16.1 14.6L16.7 17.2L17.7 19.7L18.2 21.4L17.1 21.1L15.6 19.8L13.6 18.7L11.7 17.7L10 18.5L7.8 20.5L6.3 21.1L6.6 20.5L6.4 19.2L6.9 16.9L8 14.8L5.4 13.3L4 11.9L2.6 10.2L3.4 10L4.5 9.9L6.8 10.2L9.3 9.3L10.3 7.2L11.2 4.8z',
-      'M11.5 3.9L12.2 3.4L13.2 5.2L13.9 7.2L14.3 9.7L17.2 9.7L19.1 9.5L21.4 10L21 10.6L19.7 11.9L17.7 12.8L16.5 14.6L16.4 17.4L17.1 19.4L17.6 21L17.3 21.3L16.1 20.3L14.2 18.7L11.7 17.2L9.6 18.6L8.1 20L6.1 20.9L6 20.5L7 18.6L7.1 16.8L7.7 14.9L6.1 13.2L4.1 11.6L3.1 10.1L2.7 10L4.5 9.8L6.8 9.4L9.9 9.6L10.5 7.4L11 5.1z',
-      'M11.5 3.6L12.3 3.9L12.5 5.9L13.6 7.8L14.1 10L16.8 9.7L19.2 9.5L20.8 10.1L21.3 10.2L19.9 11.3L18.1 12.8L16 14.5L17.2 17.5L17.7 18.9L17.8 21.3L17.4 20.7L15.6 20.1L13.5 18.5L11.8 17.9L9.4 18.6L8.1 20.4L6.1 20.7L5.8 20.5L6.3 19L7.3 16.4L7.6 14.1L6.1 13.3L3.6 11.5L2.7 10.2L3.2 10.5L5 9.7L6.8 9.7L9.2 9.6L10.3 6.8L10.8 4.7z',
-      'M11.5 3.6L11.9 3.1L12.5 5.5L13.8 7L14.9 9.9L16.7 9.3L19.4 9.9L21.3 10.5L21.3 10.7L19.8 11.6L17.9 13.4L16.1 14.9L17 17.1L17.4 19.2L17.5 20.7L17.8 20.8L15.4 20.2L13.6 18.9L12.1 18.1L10.1 19.4L8.3 19.8L6.6 21.1L5.7 20.5L6.4 19.5L7.1 17L7.9 14.5L5.8 13.1L3.7 11.1L2.5 10.9L3.3 9.7L4.4 10.1L6.7 9.9L8.9 9.3L10.2 7.4L11.3 4.8z'
-    ];
-    let starSpots = []; // clockwise from the top left corner
-    let starScale = 1;
-    function spaceStars() {
-      const band = parseFloat(getComputedStyle(sign).paddingTop);
-      const w = sign.offsetWidth - band, h = sign.offsetHeight - band; // corner star to corner star
-      const across = Math.round(w / (band * 0.86)), down = Math.round(h / (band * 0.86));
-      const side = (n, spot) => Array.from({ length: n }, (_, i) => spot(i / n));
-      starSpots = [
-        ...side(across, t => [w * t, 0]), ...side(down, t => [w, h * t]),
-        ...side(across, t => [w * (1 - t), h]), ...side(down, t => [0, h * (1 - t)])
-      ].map(([x, y]) => [x + band / 2, y + band / 2]);
-      starScale = band * 0.6 / 20;
-      signStars.innerHTML = starSpots.map((_, i) => `<path d="${STAR_PATHS[(i * 7 + (i >> 2)) % 4]}"/>`).join('');
-      placeStars();
+    function esc(text) {
+      if (!text) return '';
+      const d = document.createElement('div');
+      d.textContent = text;
+      return d.innerHTML.replace(/"/g, '&quot;'); // also used inside attributes
     }
+    
+    // Older films only: released before last year
+    const repertoryOnBtn = document.getElementById('repertory-on');
+    const repertoryOffBtn = document.getElementById('repertory-off');
+    const currentYear = parseInt(melbourneDateKey(0), 10);
+    const repertoryCutoff = currentYear - 2;
+    document.getElementById('repertory-year').textContent = repertoryCutoff + 1;
+    let repertoryMode = false;
 
-    // The stars travel round the sign like marquee lights: briefly when the page
-    // opens, and again while it's hovered or after a tap. They slow down and
-    // always stop with a star in each corner. Never under "reduce motion"
-    const STAR_SPEED = 1.6; // places a second
-    const stillness = matchMedia('(prefers-reduced-motion: reduce)');
-    let starShift = 0; // how far every star has moved towards the next one's place
-    let starFrame = null, starClock = 0, starsUntil = 0, starStop = null;
-    function placeStars() {
-      const part = starShift % 1;
-      [...signStars.children].forEach((star, i) => {
-        const [x, y] = starSpots[i], [nextX, nextY] = starSpots[(i + 1) % starSpots.length];
-        star.setAttribute('transform', `translate(${x + (nextX - x) * part} ${y + (nextY - y) * part}) scale(${starScale}) translate(-12 -12.6)`);
-      });
-    }
-    function moveStars(now) {
-      const seconds = Math.min(0.05, (now - starClock) / 1000);
-      starClock = now;
-      if (now < starsUntil) {
-        starStop = null;
-        starShift += STAR_SPEED * seconds;
-      } else {
-        // Ease to the next full place but one
-        starStop ??= Math.ceil(starShift) + 1;
-        starShift += Math.min(STAR_SPEED, Math.max(0.12, (starStop - starShift) * 1.6)) * seconds;
-        if (starShift >= starStop) {
-          starShift = 0;
-          starFrame = starStop = null;
-          placeStars();
-          return;
+    // So "dont", "don't" typed on a phone (curly quote) and accents all match
+    const plain = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2018\u2019"\u201c\u201d]/g, '').replace(/\s+/g, ' ').trim();
+
+    // Works out what shows from everything at once: search, repertory mode,
+    // premium seats and the chosen cinemas. Run it after any of them changes,
+    // and after a new day is drawn
+    const searchInput = document.getElementById('film-search');
+    const noMatches = document.getElementById('no-matches');
+    function applyFilters() {
+      const query = plain(searchInput.value);
+      const filtering = query !== '' || repertoryMode;
+      let found = 0;
+
+      document.querySelectorAll('.cinema-section').forEach(section => {
+        const premiumOnly = section.querySelector('.premium-toggle')?.checked || false;
+        let matches = 0;
+        section.querySelectorAll('.film-card').forEach(card => {
+          const year = parseInt(card.dataset.year, 10);
+          const shows = plain(card.dataset.title).includes(query)
+            && (!repertoryMode || year <= repertoryCutoff)
+            && (!premiumOnly || card.dataset.hasPremium === 'true');
+          card.classList.toggle('filtered-out', !shows);
+          if (shows) matches++;
+        });
+
+        section.querySelector('.no-premium-sessions')?.classList.toggle('visible', premiumOnly && matches === 0);
+        section.classList.toggle('filtered-out', filtering && matches === 0);
+
+        // Lists only fold to three when nothing is being filtered, and go back to how they were afterwards
+        const list = section.querySelector('.film-list');
+        const more = section.querySelector('.show-more-btn');
+        if (more) {
+          const open = list.dataset.open === 'true';
+          list.classList.toggle('collapsed', !open && !filtering && !premiumOnly);
+          more.hidden = filtering || premiumOnly;
+          more.textContent = open ? 'Less ▲' : `All ${more.dataset.total} films ▼`;
+          more.setAttribute('aria-expanded', String(open));
         }
+        if (!section.classList.contains('hidden')) found += matches;
+      });
+
+      noMatches.hidden = !filtering || found > 0 || !document.querySelector('.cinema-section');
+      if (!noMatches.hidden) {
+        const day = relativeDay(globalData.days[currentDayIndex]) || `on ${dayLabel(globalData.days[currentDayIndex]).name}`;
+        document.getElementById('no-matches-text').textContent = [
+          query ? `No films match \u201c${searchInput.value.trim()}\u201d` : 'No films',
+          repertoryMode && `released before ${repertoryCutoff + 1}`,
+          allBtn.getAttribute('aria-pressed') !== 'true' && 'at the cinemas you\u2019ve picked',
+          day
+        ].filter(Boolean).join(' ');
       }
-      placeStars();
-      starFrame = requestAnimationFrame(moveStars);
     }
-    function runStars(milliseconds) {
-      if (stillness.matches) return;
-      starsUntil = performance.now() + milliseconds;
-      if (starFrame) return;
-      starClock = performance.now();
-      starFrame = requestAnimationFrame(moveStars);
+
+    searchInput.addEventListener('input', applyFilters);
+
+    document.getElementById('clear-filters').addEventListener('click', () => {
+      searchInput.value = '';
+      setRepertoryMode(false);
+      allBtn.click();
+      searchInput.focus();
+    });
+
+    function setRepertoryMode(on) {
+      repertoryMode = on;
+      repertoryOnBtn.setAttribute('aria-pressed', String(on));
+      repertoryOffBtn.setAttribute('aria-pressed', String(!on));
+      applyFilters();
     }
-    sign.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') runStars(Infinity); });
-    sign.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') starsUntil = 0; });
-    sign.addEventListener('click', () => { if (starsUntil !== Infinity) runStars(2200); });
 
-    new ResizeObserver(spaceStars).observe(sign);
-    runStars(2200);
+    const repertoryLabel = document.getElementById('repertory-label');
+    repertoryLabel.addEventListener('click', () => repertoryLabel.classList.toggle('open'));
+    repertoryLabel.addEventListener('mouseleave', () => repertoryLabel.classList.remove('open'));
+    document.addEventListener('click', (e) => { if (!repertoryLabel.contains(e.target)) repertoryLabel.classList.remove('open'); });
 
+    repertoryOnBtn.addEventListener('click', () => setRepertoryMode(true));
+    repertoryOffBtn.addEventListener('click', () => setRepertoryMode(false));
+    
+    loadSessions();
+    document.addEventListener('visibilitychange', keepCurrent);
+    window.addEventListener('pageshow', keepCurrent);
+    setInterval(keepCurrent, 60000);
+  </script>
+
+  <!-- Decoration. Each has a script of its own, after the listings, so that if
+       one fails nothing else does. Nothing above may depend on these -->
+  <script>
     // Prints each poster as fine black specks on paper, like a photocopied
     // newspaper ad. Every poster is balanced to its own lights and darks first,
     // so pale and dark ones come out equally strong
-    // Reading a picture's pixels needs permission from the poster site, asked for
-    // with crossorigin. "?print" avoids copies browsers saved without asking
-    const posterImg = address => `<img src="${esc(address)}?print" alt="" loading="lazy" crossorigin="anonymous">`;
     const printedPosters = new Map(); // finished pictures, by address and size
     const posterQueue = [];
     let printing = false;
@@ -1577,6 +1671,111 @@
       }
     }
 
+    // Three quick box blurs, which add up to a smooth one
+    function blurred(tone, w, h, size) {
+      const reach = Math.max(1, Math.round((Math.sqrt(4 * size * size + 1) - 1) / 2));
+      let from = tone, to = new Float32Array(tone.length);
+      const pass = (lines, length, step, next) => {
+        for (let l = 0; l < lines; l++) {
+          const start = l * next, at = i => from[start + Math.min(length - 1, Math.max(0, i)) * step];
+          let sum = 0;
+          for (let i = -reach; i <= reach; i++) sum += at(i);
+          for (let i = 0; i < length; i++) {
+            to[start + i * step] = sum / (2 * reach + 1);
+            sum += at(i + reach + 1) - at(i - reach);
+          }
+        }
+        [from, to] = [to, from === tone ? new Float32Array(tone.length) : from];
+      };
+      for (let n = 0; n < 3; n++) { pass(h, w, 1, w); pass(w, h, w, 1); }
+      return from;
+    }
+
+    // From here posters stay hidden until they're printed
+    document.documentElement.classList.add('prints');
+    document.querySelectorAll('.poster img').forEach(img => { if (img.complete && img.naturalWidth) queuePoster(img); });
+  </script>
+  <script>
+    // Set stars round the sign, whatever its size: one in each corner, the rest
+    // evenly between, so every side mirrors the one opposite
+    const sign = document.querySelector('.sign');
+    const signStars = document.querySelector('.sign-stars');
+    // Four hand-wobbled stars, so the ring looks printed like the title
+    const STAR_PATHS = [
+      'M11.5 3.6L12.6 3.9L12.8 5.7L13.9 7.4L14.1 9.9L16.8 10.1L19.5 10.2L21.3 10.5L20.9 10.4L19.5 11.5L18.1 12.9L16.1 14.6L16.7 17.2L17.7 19.7L18.2 21.4L17.1 21.1L15.6 19.8L13.6 18.7L11.7 17.7L10 18.5L7.8 20.5L6.3 21.1L6.6 20.5L6.4 19.2L6.9 16.9L8 14.8L5.4 13.3L4 11.9L2.6 10.2L3.4 10L4.5 9.9L6.8 10.2L9.3 9.3L10.3 7.2L11.2 4.8z',
+      'M11.5 3.9L12.2 3.4L13.2 5.2L13.9 7.2L14.3 9.7L17.2 9.7L19.1 9.5L21.4 10L21 10.6L19.7 11.9L17.7 12.8L16.5 14.6L16.4 17.4L17.1 19.4L17.6 21L17.3 21.3L16.1 20.3L14.2 18.7L11.7 17.2L9.6 18.6L8.1 20L6.1 20.9L6 20.5L7 18.6L7.1 16.8L7.7 14.9L6.1 13.2L4.1 11.6L3.1 10.1L2.7 10L4.5 9.8L6.8 9.4L9.9 9.6L10.5 7.4L11 5.1z',
+      'M11.5 3.6L12.3 3.9L12.5 5.9L13.6 7.8L14.1 10L16.8 9.7L19.2 9.5L20.8 10.1L21.3 10.2L19.9 11.3L18.1 12.8L16 14.5L17.2 17.5L17.7 18.9L17.8 21.3L17.4 20.7L15.6 20.1L13.5 18.5L11.8 17.9L9.4 18.6L8.1 20.4L6.1 20.7L5.8 20.5L6.3 19L7.3 16.4L7.6 14.1L6.1 13.3L3.6 11.5L2.7 10.2L3.2 10.5L5 9.7L6.8 9.7L9.2 9.6L10.3 6.8L10.8 4.7z',
+      'M11.5 3.6L11.9 3.1L12.5 5.5L13.8 7L14.9 9.9L16.7 9.3L19.4 9.9L21.3 10.5L21.3 10.7L19.8 11.6L17.9 13.4L16.1 14.9L17 17.1L17.4 19.2L17.5 20.7L17.8 20.8L15.4 20.2L13.6 18.9L12.1 18.1L10.1 19.4L8.3 19.8L6.6 21.1L5.7 20.5L6.4 19.5L7.1 17L7.9 14.5L5.8 13.1L3.7 11.1L2.5 10.9L3.3 9.7L4.4 10.1L6.7 9.9L8.9 9.3L10.2 7.4L11.3 4.8z'
+    ];
+    let starSpots = []; // clockwise from the top left corner
+    let starScale = 1;
+    function spaceStars() {
+      const band = parseFloat(getComputedStyle(sign).paddingTop);
+      const w = sign.offsetWidth - band, h = sign.offsetHeight - band; // corner star to corner star
+      const across = Math.round(w / (band * 0.86)), down = Math.round(h / (band * 0.86));
+      const side = (n, spot) => Array.from({ length: n }, (_, i) => spot(i / n));
+      starSpots = [
+        ...side(across, t => [w * t, 0]), ...side(down, t => [w, h * t]),
+        ...side(across, t => [w * (1 - t), h]), ...side(down, t => [0, h * (1 - t)])
+      ].map(([x, y]) => [x + band / 2, y + band / 2]);
+      starScale = band * 0.6 / 20;
+      signStars.innerHTML = starSpots.map((_, i) => `<path d="${STAR_PATHS[(i * 7 + (i >> 2)) % 4]}"/>`).join('');
+      placeStars();
+    }
+
+    // The stars travel round the sign like marquee lights: briefly when the page
+    // opens, and again while it's hovered or after a tap. They slow down and
+    // always stop with a star in each corner. Never under "reduce motion"
+    const STAR_SPEED = 1.6; // places a second
+    const stillness = matchMedia('(prefers-reduced-motion: reduce)');
+    let starShift = 0; // how far every star has moved towards the next one's place
+    let starFrame = null, starClock = 0, starsUntil = 0, starStop = null;
+    function placeStars() {
+      const part = starShift % 1;
+      [...signStars.children].forEach((star, i) => {
+        const [x, y] = starSpots[i], [nextX, nextY] = starSpots[(i + 1) % starSpots.length];
+        star.setAttribute('transform', `translate(${x + (nextX - x) * part} ${y + (nextY - y) * part}) scale(${starScale}) translate(-12 -12.6)`);
+      });
+    }
+    function moveStars(now) {
+      const seconds = Math.min(0.05, (now - starClock) / 1000);
+      starClock = now;
+      if (now < starsUntil) {
+        starStop = null;
+        starShift += STAR_SPEED * seconds;
+      } else {
+        // Ease to the next full place but one
+        starStop ??= Math.ceil(starShift) + 1;
+        starShift += Math.min(STAR_SPEED, Math.max(0.12, (starStop - starShift) * 1.6)) * seconds;
+        if (starShift >= starStop) {
+          starShift = 0;
+          starFrame = starStop = null;
+          placeStars();
+          return;
+        }
+      }
+      placeStars();
+      starFrame = requestAnimationFrame(moveStars);
+    }
+    function runStars(milliseconds) {
+      if (stillness.matches) return;
+      starsUntil = performance.now() + milliseconds;
+      if (starFrame) return;
+      starClock = performance.now();
+      starFrame = requestAnimationFrame(moveStars);
+    }
+    sign.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') runStars(Infinity); });
+    sign.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') starsUntil = 0; });
+    sign.addEventListener('click', () => { if (starsUntil !== Infinity) runStars(2200); });
+
+    new ResizeObserver(spaceStars).observe(sign);
+    runStars(2200);
+  </script>
+  <script>
+    // Keeps the cinema row's arrows right as its size changes
+    new ResizeObserver(updateNavArrows).observe(navRow);
+    document.fonts.ready.then(updateNavArrows);
+
     // The ends of the cinema row break up into the same specks as the posters
     let fadeDrawn;
     function speckFades() {
@@ -1602,120 +1801,6 @@
       }
     }
     new ResizeObserver(speckFades).observe(navRow);
-
-    // Three quick box blurs, which add up to a smooth one
-    function blurred(tone, w, h, size) {
-      const reach = Math.max(1, Math.round((Math.sqrt(4 * size * size + 1) - 1) / 2));
-      let from = tone, to = new Float32Array(tone.length);
-      const pass = (lines, length, step, next) => {
-        for (let l = 0; l < lines; l++) {
-          const start = l * next, at = i => from[start + Math.min(length - 1, Math.max(0, i)) * step];
-          let sum = 0;
-          for (let i = -reach; i <= reach; i++) sum += at(i);
-          for (let i = 0; i < length; i++) {
-            to[start + i * step] = sum / (2 * reach + 1);
-            sum += at(i + reach + 1) - at(i - reach);
-          }
-        }
-        [from, to] = [to, from === tone ? new Float32Array(tone.length) : from];
-      };
-      for (let n = 0; n < 3; n++) { pass(h, w, 1, w); pass(w, h, w, 1); }
-      return from;
-    }
-
-    function esc(text) {
-      if (!text) return '';
-      const d = document.createElement('div');
-      d.textContent = text;
-      return d.innerHTML.replace(/"/g, '&quot;'); // also used inside attributes
-    }
-    
-    // Older films only: released before last year
-    const repertoryOnBtn = document.getElementById('repertory-on');
-    const repertoryOffBtn = document.getElementById('repertory-off');
-    const currentYear = parseInt(melbourneDateKey(0), 10);
-    const repertoryCutoff = currentYear - 2;
-    document.getElementById('repertory-year').textContent = repertoryCutoff + 1;
-    let repertoryMode = false;
-
-    // So "dont", "don't" typed on a phone (curly quote) and accents all match
-    const plain = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2018\u2019"\u201c\u201d]/g, '').replace(/\s+/g, ' ').trim();
-
-    // Works out what shows from everything at once: search, repertory mode,
-    // premium seats and the chosen cinemas. Run it after any of them changes,
-    // and after a new day is drawn
-    const searchInput = document.getElementById('film-search');
-    const noMatches = document.getElementById('no-matches');
-    function applyFilters() {
-      const query = plain(searchInput.value);
-      const filtering = query !== '' || repertoryMode;
-      let found = 0;
-
-      document.querySelectorAll('.cinema-section').forEach(section => {
-        const premiumOnly = section.querySelector('.premium-toggle')?.checked || false;
-        let matches = 0;
-        section.querySelectorAll('.film-card').forEach(card => {
-          const year = parseInt(card.dataset.year, 10);
-          const shows = plain(card.dataset.title).includes(query)
-            && (!repertoryMode || year <= repertoryCutoff)
-            && (!premiumOnly || card.dataset.hasPremium === 'true');
-          card.classList.toggle('filtered-out', !shows);
-          if (shows) matches++;
-        });
-
-        section.querySelector('.no-premium-sessions')?.classList.toggle('visible', premiumOnly && matches === 0);
-        section.classList.toggle('filtered-out', filtering && matches === 0);
-
-        // Lists only fold to three when nothing is being filtered, and go back to how they were afterwards
-        const list = section.querySelector('.film-list');
-        const more = section.querySelector('.show-more-btn');
-        if (more) {
-          const open = list.dataset.open === 'true';
-          list.classList.toggle('collapsed', !open && !filtering && !premiumOnly);
-          more.hidden = filtering || premiumOnly;
-          more.textContent = open ? 'Less ▲' : `All ${more.dataset.total} films ▼`;
-          more.setAttribute('aria-expanded', String(open));
-        }
-        if (!section.classList.contains('hidden')) found += matches;
-      });
-
-      noMatches.hidden = !filtering || found > 0 || !document.querySelector('.cinema-section');
-      if (!noMatches.hidden) {
-        const day = relativeDay(globalData.days[currentDayIndex]) || `on ${dayLabel(globalData.days[currentDayIndex]).name}`;
-        document.getElementById('no-matches-text').textContent = [
-          query ? `No films match \u201c${searchInput.value.trim()}\u201d` : 'No films',
-          repertoryMode && `released before ${repertoryCutoff + 1}`,
-          allBtn.getAttribute('aria-pressed') !== 'true' && 'at the cinemas you\u2019ve picked',
-          day
-        ].filter(Boolean).join(' ');
-      }
-    }
-
-    searchInput.addEventListener('input', applyFilters);
-
-    document.getElementById('clear-filters').addEventListener('click', () => {
-      searchInput.value = '';
-      setRepertoryMode(false);
-      allBtn.click();
-      searchInput.focus();
-    });
-
-    function setRepertoryMode(on) {
-      repertoryMode = on;
-      repertoryOnBtn.setAttribute('aria-pressed', String(on));
-      repertoryOffBtn.setAttribute('aria-pressed', String(!on));
-      applyFilters();
-    }
-
-    const repertoryLabel = document.getElementById('repertory-label');
-    repertoryLabel.addEventListener('click', () => repertoryLabel.classList.toggle('open'));
-    repertoryLabel.addEventListener('mouseleave', () => repertoryLabel.classList.remove('open'));
-    document.addEventListener('click', (e) => { if (!repertoryLabel.contains(e.target)) repertoryLabel.classList.remove('open'); });
-
-    repertoryOnBtn.addEventListener('click', () => setRepertoryMode(true));
-    repertoryOffBtn.addEventListener('click', () => setRepertoryMode(false));
-    
-    loadSessions();
   </script>
 </body>
 </html>

@@ -14,7 +14,7 @@ const {
   generateQueryVariants,
   scoreCandidate
 } = require('./title-pipeline');
-const { mergeSessions, applyFallback, updateHealth, findOverride } = require('./session-data');
+const { mergeSessions, applyFallback, updateHealth, sortSavedFilms, findOverride } = require('./session-data');
 
 // ============================================================================
 // CONFIGURATION
@@ -29,7 +29,7 @@ const OUTPUT_DIR = TEST_MODE ? path.join(__dirname, '..', 'test-output') : DATA_
 
 const TMDB_API_KEY = process.env.TMDB_API_KEY;
 const TMDB_BASE = 'https://api.themoviedb.org/3';
-const TMDB_CACHE_DAYS = 14; // refresh ratings, posters and trailers this often
+const TMDB_GIVE_UP_AFTER = 5; // failed lookups in a row: it's down, so stop asking
 
 const SCORE_OK = 0.8;        // at or above: confident match
 const SCORE_FLOOR = 0.65;    // below: better to show no poster than the wrong one
@@ -42,9 +42,10 @@ const SCRAPER_TIMEOUT_MS = 120000;
 
 const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 
-const tmdbCache = new Map();
 const tmdbInFlight = new Map();  // cache key -> in-flight Promise
 const needsReview = [];          // titles for a human to check
+
+const STARTED_AT = new Date().toISOString();
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -75,14 +76,12 @@ function writeJson(file, value) {
   fs.writeFileSync(path.join(OUTPUT_DIR, file), JSON.stringify(value, null, 2));
 }
 
-// Entries without `fetchedAt` came from the old title matcher, so they are redone.
-for (const [key, value] of Object.entries(readJson('tmdb-cache.json', {}))) {
-  const ageDays = (Date.now() - new Date(value.fetchedAt)) / 86400000;
-  if (value.tmdbId && ageDays < TMDB_CACHE_DAYS) tmdbCache.set(key, value);
-}
+// Film details saved by earlier runs. Old ones are only used if TMDB fails.
+const { fresh: tmdbCache, old: tmdbOld } = sortSavedFilms(readJson('tmdb-cache.json', {}));
+const lookups = { ok: 0, failed: 0, failedInARow: 0 };
 const tmdbOverrides = readJson('tmdb-overrides.json', {});
 const titleRules = loadTitleRules();
-console.log(`TMDB cache: ${tmdbCache.size} fresh entries`);
+console.log(`TMDB cache: ${tmdbCache.size} fresh entries, ${tmdbOld.size} due for a refresh`);
 
 // Standardise time to format "H:MMam" or "H:MMpm" (e.g., "2:30pm", "10:00am")
 function standardiseTime(timeStr) {
@@ -158,20 +157,41 @@ async function findFilm(title, context = {}) {
   if (!result || (override && result.tmdbId !== overrideId)) {
     // The days scrape in parallel, so share one lookup per film between them.
     if (!tmdbInFlight.has(key)) {
-      const lookup = (override ? fetchByOverride(title, override) : searchTMDB(title, context))
+      const lookup = askTMDB(() => override ? fetchByOverride(title, override) : searchTMDB(title, context))
         .catch(e => {
-          console.error(`  TMDB lookup failed for "${title}": ${e.message}`);
-          return { ...NO_MATCH, failed: true };
+          const old = tmdbOld.get(key);
+          const usable = old && (!override || old.tmdbId === overrideId);
+          console.error(`  TMDB lookup failed for "${title}": ${e.message}${usable ? '. Using the details from last time' : ''}`);
+          return usable ? old : { ...NO_MATCH, failed: true };
         })
         .finally(() => tmdbInFlight.delete(key));
       tmdbInFlight.set(key, lookup);
     }
     result = await tmdbInFlight.get(key);
-    if (result.tmdbId) tmdbCache.set(key, result);
+    if (result.tmdbId && result !== tmdbOld.get(key)) tmdbCache.set(key, result);
   }
   if (!override) return result;
   const { review, ...film } = result; // a manual fix has settled it
   return film;
+}
+
+// Keeps count of how TMDB is doing. Once it's clearly down, fails straight away:
+// waiting on every film would run the whole job out of time.
+async function askTMDB(ask) {
+  if (lookups.failedInARow >= TMDB_GIVE_UP_AFTER) {
+    lookups.failed++;
+    throw new Error('TMDB is down');
+  }
+  try {
+    const result = await ask();
+    lookups.ok++;
+    lookups.failedInARow = 0;
+    return result;
+  } catch (e) {
+    lookups.failed++;
+    lookups.failedInARow++;
+    throw e;
+  }
 }
 
 async function searchTMDB(title, context) {
@@ -1169,7 +1189,10 @@ async function findDoubleFeature(rawTitle) {
   const [whole, ...halves] = await Promise.all([parsed, ...titles.map(t => parseTitle(t, titleRules))]
     .map(({ title, year }) => findFilm(title, { year })));
   const isFilm = ({ tmdbId, review }) => Boolean(tmdbId) && (!review || review.score >= SCORE_OK);
-  return !whole.failed && !isFilm(whole) && halves.every(isFilm) ? titles : null;
+  if (isFilm(whole) || !halves.every(isFilm)) return null;
+  // If the whole couldn't be looked up, it may still be one film, unless both
+  // halves are known from an earlier run: the whole would be too
+  return !whole.failed || halves.every(f => f.fetchedAt < STARTED_AT) ? titles : null;
 }
 
 async function enrichSession(session, cinema) {
@@ -1343,8 +1366,8 @@ async function main() {
   writeJson(OUTPUT_FILENAME, { generatedAt, days });
   writeJson('needs-review.json', { generatedAt, count: needsReview.length, items: needsReview });
   if (!TEST_MODE) {
-    writeJson('tmdb-cache.json', Object.fromEntries([...tmdbCache].sort(([a], [b]) => a.localeCompare(b))));
-    writeJson('scraper-health.json', updateHealth(readJson('scraper-health.json', null), names, broken, generatedAt));
+    writeJson('tmdb-cache.json', Object.fromEntries([...new Map([...tmdbOld, ...tmdbCache])].sort(([a], [b]) => a.localeCompare(b))));
+    writeJson('scraper-health.json', updateHealth(readJson('scraper-health.json', null), names, days, generatedAt, lookups));
   }
   console.log(`\nSaved to ${path.relative(process.cwd(), OUTPUT_DIR)}/. ${needsReview.length} title(s) need review.`);
 }
