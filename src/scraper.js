@@ -470,7 +470,7 @@ async function scrapeCinemaNova(page, targetDate) {
     times: days.filter(d => isTarget(d.date)).flatMap(d => d.times).filter(t => /^\d{1,2}:\d{2}$/.test(t))
   })).filter(f => f.title && f.times.length);
   // Today's films stay on the page without times once they've all started
-  if (films.length && !sessions.length && targetDate !== getMelbourneDateStr(0)) {
+  if (films.length && !sessions.length && targetDate > getMelbourneDateStr(0)) {
     throw new Error(`no times found for any of ${films.length} films`);
   }
   return { cinema: 'Cinema Nova', url, sessions };
