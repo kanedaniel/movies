@@ -3,6 +3,7 @@
 //   parseTitle            raw scraped title -> { title, tags, year, unknownPrefix }
 //                         e.g. "DUNE: PART THREE - IMAX 70MM"
 //                           -> { title: "Dune: Part Three", tags: ["IMAX", "70mm"] }
+//   splitDoubleFeature    raw scraped title -> its two films, or null
 //   generateQueryVariants clean title -> TMDB searches to try
 //   scoreCandidate        how well a TMDB result matches the clean title
 //   isSameTitle           true when two titles differ only in case/punctuation/accents
@@ -193,6 +194,39 @@ function readEnding(t) {
   return null;
 }
 
+// ============================================================================
+// DOUBLE FEATURES
+// ============================================================================
+
+const NUMERAL = '(?:\\d+|one|two|three|four|five|i{1,3}|iv|v)';
+
+// Things that come with a film but aren't a second one: "X + Drag Bingo"
+const EXTRAS = /\b(?:q\s?(?:&|and|\+)\s?a|intro(?:duction)?|panel|talk|discussion|conversation|shorts?|live|dj|party|drinks|trivia|quiz|bingo|karaoke|shadow cast|performance|concert|workshop)\b/i;
+
+// Reads a title as two films: "Casablanca + Maltese Falcon, The". This is only a
+// guess, since "Romeo + Juliet" is one film, so the caller must check that both
+// halves are real films and the whole isn't.
+function splitDoubleFeature(rawTitle) {
+  const whole = decodeEntities(rawTitle || '').replace(/\s+/g, ' ').trim();
+  const t = whole.replace(/\s*(?:[-–—:]\s*)?[([]?\bdouble (?:feature|bill)\b[)\]]?$/i, '');
+  const labelled = t !== whole;
+
+  // "Dune: Part One & Two"
+  const parts = t.match(new RegExp(`^(.+ (?:part|vol(?:ume|\\.)?|chapter)) (${NUMERAL}) ?(?:&|\\+|and) ?(${NUMERAL})$`, 'i'));
+  if (parts) return [`${parts[1]} ${parts[2]}`, `${parts[1]} ${parts[3]}`];
+
+  const onPlus = t.split(/\s*\+\s+/); // "Yojimbo+ Sanjuro", but not "2+2=5"
+  // "Shrek and Shrek 2": the second starts with the first one's name
+  const sequel = t.match(/^((.+?)(?: \(\d{4}\))?) (?:and|&) (\2\b.+)$/i);
+  const onAnd = t.split(/ (?:and|&) /i); // too common in titles to trust unlabelled
+  let halves = null;
+  if (onPlus.length === 2) halves = onPlus;
+  else if (sequel) halves = [sequel[1], sequel[3]];
+  else if (labelled && onAnd.length === 2) halves = onAnd;
+  if (!halves || halves.some(h => !h || EXTRAS.test(h))) return null;
+  return halves;
+}
+
 function decodeEntities(s) {
   const named = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ', hellip: '…', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”' };
   return s
@@ -326,6 +360,7 @@ function scoreCandidate(candidate, title, knownYear = null, now = new Date()) {
 module.exports = {
   loadTitleRules,
   parseTitle,
+  splitDoubleFeature,
   displayTitle,
   generateQueryVariants,
   scoreCandidate,

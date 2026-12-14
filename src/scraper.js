@@ -9,6 +9,7 @@ const path = require('path');
 const {
   loadTitleRules,
   parseTitle,
+  splitDoubleFeature,
   displayTitle,
   generateQueryVariants,
   scoreCandidate
@@ -140,6 +141,13 @@ const NO_MATCH = {
 };
 
 async function fetchTMDB(title, context = {}) {
+  const { review, failed, ...film } = await findFilm(title, context);
+  if (review) pushReview({ ...review, cinema: context.cinema, scrapedTitle: context.rawTitle, listingUrl: context.listingUrl });
+  return film;
+}
+
+// The lookup itself, with a `review` note when the match is uncertain.
+async function findFilm(title, context = {}) {
   if (!TMDB_API_KEY) return NO_MATCH;
   const override = findOverride(tmdbOverrides, title, context);
   if (override === false) return NO_MATCH; // marked "not a film"
@@ -153,7 +161,7 @@ async function fetchTMDB(title, context = {}) {
       const lookup = (override ? fetchByOverride(title, override) : searchTMDB(title, context))
         .catch(e => {
           console.error(`  TMDB lookup failed for "${title}": ${e.message}`);
-          return NO_MATCH;
+          return { ...NO_MATCH, failed: true };
         })
         .finally(() => tmdbInFlight.delete(key));
       tmdbInFlight.set(key, lookup);
@@ -161,8 +169,9 @@ async function fetchTMDB(title, context = {}) {
     result = await tmdbInFlight.get(key);
     if (result.tmdbId) tmdbCache.set(key, result);
   }
-  if (result.review && !override) pushReview({ ...result.review, cinema: context.cinema, scrapedTitle: context.rawTitle, listingUrl: context.listingUrl });
-  return result;
+  if (!override) return result;
+  const { review, ...film } = result; // a manual fix has settled it
+  return film;
 }
 
 async function searchTMDB(title, context) {
@@ -1147,14 +1156,31 @@ async function scrapeCoburgDriveIn(page, targetDate) {
 // ENRICHMENT: clean titles, tags, TMDB details
 // ============================================================================
 
+// A title naming two films, when both are real films and the whole isn't one:
+// "Romeo + Juliet" stays whole. Returns the two titles, or null.
+async function findDoubleFeature(rawTitle) {
+  // Without the extras first, so "Westgate + Q&A" isn't a double
+  const parsed = parseTitle(rawTitle, titleRules);
+  const titles = splitDoubleFeature(rawTitle);
+  if (!titles || !(splitDoubleFeature(parsed.title) || parsed.tags.includes('Double feature'))) return null;
+  // A manual fix for the whole title wins
+  if (findOverride(tmdbOverrides, parsed.title, { rawTitle, year: parsed.year }) !== undefined) return null;
+
+  const [whole, ...halves] = await Promise.all([parsed, ...titles.map(t => parseTitle(t, titleRules))]
+    .map(({ title, year }) => findFilm(title, { year })));
+  const isFilm = ({ tmdbId, review }) => Boolean(tmdbId) && (!review || review.score >= SCORE_OK);
+  return !whole.failed && !isFilm(whole) && halves.every(isFilm) ? titles : null;
+}
+
 async function enrichSession(session, cinema) {
   const times = session.times.map(standardiseTime);
 
   // Double feature: look each film up separately
-  if (session.filmTitles) {
+  const filmTitles = session.filmTitles || await findDoubleFeature(session.title);
+  if (filmTitles) {
     const films = [];
-    const tags = [];
-    for (const raw of session.filmTitles) {
+    const tags = [...(session.tags || [])];
+    for (const raw of filmTitles) {
       const parsed = parseTitle(raw, titleRules);
       tags.push(...parsed.tags);
       const tmdb = await lookup(parsed, raw, cinema, session);
@@ -1168,7 +1194,7 @@ async function enrichSession(session, cinema) {
       times,
       url: session.url,
       isDoubleFeature: true,
-      films: films.map(({ review, fetchedAt, ...film }) => film),
+      films: films.map(({ fetchedAt, ...film }) => film),
       posterPath: films[0].posterPath,
       overview: films[0].overview,
       year: films[0].year,
