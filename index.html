@@ -28,15 +28,7 @@
     "name": "Melbourne Movie Times",
     "alternateName": "damovies.cool",
     "url": "https://damovies.cool/",
-    "description": "Daily movie session times across Melbourne's independent cinemas.",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://damovies.cool/?q={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
+    "description": "Daily movie session times across Melbourne's independent cinemas."
   }
   </script>
 
@@ -78,7 +70,7 @@
       --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath stroke='black' stroke-width='2' d='M1 1l10 10M11 1L1 11'/%3E%3C/svg%3E");
       --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpath fill='%23f5f3ec' d='M11.5 3.6L12.6 3.9L12.8 5.7L13.9 7.4L14.1 9.9L16.8 10.1L19.5 10.2L21.3 10.5L20.9 10.4L19.5 11.5L18.1 12.9L16.1 14.6L16.7 17.2L17.7 19.7L18.2 21.4L17.1 21.1L15.6 19.8L13.6 18.7L11.7 17.7L10 18.5L7.8 20.5L6.3 21.1L6.6 20.5L6.4 19.2L6.9 16.9L8 14.8L5.4 13.3L4 11.9L2.6 10.2L3.4 10L4.5 9.9L6.8 10.2L9.3 9.3L10.3 7.2L11.2 4.8z'/%3E%3C/svg%3E");
 
-      /* Rough edges, drawn once as small frames and tiled round a box by .rough
+      /* Rough edges, drawn once as small frames and tiled round each box
          below, which is far cheaper than a filter on every box. Each covers the
          box's straight edge with nibbles of the colour outside it, and has a clear
          margin so tiles don't show a seam. #161411 is --ink, #f5f3ec is --paper */
@@ -129,7 +121,7 @@
        mustn't be transparent: Safari then skips the whole edge on any box with
        something animated in it, like a double feature's posters */
     .sign::before, .sign-face::before, .programme::after, .day-menu::after, .film-card::after,
-    .no-sessions::after, .stale-notice::after, .no-premium-sessions::after, .no-matches::after, .error-state::after, .loading::after {
+    .no-sessions::after, .stale-notice::after, .no-matches::after, .error-state::after, .loading::after {
       content: '';
       position: absolute;
       inset: 0;
@@ -492,7 +484,7 @@
     /* A quiet line under the cinema's name */
     .cinema-note { color: var(--paper-dim); font-size: 0.72rem; padding: 0 0.5rem 0.55rem; margin-top: -0.35rem; }
 
-    .no-sessions, .stale-notice, .no-premium-sessions, .no-matches, .error-state, .loading {
+    .no-sessions, .stale-notice, .no-matches, .error-state, .loading {
       position: relative;
       background: var(--paper);
       border-radius: var(--radius);
@@ -521,20 +513,6 @@
     .loading { font-size: 0.85rem; }
     .error-state h2 { font-family: var(--heading); font-size: 1.7rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.5rem; }
     .no-sessions { margin-bottom: 0; }
-
-    /* IMAX premium seats */
-    .premium-toggle-container { display: none; }
-    .premium-toggle-container.visible {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: var(--paper);
-      padding: 0 0.5rem 0.5rem;
-    }
-    .premium-toggle-container label { cursor: pointer; }
-    .premium-toggle { width: 22px; height: 22px; accent-color: var(--paper); flex-shrink: 0; cursor: pointer; }
-    .no-premium-sessions { display: none; }
-    .no-premium-sessions.visible { display: block; }
 
     .film-list.collapsed .film-card:nth-child(n+4) { display: none; }
 
@@ -1286,19 +1264,10 @@
             return a.title.localeCompare(b.title);
           });
           
-          // Only when the scrape could tell which sessions have premium seats
-          if (cinema.sessions.some(s => s.premiumTimes?.length)) {
-            html += `<div class="premium-toggle-container visible">
-              <input type="checkbox" id="premium-toggle" class="premium-toggle">
-              <label for="premium-toggle">Only show sessions with premium seats available</label>
-            </div>
-            <div class="no-premium-sessions">No screenings</div>`;
-          }
-          
           html += `<div class="film-list ${hasMoreThanThree ? 'collapsed' : ''}" data-cinema="${cinemaId}">`;
           
           html += sortedSessions.map(session => {
-            try { return filmBox(session, cinema); }
+            try { return filmBox(session); }
             catch (e) { console.warn('Listing left out:', session, e); return ''; }
           }).join('');
           
@@ -1314,8 +1283,6 @@
       }
       main.innerHTML = html;
       
-      document.getElementById('premium-toggle')?.addEventListener('change', applyFilters);
-
       document.querySelectorAll('.show-more-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const list = btn.closest('.cinema-section').querySelector('.film-list');
@@ -1332,9 +1299,8 @@
     // with crossorigin. "?print" avoids copies browsers saved without asking
     const posterImg = address => `<img src="${esc(address)}?print" alt="" loading="lazy" crossorigin="anonymous">`;
 
-    function filmBox(session, cinema) {
+    function filmBox(session) {
       const isDouble = session.isDoubleFeature || session.films;
-      const isImax = cinema.cinema === 'Imax Melbourne';
       
       let poster;
       if (isDouble && session.films && session.films.length >= 2 && session.films[0]?.posterPath && session.films[1]?.posterPath) {
@@ -1359,21 +1325,18 @@
       if (session.rating) meta.push(`<span class="rating">★ ${session.rating.toFixed(1)}</span>`);
       if (session.trailerUrl) meta.push(`<a href="${esc(session.trailerUrl)}" target="_blank" rel="noopener" class="trailer-link">▶ Trailer</a>`);
       
-      const premiumTimes = session.premiumTimes || [];
       const timeList = session.times;
       const times = timeList.map(t => {
         const isGeneric = t.toLowerCase().includes('see website');
-        const hasPremium = isImax && premiumTimes.includes(t);
         const isPast = isTimePast(t, currentDayIndex);
-        return `<li class="film-time ${isGeneric ? 'see-website' : ''} ${isPast ? 'past' : ''}" data-premium="${hasPremium}">${esc(t)}${isPast ? PAST_NOTE : ''}</li>`;
+        return `<li class="film-time ${isGeneric ? 'see-website' : ''} ${isPast ? 'past' : ''}">${esc(t)}${isPast ? PAST_NOTE : ''}</li>`;
       }).join('');
       
       const tags = [...session.tags];
       if (isDouble && !tags.some(t => /double/i.test(t))) tags.unshift('Double feature');
-      const hasPremiumSession = isImax && premiumTimes.length > 0;
       const filmYear = session.year ? parseInt(session.year) : null;
       
-      return `<article class="film-card ${isDouble ? 'double-feature' : ''}" data-title="${esc([session.title, ...session.tags].join(' ').toLowerCase())}" data-has-premium="${hasPremiumSession}" data-year="${filmYear || ''}">
+      return `<article class="film-card ${isDouble ? 'double-feature' : ''}" data-title="${esc([session.title, ...session.tags].join(' ').toLowerCase())}" data-year="${filmYear || ''}">
         ${poster}
         <div class="film-info">
           <div class="film-head">
@@ -1470,8 +1433,8 @@
     // So "dont", "don't" typed on a phone (curly quote) and accents all match
     const plain = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2018\u2019"\u201c\u201d]/g, '').replace(/\s+/g, ' ').trim();
 
-    // Works out what shows from everything at once: search, repertory mode,
-    // premium seats and the chosen cinemas. Run it after any of them changes,
+    // Works out what shows from everything at once: search, repertory mode
+    // and the chosen cinemas. Run it after any of them changes,
     // and after a new day is drawn
     const searchInput = document.getElementById('film-search');
     const noMatches = document.getElementById('no-matches');
@@ -1481,18 +1444,15 @@
       let found = 0;
 
       document.querySelectorAll('.cinema-section').forEach(section => {
-        const premiumOnly = section.querySelector('.premium-toggle')?.checked || false;
         let matches = 0;
         section.querySelectorAll('.film-card').forEach(card => {
           const year = parseInt(card.dataset.year, 10);
           const shows = plain(card.dataset.title).includes(query)
-            && (!repertoryMode || year <= repertoryCutoff)
-            && (!premiumOnly || card.dataset.hasPremium === 'true');
+            && (!repertoryMode || year <= repertoryCutoff);
           card.classList.toggle('filtered-out', !shows);
           if (shows) matches++;
         });
 
-        section.querySelector('.no-premium-sessions')?.classList.toggle('visible', premiumOnly && matches === 0);
         section.classList.toggle('filtered-out', filtering && matches === 0);
 
         // Lists only fold to three when nothing is being filtered, and go back to how they were afterwards
@@ -1500,8 +1460,8 @@
         const more = section.querySelector('.show-more-btn');
         if (more) {
           const open = list.dataset.open === 'true';
-          list.classList.toggle('collapsed', !open && !filtering && !premiumOnly);
-          more.hidden = filtering || premiumOnly;
+          list.classList.toggle('collapsed', !open && !filtering);
+          more.hidden = filtering;
           more.textContent = open ? 'Less ▲' : `All ${more.dataset.total} films ▼`;
           more.setAttribute('aria-expanded', String(open));
         }
