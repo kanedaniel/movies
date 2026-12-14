@@ -554,6 +554,17 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json."
     }
   },
+  "dune: part one": {
+    "title": "Dune",
+    "overview": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+    "rating": 7.788,
+    "year": "2021",
+    "runtime": 155,
+    "trailerUrl": "https://www.youtube.com/watch?v=oOKHVtgPJ00",
+    "tmdbId": 438631,
+    "fetchedAt": "2026-12-14T11:12:37.680Z"
+  },
   "dune: part three": {
     "title": "Dune: Part Three",
     "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
@@ -925,6 +936,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=KsKosCOH7iY",
     "tmdbId": 771,
     "fetchedAt": "2026-12-12T07:33:05.762Z"
+  },
+  "home alone 2: lost in new york": {
+    "title": "Home Alone 2: Lost in New York",
+    "overview": "Instead of flying to Florida with his folks, Kevin ends up alone in New York, where he gets a hotel room with his dad's credit card—despite problems from a clerk and meddling bellboy. But when Kevin runs into his old nemeses, the Wet Bandits, he's determined to foil their plans to rob a toy store on Christmas Eve.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/uuitWHpJwxD1wruFl2nZHIb4UGN.jpg",
+    "rating": 6.806,
+    "year": "1992",
+    "runtime": 120,
+    "trailerUrl": "https://www.youtube.com/watch?v=k0kJieJ1k6k",
+    "tmdbId": 772,
+    "fetchedAt": "2026-12-14T11:11:15.142Z"
   },
   "hope": {
     "title": "Hope",

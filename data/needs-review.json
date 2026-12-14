@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T23:45:06.181Z",
-  "count": 4,
+  "generatedAt": "2026-12-14T11:14:02.590Z",
+  "count": 1,
   "items": [
     {
       "canonicalTitle": "King of Darkness",
@@ -28,61 +28,6 @@
       "cinema": "Eclipse Cinema",
       "scrapedTitle": "King of Darkness – Filmmaker Q&A",
       "listingUrl": "https://eclipse-cinema.com.au/session-time/"
-    },
-    {
-      "canonicalTitle": "Home Alone and Home Alone 2: Lost in New York",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Home Alone and Home Alone 2: Lost in New York",
-      "listingUrl": "https://www.cinemanova.com.au/films/home-alone-and-home-alone-2-lost-in-new-york"
-    },
-    {
-      "canonicalTitle": "Australia",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 6972,
-          "title": "Australia",
-          "year": "2008",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/6972"
-        },
-        {
-          "tmdbId": 203988,
-          "title": "Australia",
-          "year": "1989",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/203988"
-        },
-        {
-          "tmdbId": 465047,
-          "title": "Australia",
-          "year": "2017",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/465047"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "Australia 3D",
-      "listingUrl": "https://web.imaxmelbourne.com.au/films/Australia-3D/HO00000558"
-    },
-    {
-      "canonicalTitle": "Dune: Part One & Two",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json.",
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "DUNE: PART ONE & TWO - DOUBLE FEATURE",
-      "listingUrl": "https://web.imaxmelbourne.com.au/films/DUNE-PART-ONE-TWO-DOUBLE-FEATURE/HO00000441"
     }
   ]
 }
