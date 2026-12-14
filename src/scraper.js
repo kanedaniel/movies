@@ -617,22 +617,14 @@ async function scrapeAstor(page, targetDate) {
   astorPages = astorPages || loadAstorPages().catch(e => { astorPages = null; throw e; });
   const html = await astorPages;
 
-  // Sessions read "Today at 7pm", "Tomorrow at 2pm" or "Monday 14th December at 7pm"
-  const [year, month, day] = targetDate.split('-').map(Number);
-  const date = new Date(year, month - 1, day);
-  let label;
-  if (targetDate === getMelbourneDateStr(0)) label = 'today';
-  else if (targetDate === getMelbourneDateStr(1)) label = 'tomorrow';
-  else {
-    const weekday = date.toLocaleDateString('en-AU', { weekday: 'long' });
-    const monthName = date.toLocaleDateString('en-AU', { month: 'long' });
-    label = `${weekday}\\s+${day}(?:st|nd|rd|th)\\s+${monthName}`;
-  }
-  const timePattern = new RegExp(`${label}\\s+at\\s+(\\d{1,2}(?::\\d{2})?\\s*(?:am|pm))`, 'i');
-
+  // Each session links to a page named after its date, like /sessions/2026-12-14-000.
+  // Its label says "Today at 7pm", but is still yesterday's for a while after midnight
   const sessions = [];
-  for (const block of html.split(/<div[^>]*class="[^"]*movie_preview[^"]*session/i).slice(1)) {
-    const time = block.match(timePattern)?.[1].toLowerCase();
+  const blocks = html.split(/<div[^>]*class="[^"]*movie_preview[^"]*session/i).slice(1);
+  if (!blocks.some(b => /\/sessions\/\d{4}-\d{2}-\d{2}/.test(b))) throw new Error('no dates on any session');
+  for (const block of blocks) {
+    if (!block.includes(`/sessions/${targetDate}`)) continue;
+    const time = block.match(/\bat\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm))/i)?.[1].toLowerCase();
     if (!time) continue;
 
     const films = new Map(); // title -> url
@@ -764,6 +756,8 @@ async function scrapeImax(page, targetDate) {
   let data = await (await firstDay).json(); // whichever day is next showing
 
   if (data.businessDate !== targetDate) {
+    // The row of days can take a moment. A day that isn't in it has no sessions
+    await page.waitForSelector('[role="tab"][data-key]', { timeout: 20000 });
     const tab = await page.$(`[role="tab"][data-key="${targetDate}"]`);
     if (!tab) return { cinema: 'Imax Melbourne', url, sessions: [] };
     const response = page.waitForResponse(r => isShowtimes(r) && r.url().includes(targetDate), { timeout: 20000 });
@@ -771,6 +765,7 @@ async function scrapeImax(page, targetDate) {
     await tab.evaluate(el => el.click());
     data = await (await response).json();
   }
+  if (data.businessDate !== targetDate) throw new Error(`asked for ${targetDate} but got ${data.businessDate}`);
 
   const films = new Map(data.relatedData.films.map(f => [f.id, f]));
   const attributes = new Map(data.relatedData.attributes.map(a => [a.id, a.name.text]));
