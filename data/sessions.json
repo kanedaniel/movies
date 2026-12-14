@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T11:14:02.590Z",
+  "generatedAt": "2026-12-14T12:16:57.003Z",
   "days": [
     {
       "date": "Monday 14 December 2026",
@@ -1678,20 +1678,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=gXfaBKCL9z4"
             },
             {
-              "title": "Ebenezer",
-              "tags": [],
-              "times": [
-                "5:30pm"
-              ],
-              "url": "https://www.hoyts.com.au/movies/ebenezer",
-              "overview": "An elderly miser embarks on a supernatural journey after visits from the ghost of his former business partner and the Spirits of Christmas Past, Present, and Yet to Come force him to confront his past and fight for a second chance at happiness.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/aIa9MXUMp0kfyVjD9AokUfaOsgA.jpg",
-              "rating": 7.482,
-              "year": "2026",
-              "runtime": 115,
-              "trailerUrl": "https://www.youtube.com/watch?v=5Sl2dj2apn8"
-            },
-            {
               "title": "Wildwood",
               "tags": [],
               "times": [
@@ -1704,6 +1690,20 @@
               "year": "2026",
               "runtime": 132,
               "trailerUrl": "https://www.youtube.com/watch?v=WUt70UreN0o"
+            },
+            {
+              "title": "Ebenezer",
+              "tags": [],
+              "times": [
+                "5:30pm"
+              ],
+              "url": "https://www.hoyts.com.au/movies/ebenezer",
+              "overview": "An elderly miser embarks on a supernatural journey after visits from the ghost of his former business partner and the Spirits of Christmas Past, Present, and Yet to Come force him to confront his past and fight for a second chance at happiness.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/aIa9MXUMp0kfyVjD9AokUfaOsgA.jpg",
+              "rating": 7.482,
+              "year": "2026",
+              "runtime": 115,
+              "trailerUrl": "https://www.youtube.com/watch?v=5Sl2dj2apn8"
             },
             {
               "title": "The Fox",
