@@ -80,13 +80,22 @@ test('saved film details are kept as a fallback after they are due for a refresh
 });
 
 test('a scheduled run skips fresh sessions, unless a cinema failed', () => {
-  const now = Date.parse('2026-12-14T20:00:00Z');
+  const now = Date.parse('2026-12-14T20:00:00Z'); // 7am AEDT — morning
   const saved = (generatedAt, cinema) => ({ generatedAt, days: [day('d1', { cinema: 'A', sessions: [], ...cinema })] });
   assert.equal(needsScrape(saved('2026-12-14T18:30:00Z'), now), false);
   assert.equal(needsScrape(saved('2026-12-14T16:00:00Z'), now), true, 'old');
   assert.equal(needsScrape(saved('2026-12-14T18:30:00Z', { staleSince: 'yesterday' }), now), true, 'showing old times');
   assert.equal(needsScrape(saved('2026-12-14T18:30:00Z', { unavailable: true }), now), true, 'showing nothing');
   assert.equal(needsScrape(null, now), true, 'nothing saved');
+});
+
+test('a delayed job arriving in the afternoon skips to avoid a half-empty listing', () => {
+  const afternoon = Date.parse('2026-12-15T00:00:00Z'); // 11am AEDT — too late
+  const saved = (generatedAt, cinema) => ({ generatedAt, days: [day('d1', { cinema: 'A', sessions: [], ...cinema })] });
+  assert.equal(needsScrape(saved('2026-12-14T18:30:00Z'), afternoon), false, 'stale but afternoon — skip');
+  assert.equal(needsScrape(null, afternoon), false, 'nothing saved but afternoon — skip');
+  assert.equal(needsScrape(saved('2026-12-14T18:30:00Z', { unavailable: true }), afternoon), true, 'cinema failed — retry even in afternoon');
+  assert.equal(needsScrape(saved('2026-12-14T18:30:00Z', { staleSince: 'yesterday' }), afternoon), true, 'showing old times — retry even in afternoon');
 });
 
 test('films to check link to the cinema\'s own listing when there is one', () => {
