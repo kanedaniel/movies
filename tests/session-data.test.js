@@ -21,6 +21,20 @@ test('a 70mm session stays separate from the standard one', () => {
   assert.equal(mergeSessions([film('The Odyssey', ['1:00pm']), film('The Odyssey', ['7:00pm'], ['70mm'])]).length, 2);
 });
 
+test('a bubs session merges with the standard one, label moves into the time slot', () => {
+  const out = mergeSessions([film('The Fox', ['6:25pm']), film('The Fox', ['11:00am'], ['Bubs session'])]);
+  assert.equal(out.length, 1);
+  assert.deepEqual(out[0].times, ['11:00am (Bubs)', '6:25pm']);
+  assert.deepEqual(out[0].tags, []);
+});
+
+test('bubs label moves into times whichever order the sessions arrive', () => {
+  const out = mergeSessions([film('The Fox', ['11:00am'], ['Bubs session']), film('The Fox', ['6:25pm'])]);
+  assert.equal(out.length, 1);
+  assert.deepEqual(out[0].times, ['11:00am (Bubs)', '6:25pm']);
+  assert.deepEqual(out[0].tags, []);
+});
+
 test('a failed cinema keeps its last good sessions and says when they are from', () => {
   const previous = { generatedAt: 'yesterday', days: [day('d1', { cinema: 'A', sessions: [film('X', ['1:00pm'])] })] };
   const days = [
