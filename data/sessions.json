@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T11:41:39.122Z",
+  "generatedAt": "2026-12-15T12:04:00.409Z",
   "days": [
     {
       "date": "Tuesday 15 December 2026",
@@ -40,54 +40,9 @@
           "url": "https://eclipse-cinema.com.au/session-time/",
           "sessions": [
             {
-              "title": "Bitter Christmas",
-              "tags": [],
-              "times": [
-                "1:00pm"
-              ],
-              "url": "https://eclipse-cinema.com.au/session-time/",
-              "overview": "During a long December holiday weekend, a woman, whose mother has recently died, throws herself into work as a form of escape. Her relentless pace is interrupted when a panic attack forces her to take a break.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/kiPGcHX0YT49nrab76G0bqw3gHW.jpg",
-              "rating": 6.1,
-              "year": "2026",
-              "runtime": 111,
-              "trailerUrl": "https://www.youtube.com/watch?v=R-9dlnkY448"
-            },
-            {
-              "title": "I Love Boosters",
-              "tags": [
-                "Supermuse presents"
-              ],
-              "times": [
-                "7:00pm"
-              ],
-              "url": "https://eclipse-cinema.com.au/session-time/",
-              "overview": "A group of shoplifters take aim at a cutthroat fashion maven by stealing from her stores and reselling them at a lower price — what they call 'fashion-forward philanthropy'.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4pNKIUFy7tkZiBx0rnSmG9ysRy.jpg",
-              "rating": 6.4,
-              "year": "2026",
-              "runtime": 113,
-              "trailerUrl": "https://www.youtube.com/watch?v=rIA14tnMmCQ"
-            },
-            {
-              "title": "The Fox",
-              "tags": [],
-              "times": [
-                "5:15pm"
-              ],
-              "url": "https://eclipse-cinema.com.au/session-time/",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
-            },
-            {
               "title": "Wild Horse Nine",
               "tags": [],
               "times": [
-                "3:00pm",
                 "9:00pm"
               ],
               "url": "https://eclipse-cinema.com.au/session-time/",
@@ -98,8 +53,7 @@
               "runtime": 117,
               "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Cinema Nova",
@@ -134,8 +88,7 @@
               "runtime": 141,
               "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Palace Como",
@@ -602,6 +555,7 @@
               "title": "The Fox",
               "tags": [],
               "times": [
+                "11:00am (Bubs)",
                 "6:25pm"
               ],
               "url": "https://www.brunswickpicturehouse.com.au/movie/the-fox/",
@@ -639,22 +593,6 @@
               "year": "2026",
               "runtime": 151,
               "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            },
-            {
-              "title": "The Fox",
-              "tags": [
-                "Bubs session"
-              ],
-              "times": [
-                "11:00am"
-              ],
-              "url": "https://www.brunswickpicturehouse.com.au/movie/the-fox---cry-baby/",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
             }
           ]
         },
@@ -664,11 +602,10 @@
           "sessions": [
             {
               "title": "The Only Living Pickpocket in New York",
-              "tags": [
-                "Bubs session"
-              ],
+              "tags": [],
               "times": [
-                "11:00am"
+                "11:00am (Bubs)",
+                "4:40pm"
               ],
               "url": "https://www.thornburypicturehouse.com.au/movie/the-only-living-pickpocket-in-new-york---cry-baby/",
               "overview": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
@@ -691,20 +628,6 @@
               "year": "2026",
               "runtime": 127,
               "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
-            },
-            {
-              "title": "The Only Living Pickpocket in New York",
-              "tags": [],
-              "times": [
-                "4:40pm"
-              ],
-              "url": "https://www.thornburypicturehouse.com.au/movie/the-only-living-pickpocket-in-new-york/",
-              "overview": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
-              "rating": 7.4,
-              "year": "2026",
-              "runtime": 88,
-              "trailerUrl": "https://www.youtube.com/watch?v=rCYjIPQLC8w"
             },
             {
               "title": "Dune: Part Three",
@@ -799,8 +722,7 @@
               "runtime": 117,
               "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Cinema Nova",
@@ -1711,8 +1633,7 @@
               "runtime": 141,
               "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Palace Como",
@@ -3019,8 +2940,7 @@
               "runtime": 175,
               "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Cinema Nova",
@@ -3798,8 +3718,7 @@
               "runtime": 123,
               "trailerUrl": "https://www.youtube.com/watch?v=pq5MAo_76oU"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Palace Como",
@@ -4625,7 +4544,7 @@
         },
         {
           "cinema": "Imax Melbourne",
-          "url": "https://web.imaxmelbourne.com.au/",
+          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
           "sessions": [
             {
               "title": "Dune: Part Three",
@@ -4664,8 +4583,7 @@
               "runtime": 151,
               "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
             }
-          ],
-          "staleSince": "2026-12-14T21:14:44.783Z"
+          ]
         },
         {
           "cinema": "Sun Theatre",
@@ -5124,8 +5042,7 @@
               "runtime": 117,
               "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Cinema Nova",
@@ -5920,8 +5837,7 @@
               "rating": 7.6485,
               "trailerUrl": "https://www.youtube.com/watch?v=TotSHi0ViUc"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Palace Como",
@@ -6748,7 +6664,7 @@
         },
         {
           "cinema": "Imax Melbourne",
-          "url": "https://web.imaxmelbourne.com.au/",
+          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
           "sessions": [
             {
               "title": "Dune: Part Three",
@@ -6786,8 +6702,7 @@
               "runtime": 151,
               "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
             }
-          ],
-          "staleSince": "2026-12-14T21:14:44.783Z"
+          ]
         },
         {
           "cinema": "Sun Theatre",
@@ -7234,8 +7149,7 @@
               "runtime": 117,
               "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Cinema Nova",
@@ -8070,8 +7984,7 @@
               "runtime": 135,
               "trailerUrl": "https://www.youtube.com/watch?v=XbWoyfA44qA"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Palace Como",
@@ -8908,7 +8821,7 @@
         },
         {
           "cinema": "Imax Melbourne",
-          "url": "https://web.imaxmelbourne.com.au/",
+          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
           "sessions": [
             {
               "title": "Dune: Part Three",
@@ -8931,8 +8844,7 @@
               "runtime": 151,
               "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
             }
-          ],
-          "staleSince": "2026-12-14T21:14:44.783Z"
+          ]
         },
         {
           "cinema": "Sun Theatre",
@@ -9350,8 +9262,7 @@
               "runtime": 117,
               "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Cinema Nova",
@@ -10200,8 +10111,7 @@
               "runtime": 10,
               "trailerUrl": null
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Palace Como",
@@ -11039,7 +10949,7 @@
         },
         {
           "cinema": "Imax Melbourne",
-          "url": "https://web.imaxmelbourne.com.au/",
+          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
           "sessions": [
             {
               "title": "Dune: Part Three",
@@ -11062,8 +10972,7 @@
               "runtime": 151,
               "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
             }
-          ],
-          "staleSince": "2026-12-14T21:14:44.783Z"
+          ]
         },
         {
           "cinema": "Sun Theatre",
@@ -11495,8 +11404,7 @@
               "runtime": 117,
               "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Cinema Nova",
@@ -12250,8 +12158,7 @@
               "rating": 6.4445,
               "trailerUrl": "https://www.youtube.com/watch?v=jKNfNEwBVY8"
             }
-          ],
-          "staleSince": "2026-12-14T21:18:52.507Z"
+          ]
         },
         {
           "cinema": "Palace Como",
@@ -13091,7 +12998,7 @@
         },
         {
           "cinema": "Imax Melbourne",
-          "url": "https://web.imaxmelbourne.com.au/",
+          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
           "sessions": [
             {
               "title": "Dune: Part Three",
@@ -13129,8 +13036,7 @@
               "runtime": 151,
               "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
             }
-          ],
-          "staleSince": "2026-12-14T21:14:44.783Z"
+          ]
         },
         {
           "cinema": "Sun Theatre",
