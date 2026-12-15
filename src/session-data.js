@@ -6,7 +6,7 @@ const REFRESH_AFTER_DAYS = 14; // keeps ratings, posters and trailers current
 const FORGET_AFTER_DAYS = 90;
 
 function minutesSinceMidnight(time) {
-  const m = /^(\d{1,2}):(\d{2})(am|pm)$/.exec(time);
+  const m = /^(\d{1,2}):(\d{2})(am|pm)/.exec(time); // no $ — allows trailing "(Bubs)" etc.
   return m ? (Number(m[1]) % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + Number(m[2]) : Infinity;
 }
 
@@ -15,14 +15,38 @@ const uniqueTimes = times =>
 
 // Combine listings for the same film in the same format; a 70mm session stays
 // separate from the standard one.
+// Tags that describe the projection format keep sessions with the same title
+// distinct (a 70mm and a standard screening are different things to choose between).
+// Experience/accessibility tags (Bubs session, etc.) don't — same film, same screen,
+// just a baby-friendly environment. Those merge into one listing, with the label
+// moved from the card into the specific time slot ("11:00am (Bubs)") so it's clear
+// that only that one screening is affected.
+const FORMAT_TAGS = new Set(['70mm', '35mm', 'imax', '4k', 'dolby', 'atmos', 'hfr']);
+const formatKey = s => [...(s.tags || [])].filter(t => FORMAT_TAGS.has(t.toLowerCase().replace(/[^a-z0-9]/g, ''))).sort().join('|');
+const expTags = s => (s.tags || []).filter(t => !FORMAT_TAGS.has(t.toLowerCase().replace(/[^a-z0-9]/g, '')));
+const expKey = s => expTags(s).sort().join('|');
+const tagLabel = tags => tags.map(t => t.replace(/ session$/i, '')).join(', ');
+const annotateTimes = (times, tags) => times.map(t => `${t} (${tagLabel(tags)})`);
+
 function mergeSessions(sessions) {
   const merged = [];
   for (const session of sessions) {
-    const tagKey = [...(session.tags || [])].sort().join('|');
-    const match = merged.find(s =>
-      isSameTitle(s.title, session.title) && [...(s.tags || [])].sort().join('|') === tagKey);
-    if (match) match.times.push(...session.times);
-    else merged.push({ ...session, times: [...session.times] });
+    const match = merged.find(s => isSameTitle(s.title, session.title) && formatKey(s) === formatKey(session));
+    if (match) {
+      const mExp = expTags(match), sExp = expTags(session);
+      if (expKey(match) === expKey(session)) {
+        match.times.push(...session.times);
+      } else if (mExp.length && !sExp.length) {
+        // Existing entry has the experience tag — move it into its times, then add incoming times plain
+        match.times = [...annotateTimes(match.times, mExp), ...session.times];
+        match.tags = match.tags.filter(t => FORMAT_TAGS.has(t.toLowerCase().replace(/[^a-z0-9]/g, '')));
+      } else {
+        // Incoming has the experience tag — annotate its times, leave existing times plain
+        match.times.push(...annotateTimes(session.times, sExp));
+      }
+    } else {
+      merged.push({ ...session, times: [...session.times], tags: [...(session.tags || [])] });
+    }
   }
   for (const s of merged) s.times = uniqueTimes(s.times);
   return merged;
