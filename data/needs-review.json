@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T12:07:21.264Z",
-  "count": 1,
+  "generatedAt": "2026-12-16T07:07:07.772Z",
+  "count": 2,
   "items": [
     {
       "canonicalTitle": "King of Darkness",
@@ -27,6 +27,15 @@
       "cinema": "Eclipse Cinema",
       "scrapedTitle": "King of Darkness – Filmmaker Q&A",
       "listingUrl": "https://eclipse-cinema.com.au/session-time/"
+    },
+    {
+      "canonicalTitle": "Die Hard and Die Hard 2: Die Harder",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Die Hard and Die Hard 2: Die Harder",
+      "listingUrl": "https://www.cinemanova.com.au/films/die-hard-and-die-hard-2-die-harder"
     }
   ]
 }
