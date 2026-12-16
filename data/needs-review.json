@@ -1,33 +1,7 @@
 {
-  "generatedAt": "2026-12-16T07:07:07.772Z",
-  "count": 2,
+  "generatedAt": "2026-12-16T22:18:42.056Z",
+  "count": 1,
   "items": [
-    {
-      "canonicalTitle": "King of Darkness",
-      "category": "no-match",
-      "score": 0.48,
-      "topCandidates": [
-        {
-          "tmdbId": 1099276,
-          "title": "The King of Kita: Roar of Darkness",
-          "year": "1997",
-          "score": 0.48,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1099276"
-        },
-        {
-          "tmdbId": 857150,
-          "title": "The King of Minami: Agent of Darkness",
-          "year": "2005",
-          "score": 0.44,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/857150"
-        }
-      ],
-      "cinema": "Eclipse Cinema",
-      "scrapedTitle": "King of Darkness – Filmmaker Q&A",
-      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
-    },
     {
       "canonicalTitle": "Die Hard and Die Hard 2: Die Harder",
       "category": "no-results",

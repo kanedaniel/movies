@@ -1133,6 +1133,17 @@
     "tmdbId": 191720,
     "fetchedAt": "2026-12-12T07:33:45.320Z"
   },
+  "kaboom": {
+    "title": "\"KABOOM!\"",
+    "overview": "In the city of Newcastle, an ordinary idiot gets given a bomb by a terrorist. Now it's up to him to dispose of it and save everyone!",
+    "posterPath": "https://image.tmdb.org/t/p/w300/egLcThBKn8vOqKXuov5m8qryxlG.jpg",
+    "rating": null,
+    "year": "2026",
+    "runtime": 10,
+    "trailerUrl": "https://www.youtube.com/watch?v=fAVVV5YBk7Y",
+    "tmdbId": 1822333,
+    "fetchedAt": "2026-12-16T22:16:13.121Z"
+  },
   "ken russel's the devils": {
     "title": "The Devils",
     "overview": "In 1634 France, charismatic Father Urbain Grandier becomes the target of sexually depraved Sister Jeanne's accusations of witchcraft, which corrupt officials of church and state are all too happy to exploit.​​​​​​​​​​​​​​​​",
