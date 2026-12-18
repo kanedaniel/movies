@@ -1133,6 +1133,17 @@
     "tmdbId": 191720,
     "fetchedAt": "2026-12-12T07:33:45.320Z"
   },
+  "jumanji: open world": {
+    "title": "Jumanji: Open World",
+    "overview": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/eo1lbyYVkOcgAf3AsgKcLb5hOS1.jpg",
+    "rating": 6,
+    "year": "2026",
+    "runtime": 121,
+    "trailerUrl": "https://www.youtube.com/watch?v=SLiWA0DIMQw",
+    "tmdbId": 1260649,
+    "fetchedAt": "2026-12-18T19:06:16.668Z"
+  },
   "kaboom": {
     "title": "\"KABOOM!\"",
     "overview": "In the city of Newcastle, an ordinary idiot gets given a bomb by a terrorist. Now it's up to him to dispose of it and save everyone!",
@@ -1317,6 +1328,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=dLNa7mp0wWo",
     "tmdbId": 909,
     "fetchedAt": "2026-12-13T22:38:59.875Z"
+  },
+  "minotaur": {
+    "title": "Minotaur",
+    "overview": "When Gleb, a successful company director, finds himself under siege from mounting corporate pressures, an increasingly unstable world, and the discovery of his wife's affair, the collapse of his carefully ordered life accelerates toward violence.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/bM37B5CuMWrPyGPpNsKzTGict4Q.jpg",
+    "rating": 7.342,
+    "year": "2026",
+    "runtime": 142,
+    "trailerUrl": "https://www.youtube.com/watch?v=wdFIMrC4oW8",
+    "tmdbId": 848700,
+    "fetchedAt": "2026-12-18T19:06:05.135Z"
   },
   "ningla a-na": {
     "title": "Ningla A-Na",
@@ -1650,6 +1672,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=ksSRxDEZmW0",
     "tmdbId": 1240889,
     "fetchedAt": "2026-12-15T11:38:09.192Z"
+  },
+  "the angry birds movie 3": {
+    "title": "The Angry Birds Movie 3",
+    "overview": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
+    "rating": null,
+    "year": "2026",
+    "runtime": 96,
+    "trailerUrl": "https://www.youtube.com/watch?v=Fun8px30sa4",
+    "tmdbId": 1300926,
+    "fetchedAt": "2026-12-18T19:06:16.703Z"
   },
   "the apartment": {
     "title": "The Apartment",

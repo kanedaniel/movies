@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T23:46:21.955Z",
-  "count": 1,
+  "generatedAt": "2026-12-18T19:07:55.013Z",
+  "count": 2,
   "items": [
     {
       "canonicalTitle": "Die Hard and Die Hard 2: Die Harder",
@@ -10,6 +10,24 @@
       "cinema": "Cinema Nova",
       "scrapedTitle": "Die Hard and Die Hard 2: Die Harder",
       "listingUrl": "https://www.cinemanova.com.au/films/die-hard-and-die-hard-2-die-harder"
+    },
+    {
+      "canonicalTitle": "Retro test",
+      "category": "no-match",
+      "score": 0.3,
+      "topCandidates": [
+        {
+          "tmdbId": 1213060,
+          "title": "Retro vs Modern: The Ultimate Test",
+          "year": "2022",
+          "score": 0.3,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1213060"
+        }
+      ],
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Retro test",
+      "listingUrl": "https://www.cinemanova.com.au/films/retro-test"
     }
   ]
 }
