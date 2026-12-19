@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T18:41:05.237Z",
+  "generatedAt": "2026-12-19T23:15:57.314Z",
   "days": [
     {
       "date": "Sunday 20 December 2026",
@@ -484,7 +484,6 @@
               "title": "The Only Living Pickpocket in New York",
               "tags": [],
               "times": [
-                "10:10am",
                 "12:55pm",
                 "7:20pm"
               ],
@@ -875,10 +874,6 @@
               "title": "Avengers: Doomsday",
               "tags": [],
               "times": [
-                "7:30am",
-                "7:45am",
-                "8:00am",
-                "9:00am",
                 "10:00am",
                 "10:30am",
                 "11:00am",
@@ -914,7 +909,6 @@
               "title": "Dune: Part Three",
               "tags": [],
               "times": [
-                "8:30am",
                 "11:15am",
                 "11:45am",
                 "2:00pm",
@@ -931,20 +925,6 @@
               "year": "2026",
               "runtime": 151,
               "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            },
-            {
-              "title": "Hexed",
-              "tags": [],
-              "times": [
-                "9:00am"
-              ],
-              "url": "https://www.hoyts.com.au/movies/disneys-hexed",
-              "overview": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg",
-              "rating": 6.4,
-              "year": "2026",
-              "runtime": 103,
-              "trailerUrl": "https://www.youtube.com/watch?v=8jujjQsV7lw"
             },
             {
               "title": "Focker In-Law",
@@ -1368,7 +1348,6 @@
               "title": "Wild Horse Nine",
               "tags": [],
               "times": [
-                "10:00am",
                 "1:15pm",
                 "5:50pm"
               ],
@@ -1379,20 +1358,6 @@
               "year": "2026",
               "runtime": 117,
               "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
-            },
-            {
-              "title": "Bitter Christmas",
-              "tags": [],
-              "times": [
-                "10:00am"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/bitter-christmas",
-              "overview": "During a long December holiday weekend, a woman, whose mother has recently died, throws herself into work as a form of escape. Her relentless pace is interrupted when a panic attack forces her to take a break.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/kiPGcHX0YT49nrab76G0bqw3gHW.jpg",
-              "rating": 6.1,
-              "year": "2026",
-              "runtime": 111,
-              "trailerUrl": "https://www.youtube.com/watch?v=R-9dlnkY448"
             },
             {
               "title": "Wicker",
@@ -1852,7 +1817,6 @@
                 "70mm"
               ],
               "times": [
-                "8:45am",
                 "11:55am",
                 "3:05pm",
                 "6:15pm",

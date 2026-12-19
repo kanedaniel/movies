@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T18:41:05.237Z",
+  "generatedAt": "2026-12-19T23:15:57.314Z",
   "count": 4,
   "items": [
     {
@@ -37,15 +37,6 @@
       "listingUrl": "https://eclipse-cinema.com.au/session-time/"
     },
     {
-      "canonicalTitle": "Die Hard and Die Hard 2: Die Harder",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Die Hard and Die Hard 2: Die Harder",
-      "listingUrl": "https://www.cinemanova.com.au/films/die-hard-and-die-hard-2-die-harder"
-    },
-    {
       "canonicalTitle": "Retro test",
       "category": "no-match",
       "score": 0.3,
@@ -62,6 +53,15 @@
       "cinema": "Cinema Nova",
       "scrapedTitle": "Retro test",
       "listingUrl": "https://www.cinemanova.com.au/films/retro-test"
+    },
+    {
+      "canonicalTitle": "Die Hard and Die Hard 2: Die Harder",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Die Hard and Die Hard 2: Die Harder",
+      "listingUrl": "https://www.cinemanova.com.au/films/die-hard-and-die-hard-2-die-harder"
     },
     {
       "canonicalTitle": "Sherlock Albazi Quartet",
