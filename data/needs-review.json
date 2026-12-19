@@ -1,7 +1,41 @@
 {
-  "generatedAt": "2026-12-18T23:50:25.081Z",
-  "count": 2,
+  "generatedAt": "2026-12-19T18:41:05.237Z",
+  "count": 4,
   "items": [
+    {
+      "canonicalTitle": "The Bling Ring",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 96936,
+          "title": "The Bling Ring",
+          "year": "2013",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/96936"
+        },
+        {
+          "tmdbId": 116853,
+          "title": "The Bling Ring",
+          "year": "2011",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/116853"
+        },
+        {
+          "tmdbId": 1181623,
+          "title": "The Ringleader: The Case of the Bling Ring",
+          "year": "2023",
+          "score": 0.34,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1181623"
+        }
+      ],
+      "cinema": "Eclipse Cinema",
+      "scrapedTitle": "The Bling Ring",
+      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
+    },
     {
       "canonicalTitle": "Die Hard and Die Hard 2: Die Harder",
       "category": "no-results",
@@ -28,6 +62,15 @@
       "cinema": "Cinema Nova",
       "scrapedTitle": "Retro test",
       "listingUrl": "https://www.cinemanova.com.au/films/retro-test"
+    },
+    {
+      "canonicalTitle": "Sherlock Albazi Quartet",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "cinema": "Lido Cinemas",
+      "scrapedTitle": "Sherlock Albazi Quartet",
+      "listingUrl": "https://www.lidocinemas.com.au/movies/sherlock-albazi-quartet"
     }
   ]
 }

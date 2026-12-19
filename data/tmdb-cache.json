@@ -1166,6 +1166,17 @@
     "tmdbId": 31767,
     "fetchedAt": "2026-12-13T23:23:18.393Z"
   },
+  "kneecap": {
+    "title": "Kneecap",
+    "overview": "When fate brings Belfast teacher JJ into the orbit of self-confessed 'low life scum' Naoise and Liam Óg, the needle drops on a hip-hop act like no other. Rapping in their native Irish, they lead a movement to save their mother tongue.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/gEbQi5QWUg3CQ9R5dwvPBvbOX17.jpg",
+    "rating": 7.3,
+    "year": "2024",
+    "runtime": 105,
+    "trailerUrl": "https://www.youtube.com/watch?v=RoW5oI4x6iE",
+    "tmdbId": 1180629,
+    "fetchedAt": "2026-12-19T18:39:17.905Z"
+  },
   "la bola negra": {
     "title": "LA BOLA NEGRA",
     "overview": "The intertwined lives of three men in three different eras, three lives intimately linked by sexuality and desire, pain, and legacy.",
@@ -1694,6 +1705,48 @@
     "trailerUrl": null,
     "tmdbId": 1873117,
     "fetchedAt": "2026-12-13T22:39:19.208Z"
+  },
+  "the bling ring": {
+    "title": "The Bling Ring",
+    "overview": "Lured by stardom, a crew of aimless teens breaks into celebrity homes for a string of high-profile robberies and fame by appropriation.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/6yh55qCcdgPRJweDWM2CiEubJCL.jpg",
+    "rating": 5.517,
+    "year": "2013",
+    "runtime": 90,
+    "trailerUrl": "https://www.youtube.com/watch?v=K79NkVklEQM",
+    "tmdbId": 96936,
+    "fetchedAt": "2026-12-19T18:39:17.942Z",
+    "review": {
+      "canonicalTitle": "The Bling Ring",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 96936,
+          "title": "The Bling Ring",
+          "year": "2013",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/96936"
+        },
+        {
+          "tmdbId": 116853,
+          "title": "The Bling Ring",
+          "year": "2011",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/116853"
+        },
+        {
+          "tmdbId": 1181623,
+          "title": "The Ringleader: The Case of the Bling Ring",
+          "year": "2023",
+          "score": 0.34,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1181623"
+        }
+      ]
+    }
   },
   "the dance of reality": {
     "title": "The Dance of Reality",

@@ -1,71 +1,70 @@
 {
-  "checkedAt": "2026-12-18T23:50:25.081Z",
+  "checkedAt": "2026-12-19T18:41:05.237Z",
   "cinemas": {
     "ACMI": {
       "lastOk": "2026-12-16T07:07:07.772Z",
-      "failedRuns": 6,
+      "failedRuns": 7,
       "failedDays": "7 of 7"
     },
     "Brunswick Picture House": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     },
     "Thornbury Picture House": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     },
     "Eclipse Cinema": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     },
     "Cinema Nova": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     },
     "Lido Cinemas": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     },
     "Hoyts Melbourne Central": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     },
     "The Astor Theatre": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     },
     "Palace Como": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     },
     "Palace Kino": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     },
     "Palace Westgarth": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     },
     "Pentridge Cinema": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     },
     "Imax Melbourne": {
-      "lastOk": "2026-12-18T19:07:55.013Z",
-      "failedRuns": 1,
-      "failedDays": "6 of 7"
+      "lastOk": "2026-12-19T18:41:05.237Z",
+      "failedRuns": 0
     },
     "Sun Theatre": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     },
     "Coburg Drive-In": {
-      "lastOk": "2026-12-18T23:50:25.081Z",
+      "lastOk": "2026-12-19T18:41:05.237Z",
       "failedRuns": 0
     }
   },
   "filmDetails": {
-    "lastOk": "2026-12-18T23:50:25.081Z",
+    "lastOk": "2026-12-19T18:41:05.237Z",
     "failedRuns": 0
   }
 }
