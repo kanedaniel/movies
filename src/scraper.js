@@ -356,7 +356,9 @@ async function scrapeACMI(page, targetDate) {
     if (!films.has(title)) films.set(title, { title, times: [], url: path ? `https://www.acmi.net.au${path}` : url });
     films.get(title).times.push(time.slice(0, 5));
   }
-  return { cinema: 'ACMI', url, sessions: [...films.values()] };
+  // Checked above: the calendar is the expected shape and has films within the month,
+  // so a day without any is a real gap in the programme, not a broken scraper.
+  return { cinema: 'ACMI', url, sessions: [...films.values()], confirmedEmpty: true };
 }
 
 // Brunswick and Thornbury have the same owners and the same website. The full

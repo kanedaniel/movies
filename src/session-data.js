@@ -53,17 +53,23 @@ function mergeSessions(sessions) {
 }
 
 // When a cinema errored for a day, or returned nothing all week, reuse what we
-// last had for those dates and mark it so the page can say so.
+// last had for those dates and mark it so the page can say so. A scraper that
+// checked its source and found it genuinely empty (a summer break) sets
+// `confirmedEmpty`, so a quiet week isn't mistaken for a broken scraper.
 function applyFallback(days, previous) {
   const broken = new Set(
     (days[0]?.cinemas || []).map(c => c.cinema).filter(name =>
-      days.every(d => !d.cinemas.find(c => c.cinema === name)?.sessions.length)));
+      days.every(d => {
+        const c = d.cinemas.find(c => c.cinema === name);
+        return !c?.sessions.length && !c?.confirmedEmpty;
+      })));
 
   for (const day of days) {
     const before = previous?.days?.find(d => d.dateKey === day.dateKey);
     for (const cinema of day.cinemas) {
       const failed = cinema.failed || broken.has(cinema.cinema);
       delete cinema.failed;
+      delete cinema.confirmedEmpty;
       if (!failed) continue;
       const old = before?.cinemas.find(c => c.cinema === cinema.cinema);
       if (old?.sessions.length) {
