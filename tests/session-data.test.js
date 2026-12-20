@@ -53,6 +53,14 @@ test('a cinema with nothing all week counts as broken', () => {
   assert.ok(broken.has('A'));
 });
 
+test('a week the scraper confirmed is empty is a break in the programme, not a broken cinema', () => {
+  const quiet = { cinema: 'A', sessions: [], confirmedEmpty: true };
+  const days = [day('d1', { ...quiet }), day('d2', { ...quiet })];
+  assert.equal(applyFallback(days, null).size, 0);
+  assert.equal(days[0].cinemas[0].unavailable, undefined);
+  assert.equal(days[0].cinemas[0].confirmedEmpty, undefined, 'not saved to the site data');
+});
+
 test('health counts runs where any day failed, and resets once every day works', () => {
   const good = { cinema: 'A', sessions: [film('X', ['1:00pm'])] };
   const quiet = { cinema: 'A', sessions: [] };
