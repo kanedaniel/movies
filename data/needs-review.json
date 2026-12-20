@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T03:40:17.027Z",
-  "count": 4,
+  "generatedAt": "2026-12-20T18:44:06.720Z",
+  "count": 5,
   "items": [
     {
       "canonicalTitle": "The Bling Ring",
@@ -71,6 +71,40 @@
       "cinema": "Lido Cinemas",
       "scrapedTitle": "Sherlock Albazi Quartet",
       "listingUrl": "https://www.lidocinemas.com.au/movies/sherlock-albazi-quartet"
+    },
+    {
+      "canonicalTitle": "The Lord of The Rings - Extended Edition Marathon",
+      "category": "no-match",
+      "score": 0.6,
+      "topCandidates": [
+        {
+          "tmdbId": 121,
+          "title": "The Lord of the Rings: The Two Towers",
+          "year": "2002",
+          "score": 0.6,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/121"
+        },
+        {
+          "tmdbId": 122,
+          "title": "The Lord of the Rings: The Return of the King",
+          "year": "2003",
+          "score": 0.57,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/122"
+        },
+        {
+          "tmdbId": 1090869,
+          "title": "The Lord of the Rings: The Hunt for Gollum",
+          "year": "2027",
+          "score": 0.57,
+          "viaVariant": "dash-split",
+          "url": "https://www.themoviedb.org/movie/1090869"
+        }
+      ],
+      "cinema": "The Astor Theatre",
+      "scrapedTitle": "The Lord of The Rings - Extended Edition Marathon",
+      "listingUrl": "http://www.astortheatre.net.au/films/the-lord-of-the-rings-extended-edition-marathon"
     }
   ]
 }

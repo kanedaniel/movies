@@ -1,1627 +1,6 @@
 {
-  "generatedAt": "2026-12-20T03:40:17.027Z",
+  "generatedAt": "2026-12-20T18:44:06.720Z",
   "days": [
-    {
-      "date": "Sunday 20 December 2026",
-      "dateKey": "2026-12-20",
-      "cinemas": [
-        {
-          "cinema": "ACMI",
-          "url": "https://www.acmi.net.au/whats-on/?what=film&when_start=2026-12-20&when_end=2026-12-20",
-          "sessions": []
-        },
-        {
-          "cinema": "Brunswick Picture House",
-          "url": "https://www.brunswickpicturehouse.com.au/full-programme/",
-          "sessions": [
-            {
-              "title": "You Can See Everything",
-              "tags": [],
-              "times": [
-                "1:25pm"
-              ],
-              "url": "https://www.brunswickpicturehouse.com.au/movie/you-can-see-everything/",
-              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
-              "rating": 8.325,
-              "year": "2026",
-              "runtime": 175,
-              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
-            },
-            {
-              "title": "Little Women",
-              "tags": [],
-              "times": [
-                "4:40pm"
-              ],
-              "url": "https://www.brunswickpicturehouse.com.au/movie/little-women-2019/",
-              "overview": "Four sisters come of age in America in the aftermath of the Civil War.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/yn5ihODtZ7ofn8pDYfxCmxh8AXI.jpg",
-              "rating": 7.9,
-              "year": "2019",
-              "runtime": 135,
-              "trailerUrl": "https://www.youtube.com/watch?v=AST2-4db4ic"
-            },
-            {
-              "title": "Dune: Part Three",
-              "tags": [],
-              "times": [
-                "7:15pm"
-              ],
-              "url": "https://www.brunswickpicturehouse.com.au/movie/dune-part-three/",
-              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
-              "rating": 5.1,
-              "year": "2026",
-              "runtime": 151,
-              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            }
-          ]
-        },
-        {
-          "cinema": "Thornbury Picture House",
-          "url": "https://www.thornburypicturehouse.com.au/full-programme/",
-          "sessions": [
-            {
-              "title": "You Can See Everything",
-              "tags": [],
-              "times": [
-                "2:15pm"
-              ],
-              "url": "https://www.thornburypicturehouse.com.au/movie/you-can-see-everything/",
-              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
-              "rating": 8.325,
-              "year": "2026",
-              "runtime": 175,
-              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
-            },
-            {
-              "title": "Gremlins",
-              "tags": [],
-              "times": [
-                "5:30pm"
-              ],
-              "url": "https://www.thornburypicturehouse.com.au/movie/gremlins-1984/",
-              "overview": "After receiving an exotic small animal as a Christmas gift, a young man inadvertently breaks three important rules concerning his new pet, which unleashes a horde of malevolently mischievous creatures on a small town.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg",
-              "rating": 7.149,
-              "year": "1984",
-              "runtime": 106,
-              "trailerUrl": "https://www.youtube.com/watch?v=Qg7kfV_vD3Q"
-            },
-            {
-              "title": "Dune: Part Three",
-              "tags": [],
-              "times": [
-                "7:35pm"
-              ],
-              "url": "https://www.thornburypicturehouse.com.au/movie/dune-part-three/",
-              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
-              "rating": 5.1,
-              "year": "2026",
-              "runtime": 151,
-              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            }
-          ]
-        },
-        {
-          "cinema": "Eclipse Cinema",
-          "url": "https://eclipse-cinema.com.au/session-time/",
-          "sessions": [
-            {
-              "title": "The Fox",
-              "tags": [],
-              "times": [
-                "7:00pm"
-              ],
-              "url": "https://eclipse-cinema.com.au/session-time/",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
-            },
-            {
-              "title": "Wild Horse Nine",
-              "tags": [],
-              "times": [
-                "2:00pm",
-                "8:40pm"
-              ],
-              "url": "https://eclipse-cinema.com.au/session-time/",
-              "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
-              "rating": 7.892,
-              "year": "2026",
-              "runtime": 117,
-              "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
-            }
-          ]
-        },
-        {
-          "cinema": "Cinema Nova",
-          "url": "https://www.cinemanova.com.au/films-by-date-1797685200",
-          "sessions": [
-            {
-              "title": "Bad Apples",
-              "tags": [],
-              "times": [
-                "9:30pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/bad-apples",
-              "overview": "A struggling primary school teacher is forced to take drastic action because of a foul-mouthed, violent student, and uncovers how her community will turn a blind eye to the most outrageous events to preserve harmony and their sense of safety.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/pcPLnxCThCIo9JFQIMFX4kAE5Yz.jpg",
-              "rating": 6.954,
-              "year": "2026",
-              "runtime": 100,
-              "trailerUrl": "https://www.youtube.com/watch?v=nuaX1aU5EbM"
-            },
-            {
-              "title": "Behemoth!",
-              "tags": [],
-              "times": [
-                "6:30pm",
-                "9:00pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/behemoth",
-              "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
-              "rating": 7.149,
-              "year": "2026",
-              "runtime": 127,
-              "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
-            },
-            {
-              "title": "Big Girls Don't Cry",
-              "tags": [],
-              "times": [
-                "2:45pm",
-                "8:50pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/big-girls-dont-cry",
-              "overview": "Over one transformative summer in rural New Zealand in 2006, 14-year-old Sid discovers desire, identity, and the internet as she imitates the people she longs to be loved by.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/cuChyQhIhDvEBQqqszcAlBlw61H.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 99,
-              "trailerUrl": "https://www.youtube.com/watch?v=oAu4gc1VyA8"
-            },
-            {
-              "title": "Digger",
-              "tags": [],
-              "times": [
-                "4:50pm",
-                "8:25pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/digger",
-              "overview": "The most powerful man in the world embarks on a frantic mission to prove he is humanity's savior before the disaster he's unleashed destroys everything.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/1ATXKrIPJyKNwnJ6lcG088Sa6zi.jpg",
-              "rating": 7.461,
-              "year": "2026",
-              "runtime": 129,
-              "trailerUrl": "https://www.youtube.com/watch?v=eQhf-2jMvWI"
-            },
-            {
-              "title": "Dune: Part Three",
-              "tags": [],
-              "times": [
-                "3:05pm",
-                "4:30pm",
-                "6:00pm",
-                "7:25pm",
-                "8:55pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/dune-part-three",
-              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
-              "rating": 5.1,
-              "year": "2026",
-              "runtime": 151,
-              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            },
-            {
-              "title": "Fatherland",
-              "tags": [],
-              "times": [
-                "6:15pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/fatherland",
-              "overview": "In 1949, German writer Thomas Mann and his daughter Erika embark on a road trip across a Germany in ruins, from US-dominated Frankfurt to Soviet-controlled Weimar.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/d2hX22slSJtW1U4mjhy3M3uJS6F.jpg",
-              "rating": 7.009,
-              "year": "2026",
-              "runtime": 82,
-              "trailerUrl": "https://www.youtube.com/watch?v=5TXWWv27_o0"
-            },
-            {
-              "title": "The Fox",
-              "tags": [],
-              "times": [
-                "2:50pm",
-                "4:50pm",
-                "6:50pm",
-                "8:45pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/fox-the",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
-            },
-            {
-              "title": "The Further Mis-Adventures of Cliff Booth",
-              "tags": [],
-              "times": [
-                "8:30pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/further-mis-adventures-of-cliff-booth-the",
-              "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
-              "rating": 7.8,
-              "year": "2026",
-              "runtime": 141,
-              "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
-            },
-            {
-              "title": "Godzilla Minus Zero: Minus Colour",
-              "tags": [],
-              "times": [
-                "4:10pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/godzilla-minus-zero-minus-colour",
-              "overview": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg",
-              "rating": 7.629,
-              "year": "2026",
-              "runtime": 135,
-              "trailerUrl": "https://www.youtube.com/watch?v=XbWoyfA44qA"
-            },
-            {
-              "title": "The History of Concrete",
-              "tags": [],
-              "times": [
-                "9:10pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/history-of-concrete-the",
-              "overview": "After attending a workshop on how to write and sell a Hallmark movie, filmmaker John Wilson tries to use the same formula to sell a documentary about concrete.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/2GWR1g1VdUNnNpLh6XfAQ6LVfyd.jpg",
-              "rating": 6.714,
-              "year": "2026",
-              "runtime": 101,
-              "trailerUrl": "https://www.youtube.com/watch?v=O05arcJjOd0"
-            },
-            {
-              "title": "The Holdovers",
-              "tags": [],
-              "times": [
-                "3:30pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/holdovers-the",
-              "overview": "A curmudgeonly instructor at a New England prep school is forced to remain on campus during Christmas break to babysit the handful of students with nowhere to go. Eventually, he forms an unlikely bond with one of them — a damaged, brainy troublemaker — and with the school’s head cook, who has just lost a son in Vietnam.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/VHSzNBTwxV8vh7wylo7O9CLdac.jpg",
-              "rating": 7.6,
-              "year": "2023",
-              "runtime": 133,
-              "trailerUrl": "https://www.youtube.com/watch?v=vPZHvdIb6kU"
-            },
-            {
-              "title": "I Love Boosters",
-              "tags": [],
-              "times": [
-                "6:30pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/i-love-boosters",
-              "overview": "A group of shoplifters take aim at a cutthroat fashion maven by stealing from her stores and reselling them at a lower price — what they call 'fashion-forward philanthropy'.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4pNKIUFy7tkZiBx0rnSmG9ysRy.jpg",
-              "rating": 6.4,
-              "year": "2026",
-              "runtime": 113,
-              "trailerUrl": "https://www.youtube.com/watch?v=rIA14tnMmCQ"
-            },
-            {
-              "title": "The Invite",
-              "tags": [],
-              "times": [
-                "6:15pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/invite-the",
-              "overview": "Joe and Angela's marriage is on thin ice. When they invite their enigmatic upstairs neighbors for a dinner party, the night spirals into unexpected places. Have they reignited the spark or lit the match that burns it all down?",
-              "posterPath": "https://image.tmdb.org/t/p/w300/b7Dr8Chzse8VagexAporUu2RtLx.jpg",
-              "rating": 7.187,
-              "year": "2026",
-              "runtime": 107,
-              "trailerUrl": "https://www.youtube.com/watch?v=TXVH-23lkr0"
-            },
-            {
-              "title": "La Bola Negra",
-              "tags": [],
-              "times": [
-                "4:40pm",
-                "7:40pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/la-bola-negra",
-              "overview": "The intertwined lives of three men in three different eras, three lives intimately linked by sexuality and desire, pain, and legacy.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/rAG97wRYka5eXXJW7qSFTMTLfVX.jpg",
-              "rating": 7.793,
-              "year": "2026",
-              "runtime": 159,
-              "trailerUrl": "https://www.youtube.com/watch?v=lBVxKt0gKDY"
-            },
-            {
-              "title": "Look Back",
-              "tags": [],
-              "times": [
-                "6:45pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/look-back",
-              "overview": "Popular, outgoing Fujino is celebrated by her classmates for her funny comics in the class newspaper. One day, her teacher asks her to share the space with Kyomoto, a truant recluse whose beautiful artwork sparks a competitive fervor in Fujino. What starts as jealousy transforms when Fujino realizes their shared passion for drawing.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/sxiJhMNTBRvQgMnB9H4VIVdQfW9.jpg",
-              "rating": 8.381,
-              "year": "2026",
-              "runtime": 100,
-              "trailerUrl": "https://www.youtube.com/watch?v=DeIUm7m_4q4"
-            },
-            {
-              "title": "The Only Living Pickpocket in New York",
-              "tags": [],
-              "times": [
-                "7:20pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/only-living-pickpocket-in-new-york-the",
-              "overview": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
-              "rating": 7.4,
-              "year": "2026",
-              "runtime": 88,
-              "trailerUrl": "https://www.youtube.com/watch?v=rCYjIPQLC8w"
-            },
-            {
-              "title": "Primetime",
-              "tags": [],
-              "times": [
-                "4:20pm",
-                "6:30pm",
-                "8:40pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/primetime",
-              "overview": "In 2006, To Catch a Predator host Chris Hansen sets out to make television history. When a high stakes operation goes fatally wrong, his veneered dream of fame curdles into a nightmare of performative justice.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
-              "rating": 6.672,
-              "year": "2026",
-              "runtime": 110,
-              "trailerUrl": "https://www.youtube.com/watch?v=bOFRnkiBDO4"
-            },
-            {
-              "title": "Ray Gunn",
-              "tags": [],
-              "times": [
-                "4:10pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/ray-gunn",
-              "overview": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/rpP29aOKpHy1FhX8OZQdUICEs2j.jpg",
-              "rating": 8.625,
-              "year": "2026",
-              "runtime": 120,
-              "trailerUrl": "https://www.youtube.com/watch?v=oAmCTknTA6I"
-            },
-            {
-              "title": "Teenage Sex and Death at Camp Miasma",
-              "tags": [],
-              "times": [
-                "8:45pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/teenage-sex-and-death-at-camp-miasma",
-              "overview": "An ambitious director sets out to revive a faded slasher franchise, but her meeting with the film’s reclusive original star spirals into a terrifying maze of obsession, fear, and blood-soaked delusion.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/jcGvB76v8p1sqYXXkBetWASV0uM.jpg",
-              "rating": 6.2,
-              "year": "2026",
-              "runtime": 112,
-              "trailerUrl": "https://www.youtube.com/watch?v=ksSRxDEZmW0"
-            },
-            {
-              "title": "Wicker",
-              "tags": [],
-              "times": [
-                "6:25pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/wicker",
-              "overview": "On the outskirts of a village by the sea, lives a Fisherwoman; smelly, single and perpetually ridiculed. One day, fed up with her stuffy, small-minded neighbours, she commissions herself a husband to be made from wicker. In an otherwise conservative town, this unconventional romance sparks outrage, jealousy and chaos.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
-              "rating": 7.5,
-              "year": "2026",
-              "runtime": 105,
-              "trailerUrl": "https://www.youtube.com/watch?v=3KpDNXxExGE"
-            },
-            {
-              "title": "Wild Horse Nine",
-              "tags": [],
-              "times": [
-                "4:45pm",
-                "7:00pm",
-                "9:15pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/wild-horse-nine",
-              "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
-              "rating": 7.892,
-              "year": "2026",
-              "runtime": 117,
-              "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
-            },
-            {
-              "title": "Wildwood",
-              "tags": [],
-              "times": [
-                "8:00pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/wildwood",
-              "overview": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
-              "rating": 8.3,
-              "year": "2026",
-              "runtime": 132,
-              "trailerUrl": "https://www.youtube.com/watch?v=WUt70UreN0o"
-            },
-            {
-              "title": "Yesterday Island",
-              "tags": [],
-              "times": [
-                "4:25pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/yesterday-island",
-              "overview": "When failed novelist Amos agrees to mind his friend's research station on a remote island for just one day, he expects solitude and a chance to break his writer's block. But when his friend fails to return, Amos discovers he has been deliberately trapped in a bizarre time loop. In a desperate attempt to escape \"yesterday\", Amos coaxes his ex-wife onto the island, but instead strands them both there. To ensure their own freedom, the two must scheme to invite their most dislikeable friends to the island, with unforeseen and messy consequences. A quirky dark comedy about second chances, petty revenge, and the ultimate importance of forgiveness.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/537htJ3ON6EU8pr3t0uaAWln37u.jpg",
-              "rating": null,
-              "year": "2026",
-              "runtime": 91,
-              "trailerUrl": "https://www.youtube.com/watch?v=hCatFSIqE9E"
-            },
-            {
-              "title": "You Can See Everything",
-              "tags": [],
-              "times": [
-                "3:00pm",
-                "4:00pm",
-                "5:00pm",
-                "6:15pm",
-                "7:15pm",
-                "8:15pm"
-              ],
-              "url": "https://www.cinemanova.com.au/films/you-can-see-everything",
-              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
-              "rating": 8.325,
-              "year": "2026",
-              "runtime": 175,
-              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
-            }
-          ]
-        },
-        {
-          "cinema": "Lido Cinemas",
-          "url": "https://www.lidocinemas.com.au/now-showing",
-          "sessions": [
-            {
-              "title": "Avengers: Doomsday",
-              "tags": [],
-              "times": [
-                "2:50pm",
-                "4:00pm",
-                "5:00pm",
-                "6:00pm",
-                "7:15pm",
-                "8:10pm",
-                "9:10pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114952",
-              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
-              "rating": 7.2,
-              "year": "2026",
-              "runtime": 152,
-              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
-            },
-            {
-              "title": "Dune: Part Three",
-              "tags": [],
-              "times": [
-                "2:20pm",
-                "4:15pm",
-                "7:30pm",
-                "8:30pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114964",
-              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
-              "rating": 5.1,
-              "year": "2026",
-              "runtime": 151,
-              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            },
-            {
-              "title": "You Can See Everything",
-              "tags": [],
-              "times": [
-                "5:00pm",
-                "7:10pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114970",
-              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
-              "rating": 8.325,
-              "year": "2026",
-              "runtime": 175,
-              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
-            },
-            {
-              "title": "La Bola Negra",
-              "tags": [],
-              "times": [
-                "3:50pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114968",
-              "overview": "The intertwined lives of three men in three different eras, three lives intimately linked by sexuality and desire, pain, and legacy.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/rAG97wRYka5eXXJW7qSFTMTLfVX.jpg",
-              "rating": 7.793,
-              "year": "2026",
-              "runtime": 159,
-              "trailerUrl": "https://www.youtube.com/watch?v=lBVxKt0gKDY"
-            },
-            {
-              "title": "The Hunger Games: Sunrise on the Reaping",
-              "tags": [],
-              "times": [
-                "5:30pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114954",
-              "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-              "rating": 7.626,
-              "year": "2026",
-              "runtime": 159,
-              "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
-            },
-            {
-              "title": "The Fox",
-              "tags": [],
-              "times": [
-                "9:30pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114974",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
-            },
-            {
-              "title": "The Further Mis-Adventures of Cliff Booth",
-              "tags": [],
-              "times": [
-                "8:50pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114955",
-              "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
-              "rating": 7.8,
-              "year": "2026",
-              "runtime": 141,
-              "trailerUrl": "https://www.youtube.com/watch?v=fJH-wfSXnWg"
-            },
-            {
-              "title": "Meet Me in St. Louis",
-              "tags": [],
-              "times": [
-                "4:00pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=98172",
-              "overview": "A year in the life of a turn-of-the-century middle class family, leading up to the opening of the 1904 St. Louis World's Fair.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/ekVeUvG81pidsv2LMtWf5yYcNbq.jpg",
-              "rating": 7.017,
-              "year": "1944",
-              "runtime": 114,
-              "trailerUrl": "https://www.youtube.com/watch?v=dLNa7mp0wWo"
-            },
-            {
-              "title": "Carol",
-              "tags": [],
-              "times": [
-                "7:00pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=113237",
-              "overview": "In 1950s New York, a department-store clerk who dreams of a better life falls for an older, married woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/cJeled7EyPdur6TnCA5GYg0UVna.jpg",
-              "rating": 7.5,
-              "year": "2015",
-              "runtime": 118,
-              "trailerUrl": "https://www.youtube.com/watch?v=HmHimbF_2IU"
-            },
-            {
-              "title": "The Holiday",
-              "tags": [],
-              "times": [
-                "9:00pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=113459",
-              "overview": "Two women, one American and one British, swap homes at Christmastime following bad breakups. Each woman finds romance with a local man but realizes that the imminent return home may end the relationship.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/h1ITOpvJN3Tw4Sy60w2QTfYMvdd.jpg",
-              "rating": 7.098,
-              "year": "2006",
-              "runtime": 136,
-              "trailerUrl": "https://www.youtube.com/watch?v=NLVLsyE4uUA"
-            }
-          ]
-        },
-        {
-          "cinema": "Hoyts Melbourne Central",
-          "url": "https://www.hoyts.com.au/cinemas/melbourne-central",
-          "sessions": [
-            {
-              "title": "Avengers: Doomsday",
-              "tags": [],
-              "times": [
-                "2:30pm",
-                "3:00pm",
-                "4:00pm",
-                "5:00pm",
-                "5:30pm",
-                "6:00pm",
-                "6:15pm",
-                "6:30pm",
-                "7:30pm",
-                "8:45pm",
-                "9:15pm",
-                "9:30pm",
-                "9:45pm",
-                "10:00pm",
-                "11:00pm"
-              ],
-              "url": "https://www.hoyts.com.au/movies/avengers-doomsday",
-              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
-              "rating": 7.2,
-              "year": "2026",
-              "runtime": 152,
-              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
-            },
-            {
-              "title": "Dune: Part Three",
-              "tags": [],
-              "times": [
-                "3:00pm",
-                "6:00pm",
-                "6:30pm",
-                "8:30pm",
-                "9:50pm"
-              ],
-              "url": "https://www.hoyts.com.au/movies/dune-part-three",
-              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
-              "rating": 5.1,
-              "year": "2026",
-              "runtime": 151,
-              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            }
-          ],
-          "note": "Lux sessions not listed"
-        },
-        {
-          "cinema": "The Astor Theatre",
-          "url": "https://www.astortheatre.net.au/",
-          "sessions": [
-            {
-              "title": "The Nightmare Before Christmas + The Muppet Christmas Carol",
-              "tags": [],
-              "times": [
-                "2:00pm"
-              ],
-              "url": "http://www.astortheatre.net.au/films/the-nightmare-before-christmas",
-              "isDoubleFeature": true,
-              "films": [
-                {
-                  "title": "The Nightmare Before Christmas",
-                  "overview": "Tired of scaring humans every October 31 with the same old bag of tricks, Jack Skellington, the spindly Pumpkin King of Halloween Town, kidnaps Santa Claus and plans to deliver shrunken heads and other ghoulish gifts to children on Christmas morning in his place. But, as the holiday approaches, Jack's rag-doll girlfriend Sally tries to foil his well-meaning yet misguided plans.",
-                  "posterPath": "https://image.tmdb.org/t/p/w300/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
-                  "rating": 7.859,
-                  "year": "1993",
-                  "runtime": 76,
-                  "trailerUrl": "https://www.youtube.com/watch?v=IoYahD_xNR0",
-                  "tmdbId": 9479
-                },
-                {
-                  "title": "The Muppet Christmas Carol",
-                  "overview": "'Tis the season for love, laughter, and one of the most cherished stories of all time! Join Kermit the Frog, Miss Piggy, and all the hilarious Muppets in this merry, magical version of Charles Dickens' classic tale of Ebenezer Scrooge, miser extraordinaire. One fateful Christmas Eve, Scrooge is visited by the Ghosts of Christmas Past, Present and Future. Together with kind, humble Bob Cratchit (Kermit the Frog) and his family, these Spirits open Scrooge's eyes --- and his heart --- to the true meaning of Christmas.",
-                  "posterPath": "https://image.tmdb.org/t/p/w300/ssrV29QSVVJuemBHho0Qx7pFYak.jpg",
-                  "rating": 7.47,
-                  "year": "1992",
-                  "runtime": 86,
-                  "trailerUrl": "https://www.youtube.com/watch?v=JXaVI60BFJM",
-                  "tmdbId": 10437
-                }
-              ],
-              "posterPath": "https://image.tmdb.org/t/p/w300/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
-              "overview": "Tired of scaring humans every October 31 with the same old bag of tricks, Jack Skellington, the spindly Pumpkin King of Halloween Town, kidnaps Santa Claus and plans to deliver shrunken heads and other ghoulish gifts to children on Christmas morning in his place. But, as the holiday approaches, Jack's rag-doll girlfriend Sally tries to foil his well-meaning yet misguided plans.",
-              "year": "1993",
-              "runtime": 162,
-              "rating": 7.6645,
-              "trailerUrl": "https://www.youtube.com/watch?v=IoYahD_xNR0"
-            },
-            {
-              "title": "The Apartment",
-              "tags": [],
-              "times": [
-                "7:00pm"
-              ],
-              "url": "http://www.astortheatre.net.au/films/the-apartment",
-              "overview": "Living high off the glory days of high school, Henry Henderson spends his days online sports betting and living with his grandmother. When she forces Henry to try and get a real job, a mysterious offer appears...",
-              "posterPath": "https://image.tmdb.org/t/p/w300/mYMg1pYwInSanpaPuNJ3jHWLhtW.jpg",
-              "rating": null,
-              "year": "2026",
-              "runtime": 10,
-              "trailerUrl": null
-            }
-          ]
-        },
-        {
-          "cinema": "Palace Como",
-          "url": "https://www.palacecinemas.com.au/cinemas/palace-cinema-como",
-          "sessions": [
-            {
-              "title": "Dune: Part Three",
-              "tags": [],
-              "times": [
-                "2:30pm",
-                "3:30pm",
-                "5:45pm",
-                "6:00pm",
-                "7:00pm",
-                "8:50pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/dune-part-three",
-              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
-              "rating": 5.1,
-              "year": "2026",
-              "runtime": 151,
-              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            },
-            {
-              "title": "Avengers: Doomsday",
-              "tags": [],
-              "times": [
-                "3:45pm",
-                "5:15pm",
-                "6:30pm",
-                "7:20pm",
-                "8:30pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/avengers-doomsday",
-              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
-              "rating": 7.2,
-              "year": "2026",
-              "runtime": 152,
-              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
-            },
-            {
-              "title": "The Hunger Games: Sunrise on the Reaping",
-              "tags": [],
-              "times": [
-                "4:00pm",
-                "7:30pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/the-hunger-games-sunrise-on-the-reaping",
-              "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-              "rating": 7.626,
-              "year": "2026",
-              "runtime": 159,
-              "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
-            },
-            {
-              "title": "You Can See Everything",
-              "tags": [],
-              "times": [
-                "4:15pm",
-                "7:50pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/you-can-see-everything",
-              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
-              "rating": 8.325,
-              "year": "2026",
-              "runtime": 175,
-              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
-            },
-            {
-              "title": "Focker In-Law",
-              "tags": [],
-              "times": [
-                "6:40pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/focker-in-law",
-              "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
-              "rating": 7.063,
-              "year": "2026",
-              "runtime": 105,
-              "trailerUrl": "https://www.youtube.com/watch?v=lfbEM2gKzGE"
-            },
-            {
-              "title": "Wild Horse Nine",
-              "tags": [],
-              "times": [
-                "9:00pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/wild-horse-nine",
-              "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
-              "rating": 7.892,
-              "year": "2026",
-              "runtime": 117,
-              "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
-            }
-          ]
-        },
-        {
-          "cinema": "Palace Kino",
-          "url": "https://www.palacecinemas.com.au/cinemas/the-kino-melbourne",
-          "sessions": [
-            {
-              "title": "Dune: Part Three",
-              "tags": [],
-              "times": [
-                "3:50pm",
-                "6:00pm",
-                "7:00pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/dune-part-three",
-              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
-              "rating": 5.1,
-              "year": "2026",
-              "runtime": 151,
-              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            },
-            {
-              "title": "Avengers: Doomsday",
-              "tags": [],
-              "times": [
-                "3:00pm",
-                "3:45pm",
-                "6:15pm",
-                "7:15pm",
-                "8:20pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/avengers-doomsday",
-              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
-              "rating": 7.2,
-              "year": "2026",
-              "runtime": 152,
-              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
-            },
-            {
-              "title": "Look Back",
-              "tags": [],
-              "times": [
-                "6:20pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/look-back",
-              "overview": "Popular, outgoing Fujino is celebrated by her classmates for her funny comics in the class newspaper. One day, her teacher asks her to share the space with Kyomoto, a truant recluse whose beautiful artwork sparks a competitive fervor in Fujino. What starts as jealousy transforms when Fujino realizes their shared passion for drawing.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/sxiJhMNTBRvQgMnB9H4VIVdQfW9.jpg",
-              "rating": 8.381,
-              "year": "2026",
-              "runtime": 100,
-              "trailerUrl": "https://www.youtube.com/watch?v=DeIUm7m_4q4"
-            },
-            {
-              "title": "Behemoth!",
-              "tags": [],
-              "times": [
-                "8:30pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/behemoth",
-              "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
-              "rating": 7.149,
-              "year": "2026",
-              "runtime": 127,
-              "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
-            },
-            {
-              "title": "The Fox",
-              "tags": [],
-              "times": [
-                "3:50pm",
-                "9:00pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/the-fox",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
-            },
-            {
-              "title": "The Hunger Games: Sunrise on the Reaping",
-              "tags": [],
-              "times": [
-                "2:45pm",
-                "8:10pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/the-hunger-games-sunrise-on-the-reaping",
-              "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-              "rating": 7.626,
-              "year": "2026",
-              "runtime": 159,
-              "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
-            },
-            {
-              "title": "You Can See Everything",
-              "tags": [],
-              "times": [
-                "2:45pm",
-                "6:15pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/you-can-see-everything",
-              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
-              "rating": 8.325,
-              "year": "2026",
-              "runtime": 175,
-              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
-            },
-            {
-              "title": "The Only Living Pickpocket in New York",
-              "tags": [],
-              "times": [
-                "4:20pm",
-                "6:10pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/the-only-living-pickpocket-in-new-york",
-              "overview": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
-              "rating": 7.4,
-              "year": "2026",
-              "runtime": 88,
-              "trailerUrl": "https://www.youtube.com/watch?v=rCYjIPQLC8w"
-            },
-            {
-              "title": "Wild Horse Nine",
-              "tags": [],
-              "times": [
-                "5:50pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/wild-horse-nine",
-              "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
-              "rating": 7.892,
-              "year": "2026",
-              "runtime": 117,
-              "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
-            }
-          ]
-        },
-        {
-          "cinema": "Palace Westgarth",
-          "url": "https://www.palacecinemas.com.au/cinemas/palace-westgarth",
-          "sessions": [
-            {
-              "title": "Dune: Part Three",
-              "tags": [],
-              "times": [
-                "4:00pm",
-                "7:00pm",
-                "8:15pm",
-                "8:45pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/dune-part-three",
-              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
-              "rating": 5.1,
-              "year": "2026",
-              "runtime": 151,
-              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            },
-            {
-              "title": "Avengers: Doomsday",
-              "tags": [],
-              "times": [
-                "3:45pm",
-                "7:15pm",
-                "8:40pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/avengers-doomsday",
-              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
-              "rating": 7.2,
-              "year": "2026",
-              "runtime": 152,
-              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
-            },
-            {
-              "title": "The Fox",
-              "tags": [],
-              "times": [
-                "3:50pm",
-                "6:00pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/the-fox",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
-            },
-            {
-              "title": "The Hunger Games: Sunrise on the Reaping",
-              "tags": [],
-              "times": [
-                "5:30pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/the-hunger-games-sunrise-on-the-reaping",
-              "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-              "rating": 7.626,
-              "year": "2026",
-              "runtime": 159,
-              "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
-            },
-            {
-              "title": "You Can See Everything",
-              "tags": [],
-              "times": [
-                "8:00pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/you-can-see-everything",
-              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
-              "rating": 8.325,
-              "year": "2026",
-              "runtime": 175,
-              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
-            },
-            {
-              "title": "Wild Horse Nine",
-              "tags": [],
-              "times": [
-                "5:45pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/wild-horse-nine",
-              "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
-              "rating": 7.892,
-              "year": "2026",
-              "runtime": 117,
-              "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
-            }
-          ]
-        },
-        {
-          "cinema": "Pentridge Cinema",
-          "url": "https://www.palacecinemas.com.au/cinemas/pentridge-cinema",
-          "sessions": [
-            {
-              "title": "Dune: Part Three",
-              "tags": [],
-              "times": [
-                "2:30pm",
-                "3:30pm",
-                "4:15pm",
-                "6:00pm",
-                "7:00pm",
-                "8:15pm",
-                "8:45pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/dune-part-three",
-              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
-              "rating": 5.1,
-              "year": "2026",
-              "runtime": 151,
-              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            },
-            {
-              "title": "Avengers: Doomsday",
-              "tags": [],
-              "times": [
-                "2:45pm",
-                "3:00pm",
-                "3:45pm",
-                "4:45pm",
-                "6:15pm",
-                "7:15pm",
-                "8:00pm",
-                "8:20pm",
-                "8:30pm",
-                "8:40pm",
-                "8:50pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/avengers-doomsday",
-              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
-              "rating": 7.2,
-              "year": "2026",
-              "runtime": 152,
-              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
-            },
-            {
-              "title": "The Fox",
-              "tags": [],
-              "times": [
-                "6:00pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/the-fox",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
-            },
-            {
-              "title": "The Hunger Games: Sunrise on the Reaping",
-              "tags": [],
-              "times": [
-                "3:00pm",
-                "7:30pm",
-                "8:30pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/the-hunger-games-sunrise-on-the-reaping",
-              "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-              "rating": 7.626,
-              "year": "2026",
-              "runtime": 159,
-              "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
-            },
-            {
-              "title": "You Can See Everything",
-              "tags": [],
-              "times": [
-                "3:40pm",
-                "5:10pm",
-                "7:15pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/you-can-see-everything",
-              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
-              "rating": 8.325,
-              "year": "2026",
-              "runtime": 175,
-              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
-            },
-            {
-              "title": "Focker In-Law",
-              "tags": [],
-              "times": [
-                "3:30pm",
-                "6:15pm",
-                "9:00pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/focker-in-law",
-              "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
-              "rating": 7.063,
-              "year": "2026",
-              "runtime": 105,
-              "trailerUrl": "https://www.youtube.com/watch?v=lfbEM2gKzGE"
-            },
-            {
-              "title": "Spider-Man: (Brand New) Brand New Day",
-              "tags": [],
-              "times": [
-                "2:45pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/spider-man-brand-new-brand-new-day",
-              "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
-              "rating": 8.428,
-              "year": "2026",
-              "runtime": 145,
-              "trailerUrl": "https://www.youtube.com/watch?v=c_n9f1W_-eQ"
-            },
-            {
-              "title": "The Only Living Pickpocket in New York",
-              "tags": [],
-              "times": [
-                "6:10pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/the-only-living-pickpocket-in-new-york",
-              "overview": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
-              "rating": 7.4,
-              "year": "2026",
-              "runtime": 88,
-              "trailerUrl": "https://www.youtube.com/watch?v=rCYjIPQLC8w"
-            },
-            {
-              "title": "Wild Horse Nine",
-              "tags": [],
-              "times": [
-                "5:50pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/wild-horse-nine",
-              "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
-              "rating": 7.892,
-              "year": "2026",
-              "runtime": 117,
-              "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
-            },
-            {
-              "title": "Wicker",
-              "tags": [],
-              "times": [
-                "6:00pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/wicker",
-              "overview": "On the outskirts of a village by the sea, lives a Fisherwoman; smelly, single and perpetually ridiculed. One day, fed up with her stuffy, small-minded neighbours, she commissions herself a husband to be made from wicker. In an otherwise conservative town, this unconventional romance sparks outrage, jealousy and chaos.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
-              "rating": 7.5,
-              "year": "2026",
-              "runtime": 105,
-              "trailerUrl": "https://www.youtube.com/watch?v=3KpDNXxExGE"
-            },
-            {
-              "title": "Hexed",
-              "tags": [],
-              "times": [
-                "3:40pm",
-                "6:15pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/disneys-hexed",
-              "overview": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg",
-              "rating": 6.4,
-              "year": "2026",
-              "runtime": 103,
-              "trailerUrl": "https://www.youtube.com/watch?v=8jujjQsV7lw"
-            },
-            {
-              "title": "George Michael: The Faith Tour",
-              "tags": [],
-              "times": [
-                "3:30pm",
-                "6:20pm"
-              ],
-              "url": "https://www.palacecinemas.com.au/movies/george-michael-the-faith-tour",
-              "overview": "A stunning delve into George Michael's 1988 Faith Tour, as shot live at the famous Palais Omnisports de Paris-Bercy. This exclusive footage, assembled from a 14-camera shoot captured on 35mm over two nights (30–31 May 1988), features the 24-year-old pop star at the height of his powers.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/LXqHnaJ4ffkcx5YCuJN1noxkhr.jpg",
-              "rating": 8.5,
-              "year": "2026",
-              "runtime": 113,
-              "trailerUrl": "https://www.youtube.com/watch?v=2KPlDjl2VJk"
-            }
-          ]
-        },
-        {
-          "cinema": "Imax Melbourne",
-          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
-          "sessions": [
-            {
-              "title": "Dune: Part Three",
-              "tags": [
-                "IMAX",
-                "70mm"
-              ],
-              "times": [
-                "3:05pm",
-                "6:15pm",
-                "9:25pm"
-              ],
-              "url": "https://web.imaxmelbourne.com.au/films/DUNE-PART-THREE-IMAX-70MM/HO00000610",
-              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
-              "rating": 5.1,
-              "year": "2026",
-              "runtime": 151,
-              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            }
-          ]
-        },
-        {
-          "cinema": "Sun Theatre",
-          "url": "https://suntheatre.com.au/now-playing/",
-          "sessions": [
-            {
-              "title": "Wicker",
-              "tags": [],
-              "times": [
-                "10:30am",
-                "5:10pm",
-                "7:10pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S26WICKER/WICKER/",
-              "overview": "On the outskirts of a village by the sea, lives a Fisherwoman; smelly, single and perpetually ridiculed. One day, fed up with her stuffy, small-minded neighbours, she commissions herself a husband to be made from wicker. In an otherwise conservative town, this unconventional romance sparks outrage, jealousy and chaos.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
-              "rating": 7.5,
-              "year": "2026",
-              "runtime": 105,
-              "trailerUrl": "https://www.youtube.com/watch?v=3KpDNXxExGE"
-            },
-            {
-              "title": "Wild Horse Nine",
-              "tags": [],
-              "times": [
-                "12:30pm",
-                "4:40pm",
-                "8:30pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S26WILDHORSENINE/WILD+HORSE+NINE/",
-              "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
-              "rating": 7.892,
-              "year": "2026",
-              "runtime": 117,
-              "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
-            },
-            {
-              "title": "You Can See Everything",
-              "tags": [],
-              "times": [
-                "7:00pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S26YOUCANSEEEVER/YOU+CAN+SEE+EVERYTHING/",
-              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
-              "rating": 8.325,
-              "year": "2026",
-              "runtime": 175,
-              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
-            },
-            {
-              "title": "The Hunger Games: Sunrise on the Reaping",
-              "tags": [],
-              "times": [
-                "10:00am",
-                "1:00pm",
-                "7:15pm",
-                "9:10pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S26SUNRISEONTHER/THE+HUNGER+GAMES+SUNRISE+ON+THE+REAPING/",
-              "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-              "rating": 7.626,
-              "year": "2026",
-              "runtime": 159,
-              "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
-            },
-            {
-              "title": "Hexed",
-              "tags": [],
-              "times": [
-                "10:10am",
-                "2:30pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S26HEXED/DISNEYS+HEXED/",
-              "overview": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg",
-              "rating": 6.4,
-              "year": "2026",
-              "runtime": 103,
-              "trailerUrl": "https://www.youtube.com/watch?v=8jujjQsV7lw"
-            },
-            {
-              "title": "Focker In-Law",
-              "tags": [],
-              "times": [
-                "2:00pm",
-                "6:30pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S26FOCKERINLAW/FOCKER+IN-LAW/",
-              "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
-              "rating": 7.063,
-              "year": "2026",
-              "runtime": 105,
-              "trailerUrl": "https://www.youtube.com/watch?v=lfbEM2gKzGE"
-            },
-            {
-              "title": "The Fox",
-              "tags": [],
-              "times": [
-                "12:10pm",
-                "4:40pm",
-                "8:20pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S26THEFOX/THE+FOX/",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
-            },
-            {
-              "title": "Behemoth!",
-              "tags": [],
-              "times": [
-                "11:50am",
-                "2:45pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S26BEHEMOTH/BEHEMOTH/",
-              "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
-              "rating": 7.149,
-              "year": "2026",
-              "runtime": 127,
-              "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
-            },
-            {
-              "title": "Dune: Part Three",
-              "tags": [],
-              "times": [
-                "11:15am",
-                "2:30pm",
-                "4:15pm",
-                "6:00pm",
-                "9:00pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S26DUNEPARTTHREE/DUNE+PART+THREE/",
-              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
-              "rating": 5.1,
-              "year": "2026",
-              "runtime": 151,
-              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            },
-            {
-              "title": "Home Alone",
-              "tags": [],
-              "times": [
-                "10:00am",
-                "3:00pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S24HOMEALONE/HOME+ALONE/",
-              "overview": "Eight-year-old Kevin McCallister makes the most of the situation after his family unwittingly leaves him behind when they go on Christmas vacation. When thieves try to break into his home, he puts up a fight like no other.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg",
-              "rating": 7.478,
-              "year": "1990",
-              "runtime": 103,
-              "trailerUrl": "https://www.youtube.com/watch?v=KsKosCOH7iY"
-            },
-            {
-              "title": "It's a Wonderful Life",
-              "tags": [],
-              "times": [
-                "12:30pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S23WONDERFULLIFE/ITS+A+WONDERFUL+LIFE/",
-              "overview": "George Bailey has spent his entire life giving to the people of Bedford Falls.  All that prevents rich skinflint Mr. Potter from taking over the entire town is George's modest building and loan company.  But on Christmas Eve the business's $8,000 is lost and George's troubles begin.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
-              "rating": 8.28,
-              "year": "1946",
-              "runtime": 131,
-              "trailerUrl": "https://www.youtube.com/watch?v=qmhslgPd2L8"
-            },
-            {
-              "title": "Yesterday Island",
-              "tags": [],
-              "times": [
-                "10:00am",
-                "2:15pm",
-                "6:30pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S26YESTERDAYISLA/YESTERDAY+ISLAND/",
-              "overview": "When failed novelist Amos agrees to mind his friend's research station on a remote island for just one day, he expects solitude and a chance to break his writer's block. But when his friend fails to return, Amos discovers he has been deliberately trapped in a bizarre time loop. In a desperate attempt to escape \"yesterday\", Amos coaxes his ex-wife onto the island, but instead strands them both there. To ensure their own freedom, the two must scheme to invite their most dislikeable friends to the island, with unforeseen and messy consequences. A quirky dark comedy about second chances, petty revenge, and the ultimate importance of forgiveness.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/537htJ3ON6EU8pr3t0uaAWln37u.jpg",
-              "rating": null,
-              "year": "2026",
-              "runtime": 91,
-              "trailerUrl": "https://www.youtube.com/watch?v=hCatFSIqE9E"
-            },
-            {
-              "title": "Avengers: Doomsday",
-              "tags": [],
-              "times": [
-                "10:00am",
-                "11:00am",
-                "1:15pm",
-                "4:30pm",
-                "5:45pm",
-                "7:45pm",
-                "8:45pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S26AVENGERSDOOMS/AVENGERS+DOOMSDAY/",
-              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
-              "rating": 7.2,
-              "year": "2026",
-              "runtime": 152,
-              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
-            },
-            {
-              "title": "Ink",
-              "tags": [],
-              "times": [
-                "4:05pm"
-              ],
-              "url": "https://suntheatre.com.au/wp-cinema/movie/S26INK/INK/",
-              "overview": "After buying a struggling British tabloid in 1969, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
-              "rating": 6.889,
-              "year": "2026",
-              "runtime": 116,
-              "trailerUrl": "https://www.youtube.com/watch?v=-IK_cCkRqfU"
-            }
-          ]
-        },
-        {
-          "cinema": "Coburg Drive-In",
-          "url": "https://villagecinemas.com.au/cinemas/coburg-drive-in",
-          "sessions": [
-            {
-              "title": "Avengers: Doomsday",
-              "tags": [],
-              "times": [
-                "10:00pm"
-              ],
-              "url": "https://villagecinemas.com.au/cinemas/coburg-drive-in",
-              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
-              "rating": 7.2,
-              "year": "2026",
-              "runtime": 152,
-              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
-            },
-            {
-              "title": "Dune: Part Three",
-              "tags": [],
-              "times": [
-                "9:30pm"
-              ],
-              "url": "https://villagecinemas.com.au/cinemas/coburg-drive-in",
-              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
-              "rating": 5.1,
-              "year": "2026",
-              "runtime": 151,
-              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
-            },
-            {
-              "title": "The Hunger Games: Sunrise on the Reaping",
-              "tags": [],
-              "times": [
-                "11:20pm"
-              ],
-              "url": "https://villagecinemas.com.au/cinemas/coburg-drive-in",
-              "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-              "rating": 7.626,
-              "year": "2026",
-              "runtime": 159,
-              "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
-            },
-            {
-              "title": "Focker In-Law",
-              "tags": [],
-              "times": [
-                "9:00pm"
-              ],
-              "url": "https://villagecinemas.com.au/cinemas/coburg-drive-in",
-              "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
-              "rating": 7.063,
-              "year": "2026",
-              "runtime": 105,
-              "trailerUrl": "https://www.youtube.com/watch?v=lfbEM2gKzGE"
-            }
-          ]
-        }
-      ]
-    },
     {
       "date": "Monday 21 December 2026",
       "dateKey": "2026-12-21",
@@ -2204,7 +583,7 @@
         },
         {
           "cinema": "Lido Cinemas",
-          "url": "https://www.lidocinemas.com.au/now-showing/2026-12-21",
+          "url": "https://www.lidocinemas.com.au/now-showing",
           "sessions": [
             {
               "title": "Avengers: Doomsday",
@@ -6554,6 +4933,20 @@
               "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
             },
             {
+              "title": "Primetime",
+              "tags": [],
+              "times": [
+                "9:30pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114906",
+              "overview": "In 2006, To Catch a Predator host Chris Hansen sets out to make television history. When a high stakes operation goes fatally wrong, his veneered dream of fame curdles into a nightmare of performative justice.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
+              "rating": 6.672,
+              "year": "2026",
+              "runtime": 110,
+              "trailerUrl": "https://www.youtube.com/watch?v=bOFRnkiBDO4"
+            },
+            {
               "title": "The Fox",
               "tags": [],
               "times": [
@@ -6568,20 +4961,6 @@
               "year": "2026",
               "runtime": 90,
               "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
-            },
-            {
-              "title": "Primetime",
-              "tags": [],
-              "times": [
-                "9:30pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114906",
-              "overview": "In 2006, To Catch a Predator host Chris Hansen sets out to make television history. When a high stakes operation goes fatally wrong, his veneered dream of fame curdles into a nightmare of performative justice.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
-              "rating": 6.672,
-              "year": "2026",
-              "runtime": 110,
-              "trailerUrl": "https://www.youtube.com/watch?v=bOFRnkiBDO4"
             },
             {
               "title": "Hexed",
@@ -7503,7 +5882,8 @@
               "tags": [],
               "times": [
                 "11:00am",
-                "6:00pm"
+                "6:00pm",
+                "9:00pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/wicker",
               "overview": "On the outskirts of a village by the sea, lives a Fisherwoman; smelly, single and perpetually ridiculed. One day, fed up with her stuffy, small-minded neighbours, she commissions herself a husband to be made from wicker. In an otherwise conservative town, this unconventional romance sparks outrage, jealousy and chaos.",
@@ -8693,21 +7073,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
             },
             {
-              "title": "The Fox",
-              "tags": [],
-              "times": [
-                "10:50am",
-                "6:00pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114539",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
-            },
-            {
               "title": "Primetime",
               "tags": [],
               "times": [
@@ -8721,6 +7086,21 @@
               "year": "2026",
               "runtime": 110,
               "trailerUrl": "https://www.youtube.com/watch?v=bOFRnkiBDO4"
+            },
+            {
+              "title": "The Fox",
+              "tags": [],
+              "times": [
+                "10:50am",
+                "6:00pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114539",
+              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 90,
+              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
             },
             {
               "title": "Hexed",
@@ -11060,20 +9440,6 @@
               "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
             },
             {
-              "title": "The Fox",
-              "tags": [],
-              "times": [
-                "9:30pm"
-              ],
-              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114660",
-              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
-              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
-              "rating": 6,
-              "year": "2026",
-              "runtime": 90,
-              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
-            },
-            {
               "title": "Primetime",
               "tags": [],
               "times": [
@@ -11087,6 +9453,20 @@
               "year": "2026",
               "runtime": 110,
               "trailerUrl": "https://www.youtube.com/watch?v=bOFRnkiBDO4"
+            },
+            {
+              "title": "The Fox",
+              "tags": [],
+              "times": [
+                "9:30pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=114660",
+              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 90,
+              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
             },
             {
               "title": "Hexed",
@@ -11849,8 +10229,8 @@
                 "7:00pm",
                 "8:00pm",
                 "8:30pm",
-                "9:00pm",
-                "9:10pm"
+                "8:50pm",
+                "9:00pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/avengers-doomsday",
               "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
@@ -11915,7 +10295,7 @@
                 "12:30pm",
                 "3:50pm",
                 "6:15pm",
-                "9:15pm"
+                "9:10pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/focker-in-law",
               "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
@@ -11930,7 +10310,7 @@
               "tags": [],
               "times": [
                 "11:00am",
-                "6:10pm"
+                "6:15pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/wild-horse-nine",
               "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
@@ -11973,7 +10353,7 @@
               "tags": [],
               "times": [
                 "3:30pm",
-                "8:45pm"
+                "8:50pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/i-play-rocky",
               "overview": "The electrifying true story about an unknown actor with an unshakable belief that he wasn't just meant to write Rocky—he was meant to be Rocky Balboa. Told \"no\" at every turn, Sylvester Stallone bets everything on himself, holding the line on playing the lead against seemingly impossible odds.",
@@ -11995,7 +10375,7 @@
                 "5:20pm",
                 "6:15pm",
                 "8:00pm",
-                "9:00pm"
+                "9:10pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/jumanji-open-world",
               "overview": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
@@ -12031,7 +10411,7 @@
                 "1:15pm",
                 "1:40pm",
                 "4:00pm",
-                "6:20pm"
+                "6:30pm"
               ],
               "url": "https://www.palacecinemas.com.au/movies/the-angry-birds-movie-3",
               "overview": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
@@ -12132,6 +10512,1394 @@
               ],
               "times": [
                 "6:00pm"
+              ],
+              "url": "https://suntheatre.com.au/wp-cinema/movie/S2635IPLAYROCKY/I+PLAY+ROCKY+in+35mm/",
+              "overview": "The electrifying true story about an unknown actor with an unshakable belief that he wasn't just meant to write Rocky—he was meant to be Rocky Balboa. Told \"no\" at every turn, Sylvester Stallone bets everything on himself, holding the line on playing the lead against seemingly impossible odds.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
+              "rating": 8.235,
+              "year": "2026",
+              "runtime": 128,
+              "trailerUrl": "https://www.youtube.com/watch?v=dREtX801K54"
+            }
+          ]
+        },
+        {
+          "cinema": "Coburg Drive-In",
+          "url": "https://villagecinemas.com.au/cinemas/coburg-drive-in",
+          "sessions": [
+            {
+              "title": "Avengers: Doomsday",
+              "tags": [],
+              "times": [
+                "10:00pm"
+              ],
+              "url": "https://villagecinemas.com.au/cinemas/coburg-drive-in",
+              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+              "rating": 7.2,
+              "year": "2026",
+              "runtime": 152,
+              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
+            },
+            {
+              "title": "Dune: Part Three",
+              "tags": [],
+              "times": [
+                "11:20pm"
+              ],
+              "url": "https://villagecinemas.com.au/cinemas/coburg-drive-in",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            },
+            {
+              "title": "Jumanji: Open World",
+              "tags": [],
+              "times": [
+                "9:15pm",
+                "11:59pm"
+              ],
+              "url": "https://villagecinemas.com.au/cinemas/coburg-drive-in",
+              "overview": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/eo1lbyYVkOcgAf3AsgKcLb5hOS1.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 121,
+              "trailerUrl": "https://www.youtube.com/watch?v=SLiWA0DIMQw"
+            },
+            {
+              "title": "The Angry Birds Movie 3",
+              "tags": [],
+              "times": [
+                "9:00pm"
+              ],
+              "url": "https://villagecinemas.com.au/cinemas/coburg-drive-in",
+              "overview": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
+              "rating": null,
+              "year": "2026",
+              "runtime": 96,
+              "trailerUrl": "https://www.youtube.com/watch?v=Fun8px30sa4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "Sunday 27 December 2026",
+      "dateKey": "2026-12-27",
+      "cinemas": [
+        {
+          "cinema": "ACMI",
+          "url": "https://www.acmi.net.au/whats-on/?what=film&when_start=2026-12-27&when_end=2026-12-27",
+          "sessions": []
+        },
+        {
+          "cinema": "Brunswick Picture House",
+          "url": "https://www.brunswickpicturehouse.com.au/full-programme/",
+          "sessions": []
+        },
+        {
+          "cinema": "Thornbury Picture House",
+          "url": "https://www.thornburypicturehouse.com.au/full-programme/",
+          "sessions": []
+        },
+        {
+          "cinema": "Eclipse Cinema",
+          "url": "https://eclipse-cinema.com.au/session-time/",
+          "sessions": [
+            {
+              "title": "Alphabet Lane",
+              "tags": [],
+              "times": [
+                "6:00pm"
+              ],
+              "url": "https://eclipse-cinema.com.au/session-time/",
+              "overview": "An isolated couple lose control of a joke about imaginary friends.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/1HZUVrAnVx0m9Etv3hI8Jy9MoQI.jpg",
+              "rating": 8.7,
+              "year": "2026",
+              "runtime": 80,
+              "trailerUrl": "https://www.youtube.com/watch?v=qVnIri2xkIk"
+            },
+            {
+              "title": "The Fox",
+              "tags": [],
+              "times": [
+                "7:40pm"
+              ],
+              "url": "https://eclipse-cinema.com.au/session-time/",
+              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 90,
+              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
+            },
+            {
+              "title": "You Can See Everything",
+              "tags": [],
+              "times": [
+                "12:00pm"
+              ],
+              "url": "https://eclipse-cinema.com.au/session-time/",
+              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
+              "rating": 8.325,
+              "year": "2026",
+              "runtime": 175,
+              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
+            }
+          ]
+        },
+        {
+          "cinema": "Cinema Nova",
+          "url": "https://www.cinemanova.com.au/films-by-date-1798290000",
+          "sessions": [
+            {
+              "title": "Heated Rivalry",
+              "tags": [],
+              "times": [
+                "1:00pm"
+              ],
+              "url": "https://www.cinemanova.com.au/films/heated-rivalry",
+              "overview": null,
+              "posterPath": null,
+              "rating": null,
+              "year": null,
+              "runtime": null,
+              "trailerUrl": null
+            }
+          ]
+        },
+        {
+          "cinema": "Lido Cinemas",
+          "url": "https://www.lidocinemas.com.au/now-showing/2026-12-27",
+          "sessions": [
+            {
+              "title": "Avengers: Doomsday",
+              "tags": [],
+              "times": [
+                "10:10am",
+                "1:00pm",
+                "2:50pm",
+                "4:10pm",
+                "6:00pm",
+                "7:20pm",
+                "9:00pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115049",
+              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+              "rating": 7.2,
+              "year": "2026",
+              "runtime": 152,
+              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
+            },
+            {
+              "title": "Dune: Part Three",
+              "tags": [],
+              "times": [
+                "11:40am",
+                "1:15pm",
+                "4:20pm",
+                "7:30pm",
+                "9:00pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115081",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            },
+            {
+              "title": "The Debut",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "1:00pm",
+                "4:30pm",
+                "6:45pm",
+                "9:00pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115079",
+              "overview": "When Mona Friedman is cast in a big part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role—even if it means waging war against the show’s domineering director.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg",
+              "rating": 6.9,
+              "year": "2026",
+              "runtime": 105,
+              "trailerUrl": "https://www.youtube.com/watch?v=lF9n06SMDPU"
+            },
+            {
+              "title": "Jumanji: Open World",
+              "tags": [],
+              "times": [
+                "10:20am",
+                "12:50pm",
+                "3:30pm",
+                "6:10pm",
+                "8:50pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115062",
+              "overview": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/eo1lbyYVkOcgAf3AsgKcLb5hOS1.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 121,
+              "trailerUrl": "https://www.youtube.com/watch?v=SLiWA0DIMQw"
+            },
+            {
+              "title": "I Play Rocky",
+              "tags": [],
+              "times": [
+                "10:15am",
+                "6:40pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115078",
+              "overview": "The electrifying true story about an unknown actor with an unshakable belief that he wasn't just meant to write Rocky—he was meant to be Rocky Balboa. Told \"no\" at every turn, Sylvester Stallone bets everything on himself, holding the line on playing the lead against seemingly impossible odds.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
+              "rating": 8.235,
+              "year": "2026",
+              "runtime": 128,
+              "trailerUrl": "https://www.youtube.com/watch?v=dREtX801K54"
+            },
+            {
+              "title": "You Can See Everything",
+              "tags": [],
+              "times": [
+                "2:50pm",
+                "5:50pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115073",
+              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
+              "rating": 8.325,
+              "year": "2026",
+              "runtime": 175,
+              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
+            },
+            {
+              "title": "The Angry Birds Movie 3",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "12:10pm",
+                "2:20pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115052",
+              "overview": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
+              "rating": null,
+              "year": "2026",
+              "runtime": 96,
+              "trailerUrl": "https://www.youtube.com/watch?v=Fun8px30sa4"
+            },
+            {
+              "title": "La Bola Negra",
+              "tags": [],
+              "times": [
+                "3:30pm",
+                "6:20pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115074",
+              "overview": "The intertwined lives of three men in three different eras, three lives intimately linked by sexuality and desire, pain, and legacy.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/rAG97wRYka5eXXJW7qSFTMTLfVX.jpg",
+              "rating": 7.793,
+              "year": "2026",
+              "runtime": 159,
+              "trailerUrl": "https://www.youtube.com/watch?v=lBVxKt0gKDY"
+            },
+            {
+              "title": "Wild Horse Nine",
+              "tags": [],
+              "times": [
+                "12:20pm",
+                "9:20pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115072",
+              "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
+              "rating": 7.892,
+              "year": "2026",
+              "runtime": 117,
+              "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
+            },
+            {
+              "title": "The Hunger Games: Sunrise on the Reaping",
+              "tags": [],
+              "times": [
+                "12:20pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115051",
+              "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+              "rating": 7.626,
+              "year": "2026",
+              "runtime": 159,
+              "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
+            },
+            {
+              "title": "Primetime",
+              "tags": [],
+              "times": [
+                "3:20pm",
+                "9:30pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115084",
+              "overview": "In 2006, To Catch a Predator host Chris Hansen sets out to make television history. When a high stakes operation goes fatally wrong, his veneered dream of fame curdles into a nightmare of performative justice.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
+              "rating": 6.672,
+              "year": "2026",
+              "runtime": 110,
+              "trailerUrl": "https://www.youtube.com/watch?v=bOFRnkiBDO4"
+            },
+            {
+              "title": "The Fox",
+              "tags": [],
+              "times": [
+                "9:30pm"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115053",
+              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 90,
+              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
+            },
+            {
+              "title": "Hexed",
+              "tags": [],
+              "times": [
+                "10:00am"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115050",
+              "overview": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg",
+              "rating": 6.4,
+              "year": "2026",
+              "runtime": 103,
+              "trailerUrl": "https://www.youtube.com/watch?v=8jujjQsV7lw"
+            },
+            {
+              "title": "Wildwood",
+              "tags": [],
+              "times": [
+                "10:00am"
+              ],
+              "url": "https://www.lidocinemas.com.au/tickets?c=0000000003&s=115441",
+              "overview": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
+              "rating": 8.3,
+              "year": "2026",
+              "runtime": 132,
+              "trailerUrl": "https://www.youtube.com/watch?v=WUt70UreN0o"
+            }
+          ]
+        },
+        {
+          "cinema": "Hoyts Melbourne Central",
+          "url": "https://www.hoyts.com.au/cinemas/melbourne-central",
+          "sessions": [
+            {
+              "title": "Jumanji: Open World",
+              "tags": [],
+              "times": [
+                "9:40am",
+                "10:30am",
+                "12:45pm",
+                "3:40pm",
+                "3:45pm",
+                "4:30pm",
+                "6:00pm",
+                "6:30pm",
+                "7:15pm",
+                "8:45pm",
+                "9:15pm",
+                "10:00pm"
+              ],
+              "url": "https://www.hoyts.com.au/movies/jumanji-open-world",
+              "overview": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/eo1lbyYVkOcgAf3AsgKcLb5hOS1.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 121,
+              "trailerUrl": "https://www.youtube.com/watch?v=SLiWA0DIMQw"
+            },
+            {
+              "title": "The Angry Birds Movie 3",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "1:30pm",
+                "3:30pm"
+              ],
+              "url": "https://www.hoyts.com.au/movies/the-angry-birds-movie-3",
+              "overview": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
+              "rating": null,
+              "year": "2026",
+              "runtime": 96,
+              "trailerUrl": "https://www.youtube.com/watch?v=Fun8px30sa4"
+            },
+            {
+              "title": "Avengers: Doomsday",
+              "tags": [],
+              "times": [
+                "9:30am",
+                "10:00am",
+                "10:45am",
+                "11:30am",
+                "12:15pm",
+                "1:15pm",
+                "2:00pm",
+                "2:45pm",
+                "4:00pm",
+                "5:15pm",
+                "6:00pm",
+                "6:30pm",
+                "7:30pm",
+                "8:30pm",
+                "9:15pm",
+                "9:45pm",
+                "10:50pm",
+                "11:30pm"
+              ],
+              "url": "https://www.hoyts.com.au/movies/avengers-doomsday",
+              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+              "rating": 7.2,
+              "year": "2026",
+              "runtime": 152,
+              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
+            },
+            {
+              "title": "Dune: Part Three",
+              "tags": [],
+              "times": [
+                "8:30am",
+                "11:45am",
+                "12:30pm",
+                "3:00pm",
+                "6:30pm",
+                "9:50pm"
+              ],
+              "url": "https://www.hoyts.com.au/movies/dune-part-three",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            },
+            {
+              "title": "Hexed",
+              "tags": [],
+              "times": [
+                "9:00am"
+              ],
+              "url": "https://www.hoyts.com.au/movies/disneys-hexed",
+              "overview": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg",
+              "rating": 6.4,
+              "year": "2026",
+              "runtime": 103,
+              "trailerUrl": "https://www.youtube.com/watch?v=8jujjQsV7lw"
+            }
+          ],
+          "note": "Lux sessions not listed"
+        },
+        {
+          "cinema": "The Astor Theatre",
+          "url": "https://www.astortheatre.net.au/",
+          "sessions": [
+            {
+              "title": "The Lord of The Rings - Extended Edition Marathon",
+              "tags": [],
+              "times": [
+                "11:00am"
+              ],
+              "url": "http://www.astortheatre.net.au/films/the-lord-of-the-rings-extended-edition-marathon",
+              "overview": null,
+              "posterPath": null,
+              "rating": null,
+              "year": null,
+              "runtime": null,
+              "trailerUrl": null
+            }
+          ]
+        },
+        {
+          "cinema": "Palace Como",
+          "url": "https://www.palacecinemas.com.au/cinemas/palace-cinema-como",
+          "sessions": [
+            {
+              "title": "Dune: Part Three",
+              "tags": [],
+              "times": [
+                "9:50am",
+                "12:10pm",
+                "2:30pm",
+                "4:15pm",
+                "5:50pm",
+                "7:50pm",
+                "9:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/dune-part-three",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            },
+            {
+              "title": "Avengers: Doomsday",
+              "tags": [],
+              "times": [
+                "11:00am",
+                "12:30pm",
+                "2:15pm",
+                "3:45pm",
+                "5:30pm",
+                "7:30pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/avengers-doomsday",
+              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+              "rating": 7.2,
+              "year": "2026",
+              "runtime": 152,
+              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
+            },
+            {
+              "title": "Behemoth!",
+              "tags": [],
+              "times": [
+                "2:40pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/behemoth",
+              "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
+              "rating": 7.149,
+              "year": "2026",
+              "runtime": 127,
+              "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
+            },
+            {
+              "title": "The Hunger Games: Sunrise on the Reaping",
+              "tags": [],
+              "times": [
+                "11:20am",
+                "8:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-hunger-games-sunrise-on-the-reaping",
+              "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+              "rating": 7.626,
+              "year": "2026",
+              "runtime": 159,
+              "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
+            },
+            {
+              "title": "You Can See Everything",
+              "tags": [],
+              "times": [
+                "11:00am",
+                "7:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/you-can-see-everything",
+              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
+              "rating": 8.325,
+              "year": "2026",
+              "runtime": 175,
+              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
+            },
+            {
+              "title": "Focker In-Law",
+              "tags": [],
+              "times": [
+                "10:10am"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/focker-in-law",
+              "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
+              "rating": 7.063,
+              "year": "2026",
+              "runtime": 105,
+              "trailerUrl": "https://www.youtube.com/watch?v=lfbEM2gKzGE"
+            },
+            {
+              "title": "The Only Living Pickpocket in New York",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "5:40pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-only-living-pickpocket-in-new-york",
+              "overview": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
+              "rating": 7.4,
+              "year": "2026",
+              "runtime": 88,
+              "trailerUrl": "https://www.youtube.com/watch?v=rCYjIPQLC8w"
+            },
+            {
+              "title": "Wild Horse Nine",
+              "tags": [],
+              "times": [
+                "1:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/wild-horse-nine",
+              "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
+              "rating": 7.892,
+              "year": "2026",
+              "runtime": 117,
+              "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
+            },
+            {
+              "title": "I Play Rocky",
+              "tags": [],
+              "times": [
+                "3:30pm",
+                "8:40pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/i-play-rocky",
+              "overview": "The electrifying true story about an unknown actor with an unshakable belief that he wasn't just meant to write Rocky—he was meant to be Rocky Balboa. Told \"no\" at every turn, Sylvester Stallone bets everything on himself, holding the line on playing the lead against seemingly impossible odds.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
+              "rating": 8.235,
+              "year": "2026",
+              "runtime": 128,
+              "trailerUrl": "https://www.youtube.com/watch?v=dREtX801K54"
+            },
+            {
+              "title": "Jumanji: Open World",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "1:30pm",
+                "3:45pm",
+                "6:20pm",
+                "9:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/jumanji-open-world",
+              "overview": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/eo1lbyYVkOcgAf3AsgKcLb5hOS1.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 121,
+              "trailerUrl": "https://www.youtube.com/watch?v=SLiWA0DIMQw"
+            },
+            {
+              "title": "Minotaur",
+              "tags": [],
+              "times": [
+                "10:30am",
+                "12:40pm",
+                "3:00pm",
+                "6:00pm",
+                "9:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/minotaur",
+              "overview": "When Gleb, a successful company director, finds himself under siege from mounting corporate pressures, an increasingly unstable world, and the discovery of his wife's affair, the collapse of his carefully ordered life accelerates toward violence.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/bM37B5CuMWrPyGPpNsKzTGict4Q.jpg",
+              "rating": 7.342,
+              "year": "2026",
+              "runtime": 142,
+              "trailerUrl": "https://www.youtube.com/watch?v=wdFIMrC4oW8"
+            },
+            {
+              "title": "The Debut",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "12:30pm",
+                "3:20pm",
+                "5:30pm",
+                "6:30pm",
+                "9:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-debut",
+              "overview": "When Mona Friedman is cast in a big part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role—even if it means waging war against the show’s domineering director.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg",
+              "rating": 6.9,
+              "year": "2026",
+              "runtime": 105,
+              "trailerUrl": "https://www.youtube.com/watch?v=lF9n06SMDPU"
+            }
+          ]
+        },
+        {
+          "cinema": "Palace Kino",
+          "url": "https://www.palacecinemas.com.au/cinemas/the-kino-melbourne",
+          "sessions": [
+            {
+              "title": "Dune: Part Three",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "12:50pm",
+                "3:50pm",
+                "7:00pm",
+                "8:30pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/dune-part-three",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            },
+            {
+              "title": "Avengers: Doomsday",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "12:45pm",
+                "4:00pm",
+                "7:15pm",
+                "8:30pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/avengers-doomsday",
+              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+              "rating": 7.2,
+              "year": "2026",
+              "runtime": 152,
+              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
+            },
+            {
+              "title": "Look Back",
+              "tags": [],
+              "times": [
+                "3:30pm",
+                "6:15pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/look-back",
+              "overview": "Popular, outgoing Fujino is celebrated by her classmates for her funny comics in the class newspaper. One day, her teacher asks her to share the space with Kyomoto, a truant recluse whose beautiful artwork sparks a competitive fervor in Fujino. What starts as jealousy transforms when Fujino realizes their shared passion for drawing.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/sxiJhMNTBRvQgMnB9H4VIVdQfW9.jpg",
+              "rating": 8.381,
+              "year": "2026",
+              "runtime": 100,
+              "trailerUrl": "https://www.youtube.com/watch?v=DeIUm7m_4q4"
+            },
+            {
+              "title": "Behemoth!",
+              "tags": [],
+              "times": [
+                "12:50pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/behemoth",
+              "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
+              "rating": 7.149,
+              "year": "2026",
+              "runtime": 127,
+              "trailerUrl": "https://www.youtube.com/watch?v=eutvQs_UVds"
+            },
+            {
+              "title": "The Fox",
+              "tags": [],
+              "times": [
+                "10:20am",
+                "4:10pm",
+                "9:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-fox",
+              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 90,
+              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
+            },
+            {
+              "title": "The Hunger Games: Sunrise on the Reaping",
+              "tags": [],
+              "times": [
+                "12:45pm",
+                "8:20pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-hunger-games-sunrise-on-the-reaping",
+              "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+              "rating": 7.626,
+              "year": "2026",
+              "runtime": 159,
+              "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
+            },
+            {
+              "title": "You Can See Everything",
+              "tags": [],
+              "times": [
+                "2:30pm",
+                "8:15pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/you-can-see-everything",
+              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
+              "rating": 8.325,
+              "year": "2026",
+              "runtime": 175,
+              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
+            },
+            {
+              "title": "The Only Living Pickpocket in New York",
+              "tags": [],
+              "times": [
+                "10:40am",
+                "6:10pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-only-living-pickpocket-in-new-york",
+              "overview": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
+              "rating": 7.4,
+              "year": "2026",
+              "runtime": 88,
+              "trailerUrl": "https://www.youtube.com/watch?v=rCYjIPQLC8w"
+            },
+            {
+              "title": "Wild Horse Nine",
+              "tags": [],
+              "times": [
+                "12:40pm",
+                "5:50pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/wild-horse-nine",
+              "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
+              "rating": 7.892,
+              "year": "2026",
+              "runtime": 117,
+              "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
+            },
+            {
+              "title": "Wicker",
+              "tags": [],
+              "times": [
+                "10:20am"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/wicker",
+              "overview": "On the outskirts of a village by the sea, lives a Fisherwoman; smelly, single and perpetually ridiculed. One day, fed up with her stuffy, small-minded neighbours, she commissions herself a husband to be made from wicker. In an otherwise conservative town, this unconventional romance sparks outrage, jealousy and chaos.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
+              "rating": 7.5,
+              "year": "2026",
+              "runtime": 105,
+              "trailerUrl": "https://www.youtube.com/watch?v=3KpDNXxExGE"
+            },
+            {
+              "title": "I Play Rocky",
+              "tags": [],
+              "times": [
+                "3:30pm",
+                "6:15pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/i-play-rocky",
+              "overview": "The electrifying true story about an unknown actor with an unshakable belief that he wasn't just meant to write Rocky—he was meant to be Rocky Balboa. Told \"no\" at every turn, Sylvester Stallone bets everything on himself, holding the line on playing the lead against seemingly impossible odds.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
+              "rating": 8.235,
+              "year": "2026",
+              "runtime": 128,
+              "trailerUrl": "https://www.youtube.com/watch?v=dREtX801K54"
+            },
+            {
+              "title": "Minotaur",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "1:00pm",
+                "3:20pm",
+                "6:10pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/minotaur",
+              "overview": "When Gleb, a successful company director, finds himself under siege from mounting corporate pressures, an increasingly unstable world, and the discovery of his wife's affair, the collapse of his carefully ordered life accelerates toward violence.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/bM37B5CuMWrPyGPpNsKzTGict4Q.jpg",
+              "rating": 7.342,
+              "year": "2026",
+              "runtime": 142,
+              "trailerUrl": "https://www.youtube.com/watch?v=wdFIMrC4oW8"
+            },
+            {
+              "title": "The Debut",
+              "tags": [],
+              "times": [
+                "10:15am",
+                "1:00pm",
+                "3:50pm",
+                "6:15pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-debut",
+              "overview": "When Mona Friedman is cast in a big part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role—even if it means waging war against the show’s domineering director.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg",
+              "rating": 6.9,
+              "year": "2026",
+              "runtime": 105,
+              "trailerUrl": "https://www.youtube.com/watch?v=lF9n06SMDPU"
+            }
+          ]
+        },
+        {
+          "cinema": "Palace Westgarth",
+          "url": "https://www.palacecinemas.com.au/cinemas/palace-westgarth",
+          "sessions": [
+            {
+              "title": "Dune: Part Three",
+              "tags": [],
+              "times": [
+                "12:00pm",
+                "3:00pm",
+                "6:00pm",
+                "8:45pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/dune-part-three",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            },
+            {
+              "title": "Avengers: Doomsday",
+              "tags": [],
+              "times": [
+                "10:30am",
+                "1:30pm",
+                "4:30pm",
+                "7:30pm",
+                "8:30pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/avengers-doomsday",
+              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+              "rating": 7.2,
+              "year": "2026",
+              "runtime": 152,
+              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
+            },
+            {
+              "title": "The Fox",
+              "tags": [],
+              "times": [
+                "9:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-fox",
+              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 90,
+              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
+            },
+            {
+              "title": "You Can See Everything",
+              "tags": [],
+              "times": [
+                "12:30pm",
+                "8:15pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/you-can-see-everything",
+              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
+              "rating": 8.325,
+              "year": "2026",
+              "runtime": 175,
+              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
+            },
+            {
+              "title": "I Play Rocky",
+              "tags": [],
+              "times": [
+                "12:30pm",
+                "8:50pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/i-play-rocky",
+              "overview": "The electrifying true story about an unknown actor with an unshakable belief that he wasn't just meant to write Rocky—he was meant to be Rocky Balboa. Told \"no\" at every turn, Sylvester Stallone bets everything on himself, holding the line on playing the lead against seemingly impossible odds.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
+              "rating": 8.235,
+              "year": "2026",
+              "runtime": 128,
+              "trailerUrl": "https://www.youtube.com/watch?v=dREtX801K54"
+            },
+            {
+              "title": "Jumanji: Open World",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "3:10pm",
+                "5:45pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/jumanji-open-world",
+              "overview": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/eo1lbyYVkOcgAf3AsgKcLb5hOS1.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 121,
+              "trailerUrl": "https://www.youtube.com/watch?v=SLiWA0DIMQw"
+            },
+            {
+              "title": "Minotaur",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "3:00pm",
+                "6:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/minotaur",
+              "overview": "When Gleb, a successful company director, finds himself under siege from mounting corporate pressures, an increasingly unstable world, and the discovery of his wife's affair, the collapse of his carefully ordered life accelerates toward violence.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/bM37B5CuMWrPyGPpNsKzTGict4Q.jpg",
+              "rating": 7.342,
+              "year": "2026",
+              "runtime": 142,
+              "trailerUrl": "https://www.youtube.com/watch?v=wdFIMrC4oW8"
+            },
+            {
+              "title": "The Angry Birds Movie 3",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "12:50pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-angry-birds-movie-3",
+              "overview": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
+              "rating": null,
+              "year": "2026",
+              "runtime": 96,
+              "trailerUrl": "https://www.youtube.com/watch?v=Fun8px30sa4"
+            },
+            {
+              "title": "The Debut",
+              "tags": [],
+              "times": [
+                "10:15am",
+                "4:00pm",
+                "6:15pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-debut",
+              "overview": "When Mona Friedman is cast in a big part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role—even if it means waging war against the show’s domineering director.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg",
+              "rating": 6.9,
+              "year": "2026",
+              "runtime": 105,
+              "trailerUrl": "https://www.youtube.com/watch?v=lF9n06SMDPU"
+            }
+          ]
+        },
+        {
+          "cinema": "Pentridge Cinema",
+          "url": "https://www.palacecinemas.com.au/cinemas/pentridge-cinema",
+          "sessions": [
+            {
+              "title": "Dune: Part Three",
+              "tags": [],
+              "times": [
+                "10:20am",
+                "12:30pm",
+                "1:45pm",
+                "3:30pm",
+                "4:00pm",
+                "5:00pm",
+                "6:00pm",
+                "7:20pm",
+                "8:15pm",
+                "8:45pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/dune-part-three",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            },
+            {
+              "title": "Avengers: Doomsday",
+              "tags": [],
+              "times": [
+                "10:30am",
+                "12:15pm",
+                "1:45pm",
+                "2:45pm",
+                "3:50pm",
+                "4:45pm",
+                "6:00pm",
+                "7:00pm",
+                "8:00pm",
+                "8:30pm",
+                "8:50pm",
+                "9:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/avengers-doomsday",
+              "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+              "rating": 7.2,
+              "year": "2026",
+              "runtime": 152,
+              "trailerUrl": "https://www.youtube.com/watch?v=_VpZAoZrxyU"
+            },
+            {
+              "title": "The Fox",
+              "tags": [],
+              "times": [
+                "10:15am",
+                "1:40pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-fox",
+              "overview": "An affable foxhunter encounters a talking Fox who offers him an opportunity to transform his fiancée into the perfect woman.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/unIaSB9LZ0r3iZ2jBAQ2Qi5mFIp.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 90,
+              "trailerUrl": "https://www.youtube.com/watch?v=HRTfl_sCZEE"
+            },
+            {
+              "title": "The Hunger Games: Sunrise on the Reaping",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "2:00pm",
+                "6:45pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-hunger-games-sunrise-on-the-reaping",
+              "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+              "rating": 7.626,
+              "year": "2026",
+              "runtime": 159,
+              "trailerUrl": "https://www.youtube.com/watch?v=vJkrkC30_eQ"
+            },
+            {
+              "title": "You Can See Everything",
+              "tags": [],
+              "times": [
+                "11:50am",
+                "3:30pm",
+                "7:20pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/you-can-see-everything",
+              "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
+              "rating": 8.325,
+              "year": "2026",
+              "runtime": 175,
+              "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U"
+            },
+            {
+              "title": "Focker In-Law",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "12:30pm",
+                "3:50pm",
+                "6:15pm",
+                "9:15pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/focker-in-law",
+              "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
+              "rating": 7.063,
+              "year": "2026",
+              "runtime": 105,
+              "trailerUrl": "https://www.youtube.com/watch?v=lfbEM2gKzGE"
+            },
+            {
+              "title": "Wild Horse Nine",
+              "tags": [],
+              "times": [
+                "11:00am",
+                "6:15pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/wild-horse-nine",
+              "overview": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
+              "rating": 7.892,
+              "year": "2026",
+              "runtime": 117,
+              "trailerUrl": "https://www.youtube.com/watch?v=QWFp2sxwS9o"
+            },
+            {
+              "title": "Wicker",
+              "tags": [],
+              "times": [
+                "10:00am"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/wicker",
+              "overview": "On the outskirts of a village by the sea, lives a Fisherwoman; smelly, single and perpetually ridiculed. One day, fed up with her stuffy, small-minded neighbours, she commissions herself a husband to be made from wicker. In an otherwise conservative town, this unconventional romance sparks outrage, jealousy and chaos.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
+              "rating": 7.5,
+              "year": "2026",
+              "runtime": 105,
+              "trailerUrl": "https://www.youtube.com/watch?v=3KpDNXxExGE"
+            },
+            {
+              "title": "The Odyssey",
+              "tags": [],
+              "times": [
+                "10:10am"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-odyssey",
+              "overview": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+              "rating": 8.044,
+              "year": "2026",
+              "runtime": 173,
+              "trailerUrl": "https://www.youtube.com/watch?v=2mfqNJTC1QU"
+            },
+            {
+              "title": "I Play Rocky",
+              "tags": [],
+              "times": [
+                "3:30pm",
+                "8:50pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/i-play-rocky",
+              "overview": "The electrifying true story about an unknown actor with an unshakable belief that he wasn't just meant to write Rocky—he was meant to be Rocky Balboa. Told \"no\" at every turn, Sylvester Stallone bets everything on himself, holding the line on playing the lead against seemingly impossible odds.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
+              "rating": 8.235,
+              "year": "2026",
+              "runtime": 128,
+              "trailerUrl": "https://www.youtube.com/watch?v=dREtX801K54"
+            },
+            {
+              "title": "Jumanji: Open World",
+              "tags": [],
+              "times": [
+                "10:15am",
+                "11:15am",
+                "1:00pm",
+                "2:00pm",
+                "3:30pm",
+                "5:20pm",
+                "6:15pm",
+                "8:00pm",
+                "9:10pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/jumanji-open-world",
+              "overview": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/eo1lbyYVkOcgAf3AsgKcLb5hOS1.jpg",
+              "rating": 6,
+              "year": "2026",
+              "runtime": 121,
+              "trailerUrl": "https://www.youtube.com/watch?v=SLiWA0DIMQw"
+            },
+            {
+              "title": "Minotaur",
+              "tags": [],
+              "times": [
+                "10:30am",
+                "12:30pm",
+                "3:00pm",
+                "6:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/minotaur",
+              "overview": "When Gleb, a successful company director, finds himself under siege from mounting corporate pressures, an increasingly unstable world, and the discovery of his wife's affair, the collapse of his carefully ordered life accelerates toward violence.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/bM37B5CuMWrPyGPpNsKzTGict4Q.jpg",
+              "rating": 7.342,
+              "year": "2026",
+              "runtime": 142,
+              "trailerUrl": "https://www.youtube.com/watch?v=wdFIMrC4oW8"
+            },
+            {
+              "title": "The Angry Birds Movie 3",
+              "tags": [],
+              "times": [
+                "10:00am",
+                "12:20pm",
+                "1:15pm",
+                "1:40pm",
+                "4:00pm",
+                "6:30pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-angry-birds-movie-3",
+              "overview": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
+              "rating": null,
+              "year": "2026",
+              "runtime": 96,
+              "trailerUrl": "https://www.youtube.com/watch?v=Fun8px30sa4"
+            },
+            {
+              "title": "The Debut",
+              "tags": [],
+              "times": [
+                "10:30am",
+                "1:00pm",
+                "3:30pm",
+                "6:00pm",
+                "9:00pm"
+              ],
+              "url": "https://www.palacecinemas.com.au/movies/the-debut",
+              "overview": "When Mona Friedman is cast in a big part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role—even if it means waging war against the show’s domineering director.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg",
+              "rating": 6.9,
+              "year": "2026",
+              "runtime": 105,
+              "trailerUrl": "https://www.youtube.com/watch?v=lF9n06SMDPU"
+            }
+          ]
+        },
+        {
+          "cinema": "Imax Melbourne",
+          "url": "https://web.imaxmelbourne.com.au/sites/IMAX-Melbourne/IMAX",
+          "sessions": [
+            {
+              "title": "Dune: Part Three",
+              "tags": [
+                "4K Laser"
+              ],
+              "times": [
+                "9:00am"
+              ],
+              "url": "https://web.imaxmelbourne.com.au/films/DUNE-PART-THREE-4K-LASER-PRESENTATION/HO00000635",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            },
+            {
+              "title": "Dune: Part Three",
+              "tags": [
+                "IMAX",
+                "70mm"
+              ],
+              "times": [
+                "12:10pm",
+                "3:20pm",
+                "6:30pm",
+                "9:40pm"
+              ],
+              "url": "https://web.imaxmelbourne.com.au/films/DUNE-PART-THREE-IMAX-70MM/HO00000610",
+              "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+              "posterPath": "https://image.tmdb.org/t/p/w300/4JUv2TCQ8nOE5joqLvmBc4KTv9.jpg",
+              "rating": 5.1,
+              "year": "2026",
+              "runtime": 151,
+              "trailerUrl": "https://www.youtube.com/watch?v=xgM7azP8Zgc"
+            }
+          ]
+        },
+        {
+          "cinema": "Sun Theatre",
+          "url": "https://suntheatre.com.au/now-playing/",
+          "sessions": [
+            {
+              "title": "I Play Rocky",
+              "tags": [
+                "35mm"
+              ],
+              "times": [
+                "4:30pm"
               ],
               "url": "https://suntheatre.com.au/wp-cinema/movie/S2635IPLAYROCKY/I+PLAY+ROCKY+in+35mm/",
               "overview": "The electrifying true story about an unknown actor with an unshakable belief that he wasn't just meant to write Rocky—he was meant to be Rocky Balboa. Told \"no\" at every turn, Sylvester Stallone bets everything on himself, holding the line on playing the lead against seemingly impossible odds.",
