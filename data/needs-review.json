@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T18:44:06.720Z",
-  "count": 5,
+  "generatedAt": "2026-12-21T22:13:09.123Z",
+  "count": 6,
   "items": [
     {
       "canonicalTitle": "The Bling Ring",
@@ -105,6 +105,40 @@
       "cinema": "The Astor Theatre",
       "scrapedTitle": "The Lord of The Rings - Extended Edition Marathon",
       "listingUrl": "http://www.astortheatre.net.au/films/the-lord-of-the-rings-extended-edition-marathon"
+    },
+    {
+      "canonicalTitle": "Wild Asia",
+      "category": "no-match",
+      "score": 0.43,
+      "topCandidates": [
+        {
+          "tmdbId": 1033952,
+          "title": "Wild Edens: South Asia",
+          "year": "2019",
+          "score": 0.43,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1033952"
+        },
+        {
+          "tmdbId": 1633329,
+          "title": "Wild Asia: Life at Extremes",
+          "year": "2026",
+          "score": 0.35,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1633329"
+        },
+        {
+          "tmdbId": 790294,
+          "title": "Wild Asia Creatures of The Thaw",
+          "year": "2009",
+          "score": 0.29,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/790294"
+        }
+      ],
+      "cinema": "Imax Melbourne",
+      "scrapedTitle": "Wild Asia 3D",
+      "listingUrl": "https://web.imaxmelbourne.com.au/films/Wild-Asia-3D/HO00000593"
     }
   ]
 }

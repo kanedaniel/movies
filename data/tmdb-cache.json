@@ -1,4 +1,15 @@
 {
+  "2001: a space odyssey": {
+    "title": "2001: A Space Odyssey",
+    "overview": "Humanity finds a mysterious object buried beneath the lunar surface and sets off to find its origins with the help of HAL 9000, the world's most advanced super computer.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg",
+    "rating": 8.042,
+    "year": "1968",
+    "runtime": 149,
+    "trailerUrl": "https://www.youtube.com/watch?v=kR2r-A9H3Kg",
+    "tmdbId": 62,
+    "fetchedAt": "2026-12-21T22:11:11.871Z"
+  },
   "3 bad men": {
     "title": "3 Bad Men",
     "overview": "Three outlaws come to the aid of a young girl after her father is killed.",
@@ -74,6 +85,17 @@
     "trailerUrl": null,
     "tmdbId": 111258,
     "fetchedAt": "2026-12-12T07:32:57.126Z"
+  },
+  "after blue": {
+    "title": "After Blue",
+    "overview": "Are we transforemed into energy once we are dead? Energy made visible when death stares at us up close.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/zZVrdo4p9QCAR3dYdMGBY82TfI0.jpg",
+    "rating": 3.6,
+    "year": "2017",
+    "runtime": 72,
+    "trailerUrl": null,
+    "tmdbId": 617043,
+    "fetchedAt": "2026-12-21T22:10:32.760Z"
   },
   "akira": {
     "title": "Akira",
@@ -978,6 +1000,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=o6kj4ZzpfwY",
     "tmdbId": 1723990,
     "fetchedAt": "2026-12-12T07:33:12.946Z"
+  },
+  "heat": {
+    "title": "Heat",
+    "overview": "Obsessive master thief Neil McCauley leads a top-notch crew on various daring heists throughout Los Angeles while determined detective Vincent Hanna pursues him without rest. Each man recognizes and respects the ability and the dedication of the other even though they are aware their cat-and-mouse game may end in violence.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/umSVjVdbVwtx5ryCA2QXL44Durm.jpg",
+    "rating": 7.951,
+    "year": "1995",
+    "runtime": 170,
+    "trailerUrl": "https://www.youtube.com/watch?v=14oNcFxiVaQ",
+    "tmdbId": 949,
+    "fetchedAt": "2026-12-21T22:11:11.954Z"
   },
   "her private hell": {
     "title": "Her Private Hell",
