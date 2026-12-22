@@ -1,67 +1,40 @@
 {
-  "generatedAt": "2026-12-21T22:13:09.123Z",
-  "count": 6,
+  "generatedAt": "2026-12-22T20:36:06.363Z",
+  "count": 3,
   "items": [
     {
-      "canonicalTitle": "The Bling Ring",
+      "canonicalTitle": "Fanny and Alexander",
       "category": "ambiguous",
       "score": 1,
       "topCandidates": [
         {
-          "tmdbId": 96936,
-          "title": "The Bling Ring",
-          "year": "2013",
+          "tmdbId": 5961,
+          "title": "Fanny and Alexander",
+          "year": "1982",
           "score": 1,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/96936"
+          "url": "https://www.themoviedb.org/movie/5961"
         },
         {
-          "tmdbId": 116853,
-          "title": "The Bling Ring",
-          "year": "2011",
+          "tmdbId": 1730486,
+          "title": "FANNY AND ALEXANDER",
+          "year": null,
           "score": 1,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/116853"
+          "url": "https://www.themoviedb.org/movie/1730486"
         },
         {
-          "tmdbId": 1181623,
-          "title": "The Ringleader: The Case of the Bling Ring",
-          "year": "2023",
-          "score": 0.34,
+          "tmdbId": 114034,
+          "title": "The Making of Fanny and Alexander",
+          "year": "1984",
+          "score": 0.58,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1181623"
-        }
-      ],
-      "cinema": "Eclipse Cinema",
-      "scrapedTitle": "The Bling Ring",
-      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
-    },
-    {
-      "canonicalTitle": "Die Hard and Die Hard 2: Die Harder",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Die Hard and Die Hard 2: Die Harder",
-      "listingUrl": "https://www.cinemanova.com.au/films/die-hard-and-die-hard-2-die-harder"
-    },
-    {
-      "canonicalTitle": "Retro test",
-      "category": "no-match",
-      "score": 0.3,
-      "topCandidates": [
-        {
-          "tmdbId": 1213060,
-          "title": "Retro vs Modern: The Ultimate Test",
-          "year": "2022",
-          "score": 0.3,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1213060"
+          "url": "https://www.themoviedb.org/movie/114034"
         }
       ],
       "cinema": "Cinema Nova",
-      "scrapedTitle": "Retro test",
-      "listingUrl": "https://www.cinemanova.com.au/films/retro-test"
+      "scrapedTitle": "Fanny and Alexander (Theatrical Cut)",
+      "listingUrl": "https://www.cinemanova.com.au/films/fanny-and-alexander-theatrical-cut"
     },
     {
       "canonicalTitle": "Sherlock Albazi Quartet",
@@ -71,40 +44,6 @@
       "cinema": "Lido Cinemas",
       "scrapedTitle": "Sherlock Albazi Quartet",
       "listingUrl": "https://www.lidocinemas.com.au/movies/sherlock-albazi-quartet"
-    },
-    {
-      "canonicalTitle": "The Lord of The Rings - Extended Edition Marathon",
-      "category": "no-match",
-      "score": 0.6,
-      "topCandidates": [
-        {
-          "tmdbId": 121,
-          "title": "The Lord of the Rings: The Two Towers",
-          "year": "2002",
-          "score": 0.6,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/121"
-        },
-        {
-          "tmdbId": 122,
-          "title": "The Lord of the Rings: The Return of the King",
-          "year": "2003",
-          "score": 0.57,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/122"
-        },
-        {
-          "tmdbId": 1090869,
-          "title": "The Lord of the Rings: The Hunt for Gollum",
-          "year": "2027",
-          "score": 0.57,
-          "viaVariant": "dash-split",
-          "url": "https://www.themoviedb.org/movie/1090869"
-        }
-      ],
-      "cinema": "The Astor Theatre",
-      "scrapedTitle": "The Lord of The Rings - Extended Edition Marathon",
-      "listingUrl": "http://www.astortheatre.net.au/films/the-lord-of-the-rings-extended-edition-marathon"
     },
     {
       "canonicalTitle": "Wild Asia",

@@ -773,6 +773,48 @@
     "tmdbId": 33257,
     "fetchedAt": "2026-12-12T07:33:44.664Z"
   },
+  "fanny and alexander": {
+    "title": "Fanny and Alexander",
+    "overview": "As children in the loving Ekdahl family, Fanny and Alexander enjoy a happy life with their parents, who run a theater company. After their father dies unexpectedly, however, the siblings end up in a joyless home when their mother, Emilie, marries a stern bishop. The bleak situation gradually grows worse as the bishop becomes more controlling, but dedicated relatives make a valiant attempt to aid Emilie, Fanny and Alexander.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/hINIehr41DPZ4jB0aKoymGJML4.jpg",
+    "rating": 7.751,
+    "year": "1982",
+    "runtime": 188,
+    "trailerUrl": "https://www.youtube.com/watch?v=UCXoXFdNa1o",
+    "tmdbId": 5961,
+    "fetchedAt": "2026-12-22T20:32:31.316Z",
+    "review": {
+      "canonicalTitle": "Fanny and Alexander",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 5961,
+          "title": "Fanny and Alexander",
+          "year": "1982",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/5961"
+        },
+        {
+          "tmdbId": 1730486,
+          "title": "FANNY AND ALEXANDER",
+          "year": null,
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1730486"
+        },
+        {
+          "tmdbId": 114034,
+          "title": "The Making of Fanny and Alexander",
+          "year": "1984",
+          "score": 0.58,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/114034"
+        }
+      ]
+    }
+  },
   "fatherland": {
     "title": "Fatherland",
     "overview": "In 1949, German writer Thomas Mann and his daughter Erika embark on a road trip across a Germany in ruins, from US-dominated Frankfurt to Soviet-controlled Weimar.",
@@ -1416,6 +1458,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=OBGKGm3RYos",
     "tmdbId": 1417,
     "fetchedAt": "2026-12-12T07:33:23.903Z"
+  },
+  "pans labyrinth": {
+    "title": "Pan's Labyrinth",
+    "overview": "In post–civil war Spain, 10-year-old Ofelia moves with her pregnant mother to live under the control of her cruel stepfather. Drawn into a mysterious labyrinth, she meets a faun who reveals that she may be a lost princess from an underground kingdom. To return to her true father, she must complete a series of surreal and perilous tasks that blur the line between reality and fantasy.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/khBQ6nN5FLfg9XgPXIZDkABJjqo.jpg",
+    "rating": 7.769,
+    "year": "2006",
+    "runtime": 118,
+    "trailerUrl": "https://www.youtube.com/watch?v=OBGKGm3RYos",
+    "tmdbId": 1417,
+    "fetchedAt": "2026-12-22T20:34:47.693Z"
   },
   "penguin island": {
     "title": "Penguin Island",
@@ -2118,6 +2171,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=f0oyHtZiJJs",
     "tmdbId": 5255,
     "fetchedAt": "2026-12-12T07:34:29.362Z"
+  },
+  "the princess bride (1987)": {
+    "title": "The Princess Bride",
+    "overview": "In this enchantingly cracked fairy tale, the beautiful Princess Buttercup and the dashing Westley must overcome staggering odds to find happiness amid six-fingered swordsmen, murderous princes, Sicilians and rodents of unusual size. But even death can't stop these true lovebirds from triumphing.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/2FC9L9MrjBoGHYjYZjdWQdopVYb.jpg",
+    "rating": 7.713,
+    "year": "1987",
+    "runtime": 99,
+    "trailerUrl": "https://www.youtube.com/watch?v=ltpgBg-duQE",
+    "tmdbId": 2493,
+    "fetchedAt": "2026-12-22T20:32:41.789Z"
   },
   "the rainbow thief": {
     "title": "The Rainbow Thief",
