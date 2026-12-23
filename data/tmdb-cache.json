@@ -1437,6 +1437,17 @@
     "tmdbId": 384966,
     "fetchedAt": "2026-12-12T07:32:57.067Z"
   },
+  "ninja scroll": {
+    "title": "Ninja Scroll",
+    "overview": "Jubei is a masterless ninja who travels the land alone, lending his services to those with gold—or a worthy cause. His fearsome abilities have served him well, but a plot to overthrow the government threatens to end his wandering ways—and possibly his life.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/qzZEnaXwv4wss2QalEo4Uf9BAwh.jpg",
+    "rating": 7.777,
+    "year": "1993",
+    "runtime": 94,
+    "trailerUrl": "https://www.youtube.com/watch?v=CeYwh-Xz1KU",
+    "tmdbId": 14282,
+    "fetchedAt": "2026-12-23T02:41:00.508Z"
+  },
   "obsession": {
     "title": "Obsession",
     "overview": "After breaking the mysterious \"One Wish Willow\" to win his crush's heart, a hopeless romantic finds himself getting exactly what he asked for but soon discovers that some desires come at a dark, sinister price.",

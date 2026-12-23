@@ -1,7 +1,41 @@
 {
-  "generatedAt": "2026-12-22T20:36:06.363Z",
-  "count": 3,
+  "generatedAt": "2026-12-23T02:42:29.967Z",
+  "count": 5,
   "items": [
+    {
+      "canonicalTitle": "The Bling Ring",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 96936,
+          "title": "The Bling Ring",
+          "year": "2013",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/96936"
+        },
+        {
+          "tmdbId": 116853,
+          "title": "The Bling Ring",
+          "year": "2011",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/116853"
+        },
+        {
+          "tmdbId": 1181623,
+          "title": "The Ringleader: The Case of the Bling Ring",
+          "year": "2023",
+          "score": 0.34,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1181623"
+        }
+      ],
+      "cinema": "Eclipse Cinema",
+      "scrapedTitle": "The Bling Ring",
+      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
+    },
     {
       "canonicalTitle": "Fanny and Alexander",
       "category": "ambiguous",
@@ -44,6 +78,40 @@
       "cinema": "Lido Cinemas",
       "scrapedTitle": "Sherlock Albazi Quartet",
       "listingUrl": "https://www.lidocinemas.com.au/movies/sherlock-albazi-quartet"
+    },
+    {
+      "canonicalTitle": "The Lord of The Rings - Extended Edition Marathon",
+      "category": "no-match",
+      "score": 0.6,
+      "topCandidates": [
+        {
+          "tmdbId": 121,
+          "title": "The Lord of the Rings: The Two Towers",
+          "year": "2002",
+          "score": 0.6,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/121"
+        },
+        {
+          "tmdbId": 122,
+          "title": "The Lord of the Rings: The Return of the King",
+          "year": "2003",
+          "score": 0.57,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/122"
+        },
+        {
+          "tmdbId": 1803787,
+          "title": "The Lord of The Rings: The Dread Of The Monster",
+          "year": "2027",
+          "score": 0.62,
+          "viaVariant": "dash-split",
+          "url": "https://www.themoviedb.org/movie/1803787"
+        }
+      ],
+      "cinema": "The Astor Theatre",
+      "scrapedTitle": "The Lord of The Rings - Extended Edition Marathon",
+      "listingUrl": "http://www.astortheatre.net.au/films/the-lord-of-the-rings-extended-edition-marathon"
     },
     {
       "canonicalTitle": "Wild Asia",
