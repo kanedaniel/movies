@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T02:42:29.967Z",
-  "count": 5,
+  "generatedAt": "2026-12-23T20:04:23.598Z",
+  "count": 7,
   "items": [
     {
       "canonicalTitle": "The Bling Ring",
@@ -78,6 +78,33 @@
       "cinema": "Lido Cinemas",
       "scrapedTitle": "Sherlock Albazi Quartet",
       "listingUrl": "https://www.lidocinemas.com.au/movies/sherlock-albazi-quartet"
+    },
+    {
+      "canonicalTitle": "Bts World Tour 'Arirang' in Jakarta: Live Viewing",
+      "category": "no-results",
+      "score": 0,
+      "topCandidates": [],
+      "cinema": "Hoyts Melbourne Central",
+      "scrapedTitle": "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING",
+      "listingUrl": "https://www.hoyts.com.au/movies/bts-world-tour-arirang-in-jakarta-live-viewing"
+    },
+    {
+      "canonicalTitle": "Ken Russell's: The Devils",
+      "category": "no-match",
+      "score": 0.43,
+      "topCandidates": [
+        {
+          "tmdbId": 31767,
+          "title": "The Devils",
+          "year": "1971",
+          "score": 0.43,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/31767"
+        }
+      ],
+      "cinema": "The Astor Theatre",
+      "scrapedTitle": "Ken Russell's: The Devils",
+      "listingUrl": "http://www.astortheatre.net.au/films/ken-russells-the-devils"
     },
     {
       "canonicalTitle": "The Lord of The Rings - Extended Edition Marathon",

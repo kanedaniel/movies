@@ -1263,6 +1263,17 @@
     "tmdbId": 1422041,
     "fetchedAt": "2026-12-12T07:33:22.906Z"
   },
+  "lawrence of arabia": {
+    "title": "Lawrence of Arabia",
+    "overview": "During World War I, English officer Thomas Edward 'T.E.' Lawrence sets out to unite and lead the diverse, often warring, Arab tribes to fight the Turks.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/AiAm0EtDvyGqNpVoieRw4u65vD1.jpg",
+    "rating": 8.001,
+    "year": "1962",
+    "runtime": 228,
+    "trailerUrl": "https://www.youtube.com/watch?v=KR1yTI8zFJk",
+    "tmdbId": 947,
+    "fetchedAt": "2026-12-23T20:03:11.572Z"
+  },
   "little women (2019)": {
     "title": "Little Women",
     "overview": "Four sisters come of age in America in the aftermath of the Civil War.",
