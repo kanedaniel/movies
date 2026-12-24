@@ -456,6 +456,17 @@
     "tmdbId": 1400940,
     "fetchedAt": "2026-12-12T07:33:42.980Z"
   },
+  "coward": {
+    "title": "Coward",
+    "overview": "Surrounded by brutality but bound by a tender intimacy, two World War I soldiers find a fragile sanctuary of love and art amid the shadows of the Belgian trenches.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/jhBDAdVy7qPglzcBsPDMJXQ9Cls.jpg",
+    "rating": 7.352,
+    "year": "2026",
+    "runtime": 127,
+    "trailerUrl": "https://www.youtube.com/watch?v=J8SRHXrQSb8",
+    "tmdbId": 1437981,
+    "fetchedAt": "2026-12-24T20:05:04.855Z"
+  },
   "coyote vs. acme": {
     "title": "Coyote vs. Acme",
     "overview": "After Acme products fail him one too many times in his dogged pursuit of the Roadrunner, Wile E. Coyote decides to hire a billboard lawyer to sue the Acme Corporation.",
@@ -717,6 +728,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=14o38xfHlXc",
     "tmdbId": 10719,
     "fetchedAt": "2026-12-16T07:05:01.312Z"
+  },
+  "elsinore": {
+    "title": "Elsinore",
+    "overview": "The true story of a gifted actor who faces his own mortality with courage, wit and grace, turning his greatest personal challenge into a source of strength and inspiration for those around him.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/kohUtEueIVyDXC30MaOdi36aAwn.jpg",
+    "rating": 8.091,
+    "year": "2026",
+    "runtime": 111,
+    "trailerUrl": "https://www.youtube.com/watch?v=uXc8m8lFxqo",
+    "tmdbId": 1599230,
+    "fetchedAt": "2026-12-24T20:05:05.009Z"
   },
   "endless poetry": {
     "title": "Endless Poetry",
@@ -1514,6 +1536,17 @@
     "tmdbId": 976893,
     "fetchedAt": "2026-12-12T07:33:23.390Z"
   },
+  "phantom thread": {
+    "title": "Phantom Thread",
+    "overview": "In 1950s London, a renowned dressmaker's meticulous lifestyle begins drastically changing as his relationship with his young muse intensifies.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/hgoWjp9Sh0MI97eAMZCnIoVfgvq.jpg",
+    "rating": 7.314,
+    "year": "2017",
+    "runtime": 130,
+    "trailerUrl": "https://www.youtube.com/watch?v=CBm_UN_-WG8",
+    "tmdbId": 400617,
+    "fetchedAt": "2026-12-24T20:05:32.796Z"
+  },
   "possible love": {
     "title": "Possible Love",
     "overview": "A laid-off worker and his wife cross paths with a documentary filmmaker and her spouse and confront their hidden desires.",
@@ -1699,6 +1732,17 @@
     "tmdbId": 11592,
     "fetchedAt": "2026-12-12T07:33:12.959Z"
   },
+  "seven samurai": {
+    "title": "Seven Samurai",
+    "overview": "A samurai answers a village's request for protection after he falls on hard times. The town needs protection from bandits, so the samurai gathers six others to help him teach the people how to defend themselves, and the villagers provide the soldiers with food.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/lOMGc8bnSwQhS4XyE1S99uH8NXf.jpg",
+    "rating": 8.452,
+    "year": "1954",
+    "runtime": 207,
+    "trailerUrl": "https://www.youtube.com/watch?v=RsRN65PlaIM",
+    "tmdbId": 346,
+    "fetchedAt": "2026-12-24T20:05:32.738Z"
+  },
   "shaun the sheep: the beast of mossy bottom": {
     "title": "Shaun the Sheep: The Beast of Mossy Bottom",
     "overview": "On Halloween Eve at Mossy Bottom Farm, excitement turns to dismay when the clumsy Farmer ruins the pumpkin patch. Shaun tries fixing it with science experiments, but things go awry when a wild beast appears in the woods.",
@@ -1855,6 +1899,17 @@
         }
       ]
     }
+  },
+  "the cat in the hat": {
+    "title": "The Cat in the Hat",
+    "overview": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
+    "rating": 7,
+    "year": "2026",
+    "runtime": 108,
+    "trailerUrl": "https://www.youtube.com/watch?v=Gfhi6Hbi9Sk",
+    "tmdbId": 1117898,
+    "fetchedAt": "2026-12-24T20:05:32.424Z"
   },
   "the dance of reality": {
     "title": "The Dance of Reality",
