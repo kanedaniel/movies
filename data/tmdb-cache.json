@@ -108,6 +108,17 @@
     "tmdbId": 149,
     "fetchedAt": "2026-12-12T07:33:23.625Z"
   },
+  "all of a sudden": {
+    "title": "All of a Sudden",
+    "overview": "Director of a care facility for the elderly, Marie-Lou strives to introduce an innovative care philosophy based on listening and respecting residents’ dignity, despite resistance from part of her staff. Her encounter with Mari, a Japanese theater director battling cancer, will profoundly reshape her path. By forming a deep, supportive friendship, the two women join forces in a shared struggle to make the impossible possible.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/8G7NkGFbUzsdngfDTYU3tlgKkVp.jpg",
+    "rating": 7.8,
+    "year": "2026",
+    "runtime": 197,
+    "trailerUrl": "https://www.youtube.com/watch?v=2AxtdPvDojA",
+    "tmdbId": 1476614,
+    "fetchedAt": "2026-12-25T19:59:05.140Z"
+  },
   "alphabet lane": {
     "title": "Alphabet Lane",
     "overview": "An isolated couple lose control of a joke about imaginary friends.",
@@ -2401,6 +2412,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=-AC4JSw4HRo",
     "tmdbId": 1307373,
     "fetchedAt": "2026-12-12T07:34:38.857Z"
+  },
+  "werwulf": {
+    "title": "Werwulf",
+    "overview": "In medieval England, a mute peasant leads a quiet life raising a family on their farm, but he's cursed to transform into a murderous werewolf with each full moon. When a hunting party, charged by the king to cull the land of wolves, arrives and forces the man to join them, he struggles to conceal his transformations, all the while fighting to save his soul and his family's fate from the evil that lurks within.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/imnkSt4PSQpxIuyiRpJCiLk3SZz.jpg",
+    "rating": 7.364,
+    "year": "2026",
+    "runtime": 121,
+    "trailerUrl": "https://www.youtube.com/watch?v=csmQLalfX4Q",
+    "tmdbId": 1421903,
+    "fetchedAt": "2026-12-25T19:58:18.367Z"
   },
   "whispering corridors": {
     "title": "Whispering Corridors",

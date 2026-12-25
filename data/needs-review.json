@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T20:07:06.280Z",
+  "generatedAt": "2026-12-25T20:01:22.954Z",
   "count": 7,
   "items": [
     {
@@ -89,6 +89,24 @@
       "listingUrl": "https://www.hoyts.com.au/movies/bts-world-tour-arirang-in-jakarta-live-viewing"
     },
     {
+      "canonicalTitle": "Ken Russell's: The Devils",
+      "category": "no-match",
+      "score": 0.43,
+      "topCandidates": [
+        {
+          "tmdbId": 31767,
+          "title": "The Devils",
+          "year": "1971",
+          "score": 0.43,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/31767"
+        }
+      ],
+      "cinema": "The Astor Theatre",
+      "scrapedTitle": "Ken Russell's: The Devils",
+      "listingUrl": "http://www.astortheatre.net.au/films/ken-russells-the-devils"
+    },
+    {
       "canonicalTitle": "The Lord of The Rings - Extended Edition Marathon",
       "category": "no-match",
       "score": 0.6,
@@ -121,24 +139,6 @@
       "cinema": "The Astor Theatre",
       "scrapedTitle": "The Lord of The Rings - Extended Edition Marathon",
       "listingUrl": "http://www.astortheatre.net.au/films/the-lord-of-the-rings-extended-edition-marathon"
-    },
-    {
-      "canonicalTitle": "Ken Russell's: The Devils",
-      "category": "no-match",
-      "score": 0.43,
-      "topCandidates": [
-        {
-          "tmdbId": 31767,
-          "title": "The Devils",
-          "year": "1971",
-          "score": 0.43,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/31767"
-        }
-      ],
-      "cinema": "The Astor Theatre",
-      "scrapedTitle": "Ken Russell's: The Devils",
-      "listingUrl": "http://www.astortheatre.net.au/films/ken-russells-the-devils"
     },
     {
       "canonicalTitle": "Wild Asia",
