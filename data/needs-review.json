@@ -1,40 +1,40 @@
 {
-  "generatedAt": "2026-12-25T20:01:22.954Z",
-  "count": 7,
+  "generatedAt": "2026-12-26T19:01:12.303Z",
+  "count": 6,
   "items": [
     {
-      "canonicalTitle": "The Bling Ring",
+      "canonicalTitle": "The Devils",
       "category": "ambiguous",
       "score": 1,
       "topCandidates": [
         {
-          "tmdbId": 96936,
-          "title": "The Bling Ring",
-          "year": "2013",
+          "tmdbId": 31767,
+          "title": "The Devils",
+          "year": "1971",
           "score": 1,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/96936"
+          "url": "https://www.themoviedb.org/movie/31767"
         },
         {
-          "tmdbId": 116853,
-          "title": "The Bling Ring",
-          "year": "2011",
+          "tmdbId": 1491681,
+          "title": "The Devils",
+          "year": null,
           "score": 1,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/116853"
+          "url": "https://www.themoviedb.org/movie/1491681"
         },
         {
-          "tmdbId": 1181623,
-          "title": "The Ringleader: The Case of the Bling Ring",
-          "year": "2023",
-          "score": 0.34,
+          "tmdbId": 4477,
+          "title": "The Devil's Own",
+          "year": "1997",
+          "score": 0.71,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1181623"
+          "url": "https://www.themoviedb.org/movie/4477"
         }
       ],
-      "cinema": "Eclipse Cinema",
-      "scrapedTitle": "The Bling Ring",
-      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Devils, The",
+      "listingUrl": "https://www.cinemanova.com.au/films/devils-the"
     },
     {
       "canonicalTitle": "Fanny and Alexander",
@@ -69,15 +69,6 @@
       "cinema": "Cinema Nova",
       "scrapedTitle": "Fanny and Alexander (Theatrical Cut)",
       "listingUrl": "https://www.cinemanova.com.au/films/fanny-and-alexander-theatrical-cut"
-    },
-    {
-      "canonicalTitle": "Sherlock Albazi Quartet",
-      "category": "no-results",
-      "score": 0,
-      "topCandidates": [],
-      "cinema": "Lido Cinemas",
-      "scrapedTitle": "Sherlock Albazi Quartet",
-      "listingUrl": "https://www.lidocinemas.com.au/movies/sherlock-albazi-quartet"
     },
     {
       "canonicalTitle": "Bts World Tour 'Arirang' in Jakarta: Live Viewing",
