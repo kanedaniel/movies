@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T19:05:23.161Z",
+  "generatedAt": "2026-12-28T00:07:42.574Z",
   "count": 4,
   "items": [
     {
@@ -80,38 +80,22 @@
       "listingUrl": "https://www.hoyts.com.au/movies/bts-world-tour-arirang-in-jakarta-live-viewing"
     },
     {
-      "canonicalTitle": "Wild Asia",
+      "canonicalTitle": "Ken Russell's: The Devils",
       "category": "no-match",
       "score": 0.43,
       "topCandidates": [
         {
-          "tmdbId": 1033952,
-          "title": "Wild Edens: South Asia",
-          "year": "2019",
+          "tmdbId": 31767,
+          "title": "The Devils",
+          "year": "1971",
           "score": 0.43,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1033952"
-        },
-        {
-          "tmdbId": 1633329,
-          "title": "Wild Asia: Life at Extremes",
-          "year": "2026",
-          "score": 0.35,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1633329"
-        },
-        {
-          "tmdbId": 790294,
-          "title": "Wild Asia Creatures of The Thaw",
-          "year": "2009",
-          "score": 0.29,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/790294"
+          "url": "https://www.themoviedb.org/movie/31767"
         }
       ],
-      "cinema": "Imax Melbourne",
-      "scrapedTitle": "Wild Asia 3D",
-      "listingUrl": "https://web.imaxmelbourne.com.au/films/Wild-Asia-3D/HO00000593"
+      "cinema": "The Astor Theatre",
+      "scrapedTitle": "Ken Russell's: The Devils",
+      "listingUrl": "http://www.astortheatre.net.au/films/ken-russells-the-devils"
     }
   ]
 }
