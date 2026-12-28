@@ -893,6 +893,48 @@
     "tmdbId": 1694097,
     "fetchedAt": "2026-12-13T06:58:55.635Z"
   },
+  "girls just want to have fun": {
+    "title": "Girls Just Want to Have Fun",
+    "overview": "Janey is new in town. She soon meets Lynne, a classmate who shares her passion for the local show 'Dance TV'. When a competition is announced to find new Dance TV performers, Janey and Lynne are determined to audition. The only problem is that Janey's father doesn't approve of that kind of thing.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/yhbuTnTA6wu5hOXL5uc3rRFLnCl.jpg",
+    "rating": 6.1,
+    "year": "1985",
+    "runtime": 87,
+    "trailerUrl": "https://www.youtube.com/watch?v=hF8xTBL3pGI",
+    "tmdbId": 16263,
+    "fetchedAt": "2026-12-28T23:53:40.166Z",
+    "review": {
+      "canonicalTitle": "Girls Just want to have Fun",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 16263,
+          "title": "Girls Just Want to Have Fun",
+          "year": "1985",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/16263"
+        },
+        {
+          "tmdbId": 1358672,
+          "title": "Girls Just Want To Have Fun",
+          "year": "2024",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1358672"
+        },
+        {
+          "tmdbId": 1820241,
+          "title": "Final Girls Just Want to Have Fun",
+          "year": null,
+          "score": 0.82,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1820241"
+        }
+      ]
+    }
+  },
   "godzilla minus zero": {
     "title": "Godzilla Minus Zero",
     "overview": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",

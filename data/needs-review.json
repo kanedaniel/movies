@@ -1,7 +1,41 @@
 {
-  "generatedAt": "2026-12-28T00:07:42.574Z",
-  "count": 4,
+  "generatedAt": "2026-12-28T23:55:56.136Z",
+  "count": 6,
   "items": [
+    {
+      "canonicalTitle": "Girls Just want to have Fun",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 16263,
+          "title": "Girls Just Want to Have Fun",
+          "year": "1985",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/16263"
+        },
+        {
+          "tmdbId": 1358672,
+          "title": "Girls Just Want To Have Fun",
+          "year": "2024",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1358672"
+        },
+        {
+          "tmdbId": 1820241,
+          "title": "Final Girls Just Want to Have Fun",
+          "year": null,
+          "score": 0.82,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1820241"
+        }
+      ],
+      "cinema": "Eclipse Cinema",
+      "scrapedTitle": "Cult Classix: Girls Just want to have Fun",
+      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
+    },
     {
       "canonicalTitle": "The Devils",
       "category": "ambiguous",
@@ -96,6 +130,40 @@
       "cinema": "The Astor Theatre",
       "scrapedTitle": "Ken Russell's: The Devils",
       "listingUrl": "http://www.astortheatre.net.au/films/ken-russells-the-devils"
+    },
+    {
+      "canonicalTitle": "Wild Asia",
+      "category": "no-match",
+      "score": 0.43,
+      "topCandidates": [
+        {
+          "tmdbId": 1033952,
+          "title": "Wild Edens: South Asia",
+          "year": "2019",
+          "score": 0.43,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1033952"
+        },
+        {
+          "tmdbId": 1633329,
+          "title": "Wild Asia: Life at Extremes",
+          "year": "2026",
+          "score": 0.35,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1633329"
+        },
+        {
+          "tmdbId": 593958,
+          "title": "Wild Asia: Kingdoms Of The Coast",
+          "year": "1998",
+          "score": 0.29,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/593958"
+        }
+      ],
+      "cinema": "Imax Melbourne",
+      "scrapedTitle": "Wild Asia 3D",
+      "listingUrl": "https://web.imaxmelbourne.com.au/films/Wild-Asia-3D/HO00000593"
     }
   ]
 }
