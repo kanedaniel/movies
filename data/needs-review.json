@@ -1,7 +1,41 @@
 {
-  "generatedAt": "2026-12-28T23:55:56.136Z",
+  "generatedAt": "2026-12-29T21:27:14.507Z",
   "count": 6,
   "items": [
+    {
+      "canonicalTitle": "The Bling Ring",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 96936,
+          "title": "The Bling Ring",
+          "year": "2013",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/96936"
+        },
+        {
+          "tmdbId": 116853,
+          "title": "The Bling Ring",
+          "year": "2011",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/116853"
+        },
+        {
+          "tmdbId": 1181623,
+          "title": "The Ringleader: The Case of the Bling Ring",
+          "year": "2023",
+          "score": 0.34,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1181623"
+        }
+      ],
+      "cinema": "Eclipse Cinema",
+      "scrapedTitle": "The Bling Ring",
+      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
+    },
     {
       "canonicalTitle": "Girls Just want to have Fun",
       "category": "ambiguous",
@@ -69,40 +103,6 @@
       "cinema": "Cinema Nova",
       "scrapedTitle": "Devils, The",
       "listingUrl": "https://www.cinemanova.com.au/films/devils-the"
-    },
-    {
-      "canonicalTitle": "Fanny and Alexander",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 5961,
-          "title": "Fanny and Alexander",
-          "year": "1982",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/5961"
-        },
-        {
-          "tmdbId": 1730486,
-          "title": "FANNY AND ALEXANDER",
-          "year": null,
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1730486"
-        },
-        {
-          "tmdbId": 114034,
-          "title": "The Making of Fanny and Alexander",
-          "year": "1984",
-          "score": 0.58,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/114034"
-        }
-      ],
-      "cinema": "Cinema Nova",
-      "scrapedTitle": "Fanny and Alexander (Theatrical Cut)",
-      "listingUrl": "https://www.cinemanova.com.au/films/fanny-and-alexander-theatrical-cut"
     },
     {
       "canonicalTitle": "Bts World Tour 'Arirang' in Jakarta: Live Viewing",
