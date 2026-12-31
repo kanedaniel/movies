@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T02:54:17.140Z",
-  "count": 5,
+  "generatedAt": "2026-12-31T21:01:40.054Z",
+  "count": 6,
   "items": [
     {
       "canonicalTitle": "The Bling Ring",
@@ -112,6 +112,40 @@
       "cinema": "Cinema Nova",
       "scrapedTitle": "Devils, The",
       "listingUrl": "https://www.cinemanova.com.au/films/devils-the"
+    },
+    {
+      "canonicalTitle": "The Piano",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 713,
+          "title": "The Piano",
+          "year": "1993",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/713"
+        },
+        {
+          "tmdbId": 555966,
+          "title": "The Piano",
+          "year": "1971",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/555966"
+        },
+        {
+          "tmdbId": 59298,
+          "title": "The Piano Forest",
+          "year": "2007",
+          "score": 0.56,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/59298"
+        }
+      ],
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Piano, The",
+      "listingUrl": "https://www.cinemanova.com.au/films/piano-the"
     },
     {
       "canonicalTitle": "Wild Asia",

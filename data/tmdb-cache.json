@@ -141,6 +141,17 @@
     "tmdbId": 15916,
     "fetchedAt": "2026-12-26T18:59:36.072Z"
   },
+  "artificial": {
+    "title": "Artificial",
+    "overview": "When a brilliant computer scientist makes an historic breakthrough, he partners with tech entrepreneur Sam Altman, which kicks off an AI arms race.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg",
+    "rating": 6.8,
+    "year": "2026",
+    "runtime": 141,
+    "trailerUrl": "https://www.youtube.com/watch?v=kHU6xA3l_Fw",
+    "tmdbId": 1492198,
+    "fetchedAt": "2026-12-31T20:59:39.711Z"
+  },
   "australia": {
     "title": "Australia",
     "overview": "Set in northern Australia before World War II, an English aristocrat who inherits a sprawling ranch reluctantly pacts with a stock-man in order to protect her new property from a takeover plot. As the pair drive 2,000 head of cattle over unforgiving landscape, they experience the bombing of Darwin by Japanese forces firsthand.",
@@ -391,6 +402,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=FwS1J2CFqyw",
     "tmdbId": 1016836,
     "fetchedAt": "2026-12-26T18:59:36.563Z"
+  },
+  "chungking express": {
+    "title": "Chungking Express",
+    "overview": "Two melancholic Hong Kong policemen fall in love: one with a mysterious underworld figure, the other with a beautiful and ethereal server at a late-night restaurant.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+    "rating": 7.971,
+    "year": "1994",
+    "runtime": 102,
+    "trailerUrl": "https://www.youtube.com/watch?v=P9Mxf_6pVA0",
+    "tmdbId": 11104,
+    "fetchedAt": "2026-12-31T20:59:29.431Z"
   },
   "clayface": {
     "title": "Clayface",
@@ -1416,6 +1438,17 @@
     "tmdbId": 848700,
     "fetchedAt": "2026-12-18T19:06:05.135Z"
   },
+  "naked lunch (1991)": {
+    "title": "Naked Lunch",
+    "overview": "Blank-faced bug killer Bill Lee and his dead-eyed wife, Joan, like to get high on Bill's pest poisons while lounging with Beat poet pals. After meeting the devilish Dr. Benway, Bill gets a drug made from a centipede. Upon indulging, he accidentally kills Joan, takes orders from his typewriter-turned-cockroach, ends up in a constantly mutating Mediterranean city and learns that his hip friends have published his work -- which he doesn't remember writing.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/u01kh5jKUWjhom76mguRqUgdvja.jpg",
+    "rating": 7,
+    "year": "1991",
+    "runtime": 115,
+    "trailerUrl": "https://www.youtube.com/watch?v=_bgrNm7rdeo",
+    "tmdbId": 2742,
+    "fetchedAt": "2026-12-31T20:59:39.895Z"
+  },
   "ningla a-na": {
     "title": "Ningla A-Na",
     "overview": "Ningla A-Na documents the activism of the Black movement in south-east Australia in the 1970s and shows how the activists changed the direction of the movement both nationally and internationally.",
@@ -1470,6 +1503,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=OBGKGm3RYos",
     "tmdbId": 1417,
     "fetchedAt": "2026-12-22T20:34:47.693Z"
+  },
+  "paper tiger": {
+    "title": "Paper Tiger",
+    "overview": "Two brothers become entangled in a scheme that turns out to be too good to be true. As they try to navigate their way through the dangerous world of the Russian mafia, family bonds begin to fray with life-altering consequences.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/p6oLmq5KmuWY6uRXBQBL2q30jia.jpg",
+    "rating": 7.037,
+    "year": "2026",
+    "runtime": 115,
+    "trailerUrl": "https://www.youtube.com/watch?v=dUxQ3ltEEwU",
+    "tmdbId": 1381273,
+    "fetchedAt": "2026-12-31T20:59:39.486Z"
   },
   "penguin island": {
     "title": "Penguin Island",
@@ -2237,6 +2281,48 @@
     "tmdbId": 1458099,
     "fetchedAt": "2026-12-26T18:59:36.500Z"
   },
+  "the piano": {
+    "title": "The Piano",
+    "overview": "When an arranged marriage brings Ada and her spirited pre-teen daughter Flora to the wilderness of 19th-century New Zealand, she finds herself locked in a battle of wills with both her controlling husband and a rugged frontiersman to whom she develops a forbidden attraction.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/rx8RKXn8OtuS6lqloYsjyrGOUp4.jpg",
+    "rating": 7.359,
+    "year": "1993",
+    "runtime": 120,
+    "trailerUrl": "https://www.youtube.com/watch?v=IeHHVJGrfpk",
+    "tmdbId": 713,
+    "fetchedAt": "2026-12-31T20:59:29.641Z",
+    "review": {
+      "canonicalTitle": "The Piano",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 713,
+          "title": "The Piano",
+          "year": "1993",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/713"
+        },
+        {
+          "tmdbId": 555966,
+          "title": "The Piano",
+          "year": "1971",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/555966"
+        },
+        {
+          "tmdbId": 59298,
+          "title": "The Piano Forest",
+          "year": "2007",
+          "score": 0.56,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/59298"
+        }
+      ]
+    }
+  },
   "the polar express": {
     "title": "The Polar Express",
     "overview": "When a doubting young boy takes an extraordinary train ride to the North Pole, he embarks on a journey of self-discovery that shows him that the wonder of life never fades for those who believe.",
@@ -2488,6 +2574,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U",
     "tmdbId": 1765072,
     "fetchedAt": "2026-12-26T18:59:29.205Z"
+  },
+  "zac power": {
+    "title": "Zac Power",
+    "overview": "Zac Power’s position as the top teenage spy is compromised after a brilliant new agent arrives. When his recklessness allows an ostentatious supervillain to steal a high-tech weapon, Zac is forced to confront his own flaws and team up with his rival.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/rDQjjGi6sFi9vqw8PNq87A3xGk5.jpg",
+    "rating": null,
+    "year": "2027",
+    "runtime": 89,
+    "trailerUrl": "https://www.youtube.com/watch?v=8_gon_MzqhU",
+    "tmdbId": 1566727,
+    "fetchedAt": "2026-12-31T20:59:54.400Z"
   },
   "zero a.d.: the birth of christ": {
     "title": "Zero A.D.: The Birth of Christ",
