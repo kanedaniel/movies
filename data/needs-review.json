@@ -1,41 +1,7 @@
 {
-  "generatedAt": "2026-12-30T20:53:18.789Z",
+  "generatedAt": "2026-12-31T02:54:17.140Z",
   "count": 5,
   "items": [
-    {
-      "canonicalTitle": "Girls Just want to have Fun",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 16263,
-          "title": "Girls Just Want to Have Fun",
-          "year": "1985",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/16263"
-        },
-        {
-          "tmdbId": 1358672,
-          "title": "Girls Just Want To Have Fun",
-          "year": "2024",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1358672"
-        },
-        {
-          "tmdbId": 1820241,
-          "title": "Final Girls Just Want to Have Fun",
-          "year": null,
-          "score": 0.82,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1820241"
-        }
-      ],
-      "cinema": "Eclipse Cinema",
-      "scrapedTitle": "Cult Classix: Girls Just want to have Fun",
-      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
-    },
     {
       "canonicalTitle": "The Bling Ring",
       "category": "ambiguous",
@@ -68,6 +34,40 @@
       ],
       "cinema": "Eclipse Cinema",
       "scrapedTitle": "The Bling Ring",
+      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
+    },
+    {
+      "canonicalTitle": "Girls Just want to have Fun",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 16263,
+          "title": "Girls Just Want to Have Fun",
+          "year": "1985",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/16263"
+        },
+        {
+          "tmdbId": 1358672,
+          "title": "Girls Just Want To Have Fun",
+          "year": "2024",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1358672"
+        },
+        {
+          "tmdbId": 1820241,
+          "title": "Final Girls Just Want to Have Fun",
+          "year": null,
+          "score": 0.82,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1820241"
+        }
+      ],
+      "cinema": "Eclipse Cinema",
+      "scrapedTitle": "Cult Classix: Girls Just want to have Fun",
       "listingUrl": "https://eclipse-cinema.com.au/session-time/"
     },
     {
