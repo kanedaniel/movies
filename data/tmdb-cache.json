@@ -425,6 +425,17 @@
     "tmdbId": 1400940,
     "fetchedAt": "2026-12-12T07:33:42.980Z"
   },
+  "club kid": {
+    "title": "Club Kid",
+    "overview": "A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+    "rating": 7.637,
+    "year": "2026",
+    "runtime": 122,
+    "trailerUrl": "https://www.youtube.com/watch?v=guKEdb_iRXw",
+    "tmdbId": 1585239,
+    "fetchedAt": "2027-01-01T21:25:15.599Z"
+  },
   "coward": {
     "title": "Coward",
     "overview": "Surrounded by brutality but bound by a tender intimacy, two World War I soldiers find a fragile sanctuary of love and art amid the shadows of the Belgian trenches.",
@@ -1197,6 +1208,48 @@
     "tmdbId": 1532610,
     "fetchedAt": "2026-12-27T19:02:52.571Z"
   },
+  "invasion of the body snatchers": {
+    "title": "Invasion of the Body Snatchers",
+    "overview": "The residents of San Francisco are becoming drone-like shadows of their former selves, and as the phenomenon spreads, two Department of Health workers uncover the horrifying truth.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/dIjwNLwbs3ySlBNmNf6EE0cFIY8.jpg",
+    "rating": 7.219,
+    "year": "1978",
+    "runtime": 116,
+    "trailerUrl": "https://www.youtube.com/watch?v=e_brmjvATLc",
+    "tmdbId": 11850,
+    "fetchedAt": "2027-01-01T21:25:45.194Z",
+    "review": {
+      "canonicalTitle": "Invasion of the Body Snatchers",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 11850,
+          "title": "Invasion of the Body Snatchers",
+          "year": "1978",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/11850"
+        },
+        {
+          "tmdbId": 11549,
+          "title": "Invasion of the Body Snatchers",
+          "year": "1956",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/11549"
+        },
+        {
+          "tmdbId": 414339,
+          "title": "Invasion of the Body Snatchers... An Interview with Kevin McCarthy",
+          "year": "1985",
+          "score": 0.48,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/414339"
+        }
+      ]
+    }
+  },
   "it's a wonderful life": {
     "title": "It's a Wonderful Life",
     "overview": "George Bailey has spent his entire life giving to the people of Bedford Falls.  All that prevents rich skinflint Mr. Potter from taking over the entire town is George's modest building and loan company.  But on Christmas Eve the business's $8,000 is lost and George's troubles begin.",
@@ -1244,13 +1297,13 @@
   "jumanji: open world": {
     "title": "Jumanji: Open World",
     "overview": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
-    "posterPath": "https://image.tmdb.org/t/p/w300/eo1lbyYVkOcgAf3AsgKcLb5hOS1.jpg",
-    "rating": 6,
+    "posterPath": "https://image.tmdb.org/t/p/w300/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
+    "rating": 6.897,
     "year": "2026",
     "runtime": 121,
-    "trailerUrl": "https://www.youtube.com/watch?v=SLiWA0DIMQw",
+    "trailerUrl": "https://www.youtube.com/watch?v=5wFPepAUR3c",
     "tmdbId": 1260649,
-    "fetchedAt": "2026-12-18T19:06:16.668Z"
+    "fetchedAt": "2027-01-01T21:25:06.899Z"
   },
   "kaboom": {
     "title": "\"KABOOM!\"",
@@ -1295,6 +1348,17 @@
     "trailerUrl": "https://www.youtube.com/watch?v=lBVxKt0gKDY",
     "tmdbId": 1422041,
     "fetchedAt": "2026-12-26T18:59:36.400Z"
+  },
+  "labyrinth": {
+    "title": "Labyrinth",
+    "overview": "Shiori is a typical high school student who dreams of online stardom, but struggles to capture attention. After an embarrassing video of her goes viral, she gets trapped in her smartphone and replaced by a charismatic alter ego. As the doppelganger charms the internet and devises a nefarious plot to replace mankind with brainrot, Shiori must partner with other online outcasts to stop her digital counterpart and reclaim her life in the real world.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/eaC5DsEPpOuvDahuFATHPrI0zKx.jpg",
+    "rating": 6.5,
+    "year": "2026",
+    "runtime": 116,
+    "trailerUrl": "https://www.youtube.com/watch?v=LUAkjKP8sn0",
+    "tmdbId": 1507724,
+    "fetchedAt": "2027-01-01T21:26:20.374Z"
   },
   "lawrence of arabia": {
     "title": "Lawrence of Arabia",
@@ -1431,12 +1495,12 @@
     "title": "Minotaur",
     "overview": "When Gleb, a successful company director, finds himself under siege from mounting corporate pressures, an increasingly unstable world, and the discovery of his wife's affair, the collapse of his carefully ordered life accelerates toward violence.",
     "posterPath": "https://image.tmdb.org/t/p/w300/bM37B5CuMWrPyGPpNsKzTGict4Q.jpg",
-    "rating": 7.342,
+    "rating": 7.348,
     "year": "2026",
     "runtime": 142,
     "trailerUrl": "https://www.youtube.com/watch?v=wdFIMrC4oW8",
     "tmdbId": 848700,
-    "fetchedAt": "2026-12-18T19:06:05.135Z"
+    "fetchedAt": "2027-01-01T21:25:46.679Z"
   },
   "naked lunch (1991)": {
     "title": "Naked Lunch",
@@ -1700,6 +1764,17 @@
       "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json."
     }
   },
+  "samurai cop (1991)": {
+    "title": "Samurai Cop",
+    "overview": "When Japanese organized crime imbeds itself within LA, the police turn to one man to take down the deadly Yakuza — Joe Marshall, aka \"The Samurai.\" With his fearless swagger and rock hard jaw, The Samurai tears a two-fisted hole through the mob and doesn't stop until the job is done.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/4M2FSwfTvhmP4ubF47UKS86BKYO.jpg",
+    "rating": 4.474,
+    "year": "1991",
+    "runtime": 96,
+    "trailerUrl": "https://www.youtube.com/watch?v=R6OoZNdAQuA",
+    "tmdbId": 65374,
+    "fetchedAt": "2027-01-01T21:25:58.639Z"
+  },
   "santa sangre": {
     "title": "Santa Sangre",
     "overview": "A former circus artist escapes from a mental hospital to rejoin his armless, cult leader mother, and is forced to enact brutal murders in her name.",
@@ -1852,12 +1927,12 @@
     "title": "The Angry Birds Movie 3",
     "overview": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
     "posterPath": "https://image.tmdb.org/t/p/w300/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
-    "rating": null,
+    "rating": 7.1,
     "year": "2026",
-    "runtime": 96,
-    "trailerUrl": "https://www.youtube.com/watch?v=Fun8px30sa4",
+    "runtime": 98,
+    "trailerUrl": "https://www.youtube.com/watch?v=Nfn0PShhWzU",
     "tmdbId": 1300926,
-    "fetchedAt": "2026-12-18T19:06:16.703Z"
+    "fetchedAt": "2027-01-01T21:25:58.622Z"
   },
   "the apartment": {
     "title": "The Apartment",
@@ -1994,41 +2069,9 @@
     "rating": 6.2,
     "year": "2026",
     "runtime": 107,
-    "trailerUrl": "https://www.youtube.com/watch?v=MLA088_Ideo",
+    "trailerUrl": "https://www.youtube.com/watch?v=lQa9J3RGSGk",
     "tmdbId": 1254800,
-    "fetchedAt": "2026-12-12T07:33:31.770Z",
-    "review": {
-      "canonicalTitle": "The Fence",
-      "category": "ambiguous",
-      "score": 1,
-      "topCandidates": [
-        {
-          "tmdbId": 1254800,
-          "title": "The Fence",
-          "year": "2026",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1254800"
-        },
-        {
-          "tmdbId": 1517994,
-          "title": "The Fence",
-          "year": "2026",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1517994"
-        },
-        {
-          "tmdbId": 1013126,
-          "title": "The Fence",
-          "year": "2022",
-          "score": 1,
-          "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1013126"
-        }
-      ],
-      "suggestedFix": "If this is a film, add its TMDB id to data/tmdb-overrides.json."
-    }
+    "fetchedAt": "2027-01-01T21:25:38.019Z"
   },
   "the fox": {
     "title": "The Fox",
@@ -2247,6 +2290,48 @@
     "trailerUrl": "https://www.youtube.com/watch?v=JXaVI60BFJM",
     "tmdbId": 10437,
     "fetchedAt": "2026-12-12T07:33:05.726Z"
+  },
+  "the night porter": {
+    "title": "The Night Porter",
+    "overview": "A concentration camp survivor discovers her former torturer and lover working as a porter at a hotel in postwar Vienna. When the couple attempt to re-create their sadomasochistic relationship, his former SS comrades begin to stalk them.",
+    "posterPath": "https://image.tmdb.org/t/p/w300/zTUYhMdh2Jwk5s9jbrU4mCH3CY4.jpg",
+    "rating": 6.722,
+    "year": "1974",
+    "runtime": 118,
+    "trailerUrl": "https://www.youtube.com/watch?v=wC7NPWSyx0I",
+    "tmdbId": 26648,
+    "fetchedAt": "2027-01-01T21:25:38.066Z",
+    "review": {
+      "canonicalTitle": "The Night Porter",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 26648,
+          "title": "The Night Porter",
+          "year": "1974",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/26648"
+        },
+        {
+          "tmdbId": 468518,
+          "title": "The Night Porter",
+          "year": "1930",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/468518"
+        },
+        {
+          "tmdbId": 1390647,
+          "title": "The Night Porter",
+          "year": "2023",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1390647"
+        }
+      ]
+    }
   },
   "the nightmare before christmas": {
     "title": "The Nightmare Before Christmas",

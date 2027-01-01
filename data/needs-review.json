@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T21:01:40.054Z",
-  "count": 6,
+  "generatedAt": "2027-01-01T21:27:45.297Z",
+  "count": 8,
   "items": [
     {
       "canonicalTitle": "The Bling Ring",
@@ -80,38 +80,72 @@
       "listingUrl": "https://eclipse-cinema.com.au/session-time/"
     },
     {
-      "canonicalTitle": "The Devils",
+      "canonicalTitle": "The Night Porter",
       "category": "ambiguous",
       "score": 1,
       "topCandidates": [
         {
-          "tmdbId": 31767,
-          "title": "The Devils",
-          "year": "1971",
+          "tmdbId": 26648,
+          "title": "The Night Porter",
+          "year": "1974",
           "score": 1,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/31767"
+          "url": "https://www.themoviedb.org/movie/26648"
         },
         {
-          "tmdbId": 1491681,
-          "title": "The Devils",
-          "year": null,
+          "tmdbId": 468518,
+          "title": "The Night Porter",
+          "year": "1930",
           "score": 1,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/1491681"
+          "url": "https://www.themoviedb.org/movie/468518"
         },
         {
-          "tmdbId": 4477,
-          "title": "The Devil's Own",
-          "year": "1997",
-          "score": 0.71,
+          "tmdbId": 1390647,
+          "title": "The Night Porter",
+          "year": "2023",
+          "score": 1,
           "viaVariant": "as-is",
-          "url": "https://www.themoviedb.org/movie/4477"
+          "url": "https://www.themoviedb.org/movie/1390647"
+        }
+      ],
+      "cinema": "Eclipse Cinema",
+      "scrapedTitle": "The Night Porter",
+      "listingUrl": "https://eclipse-cinema.com.au/session-time/"
+    },
+    {
+      "canonicalTitle": "Invasion of the Body Snatchers",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 11850,
+          "title": "Invasion of the Body Snatchers",
+          "year": "1978",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/11850"
+        },
+        {
+          "tmdbId": 11549,
+          "title": "Invasion of the Body Snatchers",
+          "year": "1956",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/11549"
+        },
+        {
+          "tmdbId": 414339,
+          "title": "Invasion of the Body Snatchers... An Interview with Kevin McCarthy",
+          "year": "1985",
+          "score": 0.48,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/414339"
         }
       ],
       "cinema": "Cinema Nova",
-      "scrapedTitle": "Devils, The",
-      "listingUrl": "https://www.cinemanova.com.au/films/devils-the"
+      "scrapedTitle": "Invasion of the Body Snatchers",
+      "listingUrl": "https://www.cinemanova.com.au/films/invasion-of-the-body-snatchers"
     },
     {
       "canonicalTitle": "The Piano",
@@ -146,6 +180,40 @@
       "cinema": "Cinema Nova",
       "scrapedTitle": "Piano, The",
       "listingUrl": "https://www.cinemanova.com.au/films/piano-the"
+    },
+    {
+      "canonicalTitle": "The Devils",
+      "category": "ambiguous",
+      "score": 1,
+      "topCandidates": [
+        {
+          "tmdbId": 31767,
+          "title": "The Devils",
+          "year": "1971",
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/31767"
+        },
+        {
+          "tmdbId": 1491681,
+          "title": "The Devils",
+          "year": null,
+          "score": 1,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/1491681"
+        },
+        {
+          "tmdbId": 4477,
+          "title": "The Devil's Own",
+          "year": "1997",
+          "score": 0.71,
+          "viaVariant": "as-is",
+          "url": "https://www.themoviedb.org/movie/4477"
+        }
+      ],
+      "cinema": "Cinema Nova",
+      "scrapedTitle": "Devils, The",
+      "listingUrl": "https://www.cinemanova.com.au/films/devils-the"
     },
     {
       "canonicalTitle": "Wild Asia",
